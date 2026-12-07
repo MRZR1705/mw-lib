@@ -23,7 +23,13 @@ import {
 } from 'lucide-react';
 import { SHIPS } from '../data/ships';
 import { WEAPONS } from '../data/weapons';
-import type { LoadoutSelection, StatMode, Weapon, WeaponSlot } from '../types/mw';
+import type {
+  LoadoutSelection,
+  SpecializationSelection,
+  StatMode,
+  Weapon,
+  WeaponSlot,
+} from '../types/mw';
 import {
   calculateLoadoutSummary,
   CATEGORY_COLORS,
@@ -33,7 +39,16 @@ import {
   getWeaponById,
   matchesSearch,
 } from '../utils/calculations';
+import {
+  applyShipSpecialization,
+  applyWeaponSpecialization,
+  computeSpecBonuses,
+  emptySpecializationSelection,
+  findShipSpecialization,
+  findWeaponSpecialization,
+} from '../utils/specializations';
 import { CategoryBadge, RarityBadge } from './Badges';
+import { SpecializationPanel } from './SpecializationPanel';
 import { StatBar } from './StatBar';
 import { WeaponDetailModal } from './WeaponDetailModal';
 import { WeaponPickerModal } from './WeaponPickerModal';
@@ -55,7 +70,10 @@ export function LoadoutBuilderView({
   );
 
   const [loadout, setLoadout] = useState<LoadoutSelection>(() => getDefaultLoadout(ship));
-  const [inspectWeapon, setInspectWeapon] = useState<Weapon | null>(null);
+  const [shipSpec, setShipSpec] = useState<SpecializationSelection>(emptySpecializationSelection);
+  const [showShipSpec, setShowShipSpec] = useState(false);
+  const [slotWeaponSpecs, setSlotWeaponSpecs] = useState<Record<string, SpecializationSelection>>({});
+  const [inspectSlot, setInspectSlot] = useState<{ slotId: string; weapon: Weapon } | null>(null);
   const [pickerSlot, setPickerSlot] = useState<WeaponSlot | null>(null);
   const [hullSearch, setHullSearch] = useState('');
 
@@ -71,16 +89,16 @@ export function LoadoutBuilderView({
 
   useEffect(() => {
     const onPopState = () => {
-      setInspectWeapon(null);
+      setInspectSlot(null);
       setPickerSlot(null);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const openWeaponStats = (w: Weapon) => {
+  const openWeaponStats = (slotId: string, w: Weapon) => {
     window.history.pushState({ modal: 'weapon-stats' }, '');
-    setInspectWeapon(w);
+    setInspectSlot({ slotId, weapon: w });
   };
 
   const openWeaponPicker = (slot: WeaponSlot) => {
@@ -90,7 +108,20 @@ export function LoadoutBuilderView({
 
   useEffect(() => {
     setLoadout(getDefaultLoadout(ship));
+    setShipSpec(emptySpecializationSelection());
+    setSlotWeaponSpecs({});
+    setShowShipSpec(false);
   }, [ship]);
+
+  const shipSpecDef = useMemo(
+    () => findShipSpecialization(ship.id, ship.name),
+    [ship.id, ship.name]
+  );
+
+  const shipSpecBonuses = useMemo(
+    () => computeSpecBonuses(shipSpecDef, shipSpec),
+    [shipSpecDef, shipSpec]
+  );
 
   const stockSummary = useMemo(
     () => calculateLoadoutSummary(ship, getDefaultLoadout(ship), statMode),
@@ -98,22 +129,32 @@ export function LoadoutBuilderView({
   );
 
   const currentSummary = useMemo(
-    () => calculateLoadoutSummary(ship, loadout, statMode),
-    [ship, loadout, statMode]
+    () => calculateLoadoutSummary(ship, loadout, statMode, false, slotWeaponSpecs),
+    [ship, loadout, statMode, slotWeaponSpecs]
   );
 
   const burstDelta = currentSummary.totalBurstDamage - stockSummary.totalBurstDamage;
   const dpmDelta = currentSummary.totalDpm - stockSummary.totalDpm;
   const aaDelta = currentSummary.antiAirDpm - stockSummary.antiAirDpm;
 
-  const shipStats = ship.stats[statMode];
+  const shipStats = useMemo(
+    () => applyShipSpecialization(ship.stats[statMode], shipSpecBonuses),
+    [ship.stats, statMode, shipSpecBonuses]
+  );
 
   const handleSlotChange = (slotId: string, weaponId: string) => {
     setLoadout((prev) => ({ ...prev, [slotId]: weaponId }));
+    setSlotWeaponSpecs((prev) => {
+      const next = { ...prev };
+      delete next[slotId];
+      return next;
+    });
   };
 
   const handleReset = () => {
     setLoadout(getDefaultLoadout(ship));
+    setShipSpec(emptySpecializationSelection());
+    setSlotWeaponSpecs({});
   };
 
   const handleAutoMaxDpm = () => {
@@ -268,9 +309,25 @@ export function LoadoutBuilderView({
               </p>
             </div>
           </div>
-          <span className="text-xs font-mono-stat text-slate-400">
-            MODE: <strong className="text-sky-300 uppercase">{statMode}</strong>
-          </span>
+          <div className="flex items-center gap-3">
+            {shipSpecDef && (
+              <button
+                type="button"
+                onClick={() => setShowShipSpec((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                  showShipSpec || shipSpec.skills.length > 0 || shipSpec.roles.length > 0
+                    ? 'bg-sky-500/15 text-sky-200 border-sky-500/35'
+                    : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:text-slate-100'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                Ship Skills ({shipSpec.skills.length}/6)
+              </button>
+            )}
+            <span className="text-xs font-mono-stat text-slate-400">
+              MODE: <strong className="text-sky-300 uppercase">{statMode}</strong>
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-xs">
@@ -414,6 +471,19 @@ export function LoadoutBuilderView({
             )}
           </div>
         )}
+
+        {/* Ship Specialization Panel (Collapsible) */}
+        {shipSpecDef && showShipSpec && (
+          <div className="pt-4 border-t border-slate-800/80">
+            <SpecializationPanel
+              kind="ship"
+              definition={shipSpecDef}
+              selection={shipSpec}
+              onChange={setShipSpec}
+              compact
+            />
+          </div>
+        )}
       </div>
 
       {/* Main Builder Grid: Slots on Left, Damage Distribution on Right */}
@@ -435,7 +505,19 @@ export function LoadoutBuilderView({
                 ? slot.defaultWeaponId
                 : loadout[slot.id] || slot.defaultWeaponId;
               const weapon = getWeaponById(activeWeaponId);
-              const wStats = weapon?.stats[statMode];
+              const slotSpecSel = slotWeaponSpecs[slot.id];
+              const weaponSpecDef = weapon
+                ? findWeaponSpecialization(weapon.id, weapon.name)
+                : null;
+              const weaponSpecBonuses =
+                weaponSpecDef && slotSpecSel
+                  ? computeSpecBonuses(weaponSpecDef, slotSpecSel)
+                  : {};
+              const wStats = weapon
+                ? applyWeaponSpecialization(weapon.stats[statMode], weaponSpecBonuses)
+                : undefined;
+              const hasActiveWeaponSpec =
+                Boolean(slotSpecSel && (slotSpecSel.skills.length > 0 || slotSpecSel.roles.length > 0));
 
               return (
                 <motion.div
@@ -502,12 +584,16 @@ export function LoadoutBuilderView({
                       {weapon && (
                         <button
                           type="button"
-                          onClick={() => openWeaponStats(weapon)}
-                          title="View full weapon stats"
-                          className="inline-flex items-center gap-1 rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors cursor-pointer shrink-0"
+                          onClick={() => openWeaponStats(slot.id, weapon)}
+                          title="View full weapon stats & skills"
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                            hasActiveWeaponSpec
+                              ? 'bg-sky-500/15 border-sky-500/35 text-sky-200'
+                              : 'bg-slate-800/90 hover:bg-slate-800 border-slate-700 text-slate-200'
+                          }`}
                         >
                           <Eye className="w-3.5 h-3.5 text-sky-400" />
-                          Stats
+                          {weaponSpecDef ? 'Stats / Skills' : 'Stats'}
                         </button>
                       )}
                     </div>
@@ -648,13 +734,22 @@ export function LoadoutBuilderView({
       </div>
 
       <WeaponDetailModal
-        weapon={inspectWeapon}
+        weapon={inspectSlot?.weapon ?? null}
         statMode={statMode}
+        specSelection={
+          inspectSlot
+            ? slotWeaponSpecs[inspectSlot.slotId] ?? emptySpecializationSelection()
+            : undefined
+        }
+        onSpecChange={(next) => {
+          if (!inspectSlot) return;
+          setSlotWeaponSpecs((prev) => ({ ...prev, [inspectSlot.slotId]: next }));
+        }}
         onClose={() => {
           if (window.history.state?.modal === 'weapon-stats') {
             window.history.back();
           } else {
-            setInspectWeapon(null);
+            setInspectSlot(null);
           }
         }}
       />

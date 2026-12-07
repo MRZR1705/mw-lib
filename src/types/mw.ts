@@ -112,6 +112,32 @@ export interface WeaponStats {
   aviationReserve?: number;
 }
 
+export interface SpecializationBonusMap {
+  desc: string;
+  [statKey: string]: string | number | undefined;
+}
+
+export interface SpecializationBranch {
+  name: string;
+  subtitle: string;
+  role: SpecializationBonusMap;
+  t1: SpecializationBonusMap;
+  t2: SpecializationBonusMap;
+  t3: SpecializationBonusMap;
+}
+
+export interface SpecializationDefinition {
+  elite: SpecializationBonusMap;
+  branches: SpecializationBranch[];
+}
+
+export interface SpecializationSelection {
+  /** Active skill nodes keyed as `${branchIndex}-t1`, `${branchIndex}-t2`, `${branchIndex}-t3` */
+  skills: string[];
+  /** Active role bonus branch indices (0..branches.length-1) */
+  roles: number[];
+}
+
 export interface Weapon {
   id: string;
   name: string;

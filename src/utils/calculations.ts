@@ -4,10 +4,16 @@ import type {
   LoadoutSelection,
   Rarity,
   Ship,
+  SpecializationSelection,
   StatMode,
   Weapon,
   WeaponCategory,
 } from '../types/mw';
+import {
+  applyWeaponSpecialization,
+  computeSpecBonuses,
+  findWeaponSpecialization,
+} from './specializations';
 
 export const WEAPON_MAP: Record<string, Weapon> = Object.fromEntries(
   WEAPONS.map((w) => [w.id, w])
@@ -67,7 +73,8 @@ export function calculateLoadoutSummary(
   ship: Ship,
   loadout: LoadoutSelection,
   mode: StatMode,
-  includeAirDefenseInTotal = false
+  includeAirDefenseInTotal = false,
+  weaponSpecsBySlot?: Record<string, SpecializationSelection>
 ): LoadoutSummary {
   const categoryTotals: Record<WeaponCategory, { burst: number; dpm: number }> = {
     Missile: { burst: 0, dpm: 0 },
@@ -89,7 +96,16 @@ export function calculateLoadoutSummary(
     const weapon = getWeaponById(weaponId);
     if (!weapon) continue;
 
-    const stats = weapon.stats[mode];
+    let stats = weapon.stats[mode];
+    const slotSpecSel = weaponSpecsBySlot?.[slot.id];
+    if (slotSpecSel && (slotSpecSel.skills.length > 0 || slotSpecSel.roles.length > 0)) {
+      const specDef = findWeaponSpecialization(weapon.id, weapon.name);
+      if (specDef) {
+        const bonuses = computeSpecBonuses(specDef, slotSpecSel);
+        stats = applyWeaponSpecialization(stats, bonuses);
+      }
+    }
+
     categoryTotals[slot.category].burst += stats.burstDamage * slot.count;
     categoryTotals[slot.category].dpm += stats.dpm * slot.count;
   }

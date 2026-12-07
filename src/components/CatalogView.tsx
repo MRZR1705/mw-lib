@@ -27,6 +27,7 @@ import {
 } from '../utils/calculations';
 import { CategoryBadge, RarityBadge } from './Badges';
 import { StatBar } from './StatBar';
+import { ShipDetailModal } from './ShipDetailModal';
 import { WeaponDetailModal } from './WeaponDetailModal';
 
 interface CatalogViewProps {
@@ -74,10 +75,12 @@ export function CatalogView({
   const [sortAsc, setSortAsc] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(24);
   const [selectedWeapon, setSelectedWeapon] = useState<Weapon | null>(null);
+  const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
 
   useEffect(() => {
     const onPopState = () => {
       setSelectedWeapon(null);
+      setSelectedShip(null);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -86,6 +89,11 @@ export function CatalogView({
   const openWeaponStats = (weapon: Weapon) => {
     window.history.pushState({ modal: 'catalog-weapon-stats', weaponId: weapon.id }, '');
     setSelectedWeapon(weapon);
+  };
+
+  const openShipStats = (ship: Ship) => {
+    window.history.pushState({ modal: 'catalog-ship-stats', shipId: ship.id }, '');
+    setSelectedShip(ship);
   };
 
   const enrichedShips = useMemo(() => {
@@ -377,6 +385,7 @@ export function CatalogView({
                 maxSpeed={maxShipSpeed}
                 maxDpm={maxShipDpm}
                 statMode={statMode}
+                onViewStats={() => openShipStats(ship)}
                 onOpenInBuilder={() => onOpenInBuilder(ship.id)}
                 onCompareShip={() => onCompareShip(ship.id)}
               />
@@ -450,6 +459,19 @@ export function CatalogView({
         }}
         onCompare={onCompareWeapon}
       />
+
+      <ShipDetailModal
+        ship={selectedShip}
+        statMode={statMode}
+        onClose={() => {
+          if (window.history.state?.modal === 'catalog-ship-stats') {
+            window.history.back();
+          } else {
+            setSelectedShip(null);
+          }
+        }}
+        onOpenInBuilder={onOpenInBuilder}
+      />
     </div>
   );
 }
@@ -464,6 +486,7 @@ function ShipCard({
   maxSpeed,
   maxDpm,
   statMode,
+  onViewStats,
   onOpenInBuilder,
   onCompareShip,
 }: {
@@ -476,6 +499,7 @@ function ShipCard({
   maxSpeed: number;
   maxDpm: number;
   statMode: StatMode;
+  onViewStats: () => void;
   onOpenInBuilder: () => void;
   onCompareShip: () => void;
 }) {
@@ -603,19 +627,27 @@ function ShipCard({
       </div>
 
       {/* Actions */}
-      <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-800/80">
+      <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80">
+        <button
+          type="button"
+          onClick={onViewStats}
+          className="flex items-center justify-center gap-1 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
+        >
+          <Eye className="w-3.5 h-3.5 text-sky-400" />
+          Stats
+        </button>
         <button
           type="button"
           onClick={onOpenInBuilder}
-          className="flex items-center justify-center gap-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 px-3 py-2 text-xs font-medium text-sky-200 transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 px-2.5 py-2 text-xs font-medium text-sky-200 transition-colors cursor-pointer"
         >
           <Wrench className="w-3.5 h-3.5" />
-          Loadout Builder
+          Builder
         </button>
         <button
           type="button"
           onClick={onCompareShip}
-          className="flex items-center justify-center gap-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 px-3 py-2 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
         >
           <Shield className="w-3.5 h-3.5 text-slate-400" />
           Compare

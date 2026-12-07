@@ -1,15 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Crosshair, Lock, ShieldAlert, Sparkles, X } from 'lucide-react';
-import type { StatMode, Weapon } from '../types/mw';
+import type { SpecializationSelection, StatMode, Weapon } from '../types/mw';
 import { formatNumber } from '../utils/calculations';
+import {
+  applyWeaponSpecialization,
+  computeSpecBonuses,
+  emptySpecializationSelection,
+  findWeaponSpecialization,
+} from '../utils/specializations';
 import { CategoryBadge, RarityBadge } from './Badges';
+import { SpecializationPanel } from './SpecializationPanel';
 
 interface WeaponDetailModalProps {
   weapon: Weapon | null;
   statMode: StatMode;
   onClose: () => void;
   onCompare?: (weaponId: string) => void;
+  specSelection?: SpecializationSelection;
+  onSpecChange?: (next: SpecializationSelection) => void;
 }
 
 export function WeaponDetailModal({
@@ -17,12 +26,29 @@ export function WeaponDetailModal({
   statMode,
   onClose,
   onCompare,
+  specSelection,
+  onSpecChange,
 }: WeaponDetailModalProps) {
   const [selectedSubIdx, setSelectedSubIdx] = useState<number>(0);
+  const [localSpec, setLocalSpec] = useState<SpecializationSelection>(emptySpecializationSelection);
 
   useEffect(() => {
     setSelectedSubIdx(0);
+    setLocalSpec(emptySpecializationSelection());
   }, [weapon?.id]);
+
+  const activeSpec = specSelection ?? localSpec;
+  const handleSpecChange = onSpecChange ?? setLocalSpec;
+
+  const specDef = useMemo(
+    () => (weapon ? findWeaponSpecialization(weapon.id, weapon.name) : null),
+    [weapon]
+  );
+
+  const specBonuses = useMemo(
+    () => computeSpecBonuses(specDef, activeSpec),
+    [specDef, activeSpec]
+  );
 
   useEffect(() => {
     if (!weapon) return;
@@ -34,10 +60,17 @@ export function WeaponDetailModal({
   }, [weapon, onClose]);
 
   const hasSubWeapons = Boolean(weapon?.subWeapons && weapon.subWeapons.length > 1);
-  const activeStats =
+  const rawActiveStats =
     weapon && hasSubWeapons && weapon.subWeapons![selectedSubIdx]
       ? weapon.subWeapons![selectedSubIdx]
       : weapon?.stats;
+
+  const activeStats = rawActiveStats
+    ? {
+        base: applyWeaponSpecialization(rawActiveStats.base, specBonuses),
+        max: applyWeaponSpecialization(rawActiveStats.max, specBonuses),
+      }
+    : undefined;
 
   return (
     <AnimatePresence>
@@ -55,7 +88,7 @@ export function WeaponDetailModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="hud-panel w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-5"
+            className="hud-panel w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-5"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
@@ -437,6 +470,18 @@ export function WeaponDetailModal({
                 </tbody>
               </table>
             </div>
+
+            {/* Weapon Specializations // Roles & Skills */}
+            {specDef && (
+              <div className="pt-2 border-t border-slate-800">
+                <SpecializationPanel
+                  kind="weapon"
+                  definition={specDef}
+                  selection={activeSpec}
+                  onChange={handleSpecChange}
+                />
+              </div>
+            )}
 
             {/* Footer Actions */}
             {onCompare && (

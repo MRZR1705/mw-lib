@@ -1,0 +1,237 @@
+{
+    "asn4g": {
+        "elite": {
+            "desc": "+2% Damage, -2% Reload, +5% Range",
+            "dmg": 2,
+            "reload": -2,
+            "range": 5
+        },
+        "branches": [
+            {
+                "name": "Swift",
+                "subtitle": "Rapid strikes at maximum range.",
+                "role": {
+                    "desc": "+5% Range",
+                    "range": 5
+                },
+                "t1": {
+                    "desc": "+5% Initial Speed",
+                    "initialSpeed": 5
+                },
+                "t2": {
+                    "desc": "+5% Maximum Speed, -10% Acceleration Time",
+                    "maxSpeed": 5,
+                    "accelTime": -10
+                },
+                "t3": {
+                    "desc": "+5% Range, +10% Initial Speed, +10% Maximum Speed",
+                    "range": 5,
+                    "initialSpeed": 10,
+                    "maxSpeed": 10
+                }
+            },
+            {
+                "name": "Tactical",
+                "subtitle": "Sudden strikes and relentless pressure on the enemy.",
+                "role": {
+                    "desc": "-3% Reload",
+                    "reload": -3
+                },
+                "t1": {
+                    "desc": "-10% Firing Penalty",
+                    "firingPenalty": -10
+                },
+                "t2": {
+                    "desc": "-15% Firing Penalty, -10% Target Acquisition Time, -2% Reload",
+                    "firingPenalty": -15,
+                    "targetAcquisition": -10,
+                    "reload": -2
+                },
+                "t3": {
+                    "desc": "-15% Firing Penalty, -15% Target Acquisition Time, -3% Reload",
+                    "firingPenalty": -15,
+                    "targetAcquisition": -15,
+                    "reload": -3
+                }
+            },
+            {
+                "name": "Assault",
+                "subtitle": "Devastating strikes that break through enemy defenses.",
+                "role": {
+                    "desc": "+3% Damage",
+                    "dmg": 3
+                },
+                "t1": {
+                    "desc": "+3% Durability",
+                    "hp": 3
+                },
+                "t2": {
+                    "desc": "+5% Durability, +2% Damage",
+                    "hp": 5,
+                    "dmg": 2
+                },
+                "t3": {
+                    "desc": "+7% Durability, +10% Ammunition, +3% Damage",
+                    "hp": 7,
+                    "ammo": 10,
+                    "dmg": 3
+                }
+            }
+        ]
+    },
+    "df-12": {
+        "elite": {
+            "desc": "+2% Damage, -2% Reload, +5% Range",
+            "dmg": 2,
+            "reload": -2,
+            "range": 5
+        },
+        "branches": [
+            {
+                "name": "Swift",
+                "subtitle": "Rapid strikes at maximum range.",
+                "role": {
+                    "desc": "+5% Range",
+                    "range": 5
+                },
+                "t1": {
+                    "desc": "+5% Initial Speed",
+                    "initialSpeed": 5
+                },
+                "t2": {
+                    "desc": "+5% Maximum Speed, -10% Acceleration Time",
+                    "maxSpeed": 5,
+                    "accelTime": -10
+                },
+                "t3": {
+                    "desc": "+5% Range, +10% Initial Speed, +10% Maximum Speed",
+                    "range": 5,
+                    "initialSpeed": 10,
+                    "maxSpeed": 10
+                }
+            },
+            {
+                "name": "Tactical",
+                "subtitle": "Sudden strikes and relentless pressure on the enemy.",
+                "role": {
+                    "desc": "-3% Reload",
+                    "reload": -3
+                },
+                "t1": {
+                    "desc": "-10% Firing Penalty",
+                    "firingPenalty": -10
+                },
+                "t2": {
+                    "desc": "-15% Firing Penalty, -10% Target Acquisition Time, -2% Reload",
+                    "firingPenalty": -15,
+                    "targetAcquisition": -10,
+                    "reload": -2
+                },
+                "t3": {
+                    "desc": "-15% Firing Penalty, -15% Target Acquisition Time, -3% Reload",
+                    "firingPenalty": -15,
+                    "targetAcquisition": -15,
+                    "reload": -3
+                }
+            },
+            {
+                "name": "Assault",
+                "subtitle": "Devastating strikes that break through enemy defenses.",
+                "role": {
+                    "desc": "+3% Damage",
+                    "dmg": 3
+                },
+                "t1": {
+                    "desc": "+3% Durability",
+                    "hp": 3
+                },
+                "t2": {
+                    "desc": "+5% Durability, +2% Damage",
+                    "hp": 5,
+                    "dmg": 2
+                },
+                "t3": {
+                    "desc": "+7% Durability, +10% Ammunition, +3% Damage",
+                    "hp": 7,
+                    "ammo": 10,
+                    "dmg": 3
+                }
+            }
+        ]
+    },
+    "ers-tensho-127-mm": {
+        "elite": {
+            "desc": "-2% Reload, +5% Range",
+            "reload": -2,
+            "range": 5
+        },
+        "branches": [
+            {
+                "name": "Swift",
+                "subtitle": "Rapid strikes at maximum range.",
+                "role": {
+                    "desc": "+5% Range",
+                    "range": 5
+                },
+                "t1": {
+                    "desc": "+2% Initial Speed, +2% Maximum Speed",
+                    "initialSpeed": 2,
+                    "maxSpeed": 2
+                },
+                "t2": {
+                    "desc": "+3% Initial Speed, +3% Maximum Speed",
+                    "initialSpeed": 3,
+                    "maxSpeed": 3
+                },
+                "t3": {
+                    "desc": "+5% Range, +5% Initial Speed, +5% Maximum Speed",
+                    "range": 5,
+                    "initialSpeed": 5,
+                    "maxSpeed": 5
+                }
+            },
+            {
+                "name": "Tactical",
+                "subtitle": "Sudden strikes and relentless pressure on the enemy.",
+                "role": {
+                    "desc": "-3% Reload",
+                    "reload": -3
+                },
+                "t1": {
+                    "desc": "-10% Firing Penalty",
+                    "firingPenalty": -10
+                },
+                "t2": {
+                    "desc": "-15% Firing Penalty, -2% Reload",
+                    "firingPenalty": -15,
+                    "reload": -2
+                },
+                "t3": {
+                    "desc": "-15% Firing Penalty, -3% Reload",
+                    "firingPenalty": -15,
+                    "reload": -3
+                }
+            },
+            {
+                "name": "Assault",
+                "subtitle": "Devastating strikes that break through enemy defenses.",
+                "role": {
+                    "desc": "+2% Damage",
+                    "dmg": 2
+                },
+                "t1": {
+                    "desc": "+2% Damage",
+                    "dmg": 2
+                },
+                "t2": {
+                    "desc": "+3% Damage",
+                    "dmg": 3
+                },
+                "t3": {
+                    "desc": "+4% Damage",
+                    "dmg": 4
+                }
+            }
+        ]
+    }
+}
