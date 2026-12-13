@@ -37,7 +37,6 @@ import {
   formatNumber,
   getDefaultLoadout,
   getWeaponById,
-  matchesSearch,
 } from '../utils/calculations';
 import {
   applyShipSpecialization,
@@ -48,6 +47,7 @@ import {
   findWeaponSpecialization,
 } from '../utils/specializations';
 import { CategoryBadge, RarityBadge } from './Badges';
+import { ShipPickerModal } from './ShipPickerModal';
 import { SpecializationPanel } from './SpecializationPanel';
 import { StatBar } from './StatBar';
 import { WeaponDetailModal } from './WeaponDetailModal';
@@ -75,26 +75,22 @@ export function LoadoutBuilderView({
   const [slotWeaponSpecs, setSlotWeaponSpecs] = useState<Record<string, SpecializationSelection>>({});
   const [inspectSlot, setInspectSlot] = useState<{ slotId: string; weapon: Weapon } | null>(null);
   const [pickerSlot, setPickerSlot] = useState<WeaponSlot | null>(null);
-  const [hullSearch, setHullSearch] = useState('');
-
-  const filteredShipsForSelect = useMemo(() => {
-    const list = SHIPS.filter((s) =>
-      matchesSearch(hullSearch, s.name, s.hullCode, s.shipClass, s.nation)
-    );
-    if (!list.some((s) => s.id === ship.id)) {
-      return [ship, ...list];
-    }
-    return list;
-  }, [hullSearch, ship]);
+  const [showShipPicker, setShowShipPicker] = useState(false);
 
   useEffect(() => {
     const onPopState = () => {
       setInspectSlot(null);
       setPickerSlot(null);
+      setShowShipPicker(false);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  const openShipPicker = () => {
+    window.history.pushState({ modal: 'ship-picker' }, '');
+    setShowShipPicker(true);
+  };
 
   const openWeaponStats = (slotId: string, w: Weapon) => {
     window.history.pushState({ modal: 'weapon-stats' }, '');
@@ -114,8 +110,8 @@ export function LoadoutBuilderView({
   }, [ship]);
 
   const shipSpecDef = useMemo(
-    () => findShipSpecialization(ship.id, ship.name),
-    [ship.id, ship.name]
+    () => findShipSpecialization(ship.id, ship.name, ship.shipClass),
+    [ship.id, ship.name, ship.shipClass]
   );
 
   const shipSpecBonuses = useMemo(
@@ -187,36 +183,38 @@ export function LoadoutBuilderView({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Top Ship Selector & Quick Actions */}
-      <div className="hud-panel rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
-          <div className="relative sm:w-52">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={hullSearch}
-              onChange={(e) => setHullSearch(e.target.value)}
-              placeholder="Filter ships..."
-              className="w-full rounded-lg bg-slate-950/90 border border-slate-800 pl-8 pr-2.5 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-400/60"
-            />
-          </div>
-          <select
-            id="builder-ship-select"
-            value={ship.id}
-            onChange={(e) => onSelectShip(e.target.value)}
-            aria-label="Active Hull"
-            className="rounded-lg bg-slate-950/90 border border-slate-700/80 px-3 py-2 text-sm font-semibold text-slate-100 focus:outline-none focus:border-sky-400/60 cursor-pointer flex-1 max-w-md"
+      <div className="hud-panel rounded-md p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
+          <button
+            type="button"
+            onClick={openShipPicker}
+            className="flex items-center justify-between gap-3 rounded-md bg-slate-950 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 text-left transition-colors cursor-pointer flex-1 max-w-md min-w-0"
           >
-            {filteredShipsForSelect.map((s) => (
-              <option key={s.id} value={s.id} className="bg-slate-900">
-                {s.name} ({s.hullCode}) — T{s.tier} {s.shipClass}
-              </option>
-            ))}
-          </select>
+            <div className="flex items-center gap-2.5 min-w-0">
+              {ship.imageUrl && (
+                <img
+                  src={ship.imageUrl}
+                  alt={ship.name}
+                  className="w-11 h-8 rounded-sm object-cover bg-slate-950 border border-slate-800 shrink-0"
+                />
+              )}
+              <div className="min-w-0">
+                <div className="text-sm font-semibold text-slate-100 truncate">{ship.name}</div>
+                <div className="font-mono-stat text-[11px] text-slate-400 truncate">
+                  T{ship.tier} • {ship.shipClass} • {ship.hullCode}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-1 text-xs font-mono-stat text-amber-400 shrink-0">
+              <Search className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Search</span>
+            </div>
+          </button>
           <div className="flex items-center gap-2">
             <RarityBadge rarity={ship.rarity} />
-            <span className="text-xs text-slate-400">{ship.nation}</span>
+            <span className="text-xs font-mono-stat text-slate-400">{ship.nation}</span>
           </div>
         </div>
 
@@ -224,67 +222,67 @@ export function LoadoutBuilderView({
           <button
             type="button"
             onClick={handleAutoMaxDpm}
-            className="flex items-center gap-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 px-3 py-2 text-xs font-semibold text-emerald-200 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-3 py-1.5 text-xs font-mono-stat uppercase text-amber-300 transition-colors cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Max DPM Auto-Fill
+            Max DPM
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center gap-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 rounded-md bg-slate-950 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 text-xs font-mono-stat uppercase text-slate-300 transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset Stock
+            Reset
           </button>
         </div>
       </div>
 
       {/* KPI Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <KpiCard
           title="Total Burst Damage"
           value={formatNumber(currentSummary.totalBurstDamage)}
           delta={burstDelta}
-          icon={<Flame className="w-4 h-4 text-amber-400" />}
+          icon={<Flame className="w-4 h-4 text-amber-500" />}
           accent="amber"
         />
         <KpiCard
           title="Sustained DPM"
           value={formatNumber(currentSummary.totalDpm)}
           delta={dpmDelta}
-          icon={<Zap className="w-4 h-4 text-cyan-400" />}
-          accent="cyan"
+          icon={<Zap className="w-4 h-4 text-amber-500" />}
+          accent="amber"
         />
         <KpiCard
           title="Air Defense DPM"
           value={formatNumber(currentSummary.antiAirDpm)}
           delta={aaDelta}
-          icon={<ShieldAlert className="w-4 h-4 text-violet-400" />}
-          accent="violet"
+          icon={<ShieldAlert className="w-4 h-4 text-slate-400" />}
+          accent="cyan"
         />
-        <div className="hud-panel rounded-xl p-4 flex flex-col justify-between">
-          <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+        <div className="hud-panel rounded-md p-3.5 flex flex-col justify-between">
+          <div className="text-[10px] font-mono-stat uppercase tracking-wider text-slate-400 font-semibold">
             Hull Survivability ({statMode.toUpperCase()})
           </div>
-          <div className="mt-2 flex items-baseline justify-between">
-            <span className="font-mono-stat text-2xl font-bold text-emerald-300">
+          <div className="mt-1.5 flex items-baseline justify-between">
+            <span className="font-mono-stat text-xl font-bold text-amber-400">
               {formatNumber(shipStats.hp)}
             </span>
-            <span className="text-xs text-slate-400 font-mono-stat">
+            <span className="text-xs text-slate-300 font-mono-stat">
               {shipStats.speed.toFixed(1)} kts
             </span>
           </div>
-          <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
-            <span>Radar {shipStats.radarRange} km</span>
-            <span>Sonar {shipStats.sonarRange} km</span>
-            <span>Stealth {shipStats.stealth}%</span>
+          <div className="mt-1.5 flex items-center justify-between text-[11px] font-mono-stat text-slate-500">
+            <span>RDR {shipStats.radarRange}km</span>
+            <span>SNR {shipStats.sonarRange}km</span>
+            <span>STL {shipStats.stealth}</span>
           </div>
         </div>
       </div>
 
       {/* Ship Tactical Stats Panel (Above Weapon Hardpoints) */}
-      <div className="hud-panel rounded-xl p-5 space-y-4">
+      <div className="hud-panel rounded-md p-3.5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
           <div className="flex items-center gap-3">
             {ship.imageUrl && (
@@ -314,18 +312,18 @@ export function LoadoutBuilderView({
               <button
                 type="button"
                 onClick={() => setShowShipSpec((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-mono-stat uppercase border transition-colors cursor-pointer ${
                   showShipSpec || shipSpec.skills.length > 0 || shipSpec.roles.length > 0
-                    ? 'bg-sky-500/15 text-sky-200 border-sky-500/35'
-                    : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:text-slate-100'
+                    ? 'bg-amber-500/15 text-amber-400 border-amber-500/40'
+                    : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                 Ship Skills ({shipSpec.skills.length}/6)
               </button>
             )}
-            <span className="text-xs font-mono-stat text-slate-400">
-              MODE: <strong className="text-sky-300 uppercase">{statMode}</strong>
+            <span className="text-xs font-mono-stat text-slate-500">
+              MODE: <strong className="text-amber-400 uppercase">{statMode}</strong>
             </span>
           </div>
         </div>
@@ -507,7 +505,7 @@ export function LoadoutBuilderView({
               const weapon = getWeaponById(activeWeaponId);
               const slotSpecSel = slotWeaponSpecs[slot.id];
               const weaponSpecDef = weapon
-                ? findWeaponSpecialization(weapon.id, weapon.name)
+                ? findWeaponSpecialization(weapon.id, weapon.name, weapon.category)
                 : null;
               const weaponSpecBonuses =
                 weaponSpecDef && slotSpecSel
@@ -778,6 +776,22 @@ export function LoadoutBuilderView({
           }
         }}
       />
+
+      <ShipPickerModal
+        isOpen={showShipPicker}
+        title="Select Active Warship"
+        currentShipId={ship.id}
+        ships={SHIPS}
+        statMode={statMode}
+        onSelect={onSelectShip}
+        onClose={() => {
+          if (window.history.state?.modal === 'ship-picker') {
+            window.history.back();
+          } else {
+            setShowShipPicker(false);
+          }
+        }}
+      />
     </div>
   );
 }
@@ -797,25 +811,25 @@ function KpiCard({
 }) {
   const valueColor =
     accent === 'amber'
-      ? 'text-amber-300'
+      ? 'text-amber-400'
       : accent === 'cyan'
-        ? 'text-cyan-300'
-        : 'text-violet-300';
+        ? 'text-slate-100'
+        : 'text-slate-200';
 
   return (
-    <div className="hud-panel rounded-xl p-4 flex flex-col justify-between">
+    <div className="hud-panel rounded-md p-3.5 flex flex-col justify-between">
       <div className="flex items-center justify-between">
-        <span className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+        <span className="text-[10px] font-mono-stat uppercase tracking-wider text-slate-400 font-semibold">
           {title}
         </span>
         {icon}
       </div>
-      <div className={`mt-2 font-mono-stat text-2xl font-bold ${valueColor}`}>{value}</div>
-      <div className="mt-1.5 text-xs font-mono-stat">
+      <div className={`mt-1.5 font-mono-stat text-xl font-bold ${valueColor}`}>{value}</div>
+      <div className="mt-1 text-[11px] font-mono-stat">
         {delta === 0 ? (
           <span className="text-slate-500">Stock baseline</span>
         ) : delta > 0 ? (
-          <span className="text-emerald-400">+{formatNumber(delta)} vs stock</span>
+          <span className="text-amber-400">+{formatNumber(delta)} vs stock</span>
         ) : (
           <span className="text-rose-400">{formatNumber(delta)} vs stock</span>
         )}

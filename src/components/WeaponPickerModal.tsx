@@ -78,7 +78,7 @@ export function WeaponPickerModal({
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
-            className="hud-panel w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl overflow-hidden"
+            className="hud-panel w-full max-w-2xl max-h-[85vh] flex flex-col rounded-md overflow-hidden"
           >
             {/* Header */}
             <div className="p-4 sm:p-5 border-b border-slate-800 space-y-3">
@@ -123,10 +123,10 @@ export function WeaponPickerModal({
                       key={r}
                       type="button"
                       onClick={() => setRarityFilter(r)}
-                      className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                      className={`rounded-sm px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                         rarityFilter === r
-                          ? 'bg-sky-500/15 text-sky-200 border border-sky-500/35'
-                          : 'bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-slate-200'
+                          ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
+                          : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200'
                       }`}
                     >
                       {r}
@@ -170,10 +170,10 @@ export function WeaponPickerModal({
                       onSelect(w.id);
                       onClose();
                     }}
-                    className={`w-full text-left rounded-xl p-3 border transition-colors flex items-center justify-between gap-3 cursor-pointer ${
+                    className={`w-full text-left rounded-md p-2.5 border transition-colors flex items-center justify-between gap-3 cursor-pointer ${
                       isSelected
-                        ? 'bg-sky-500/10 border-sky-500/40'
-                        : 'bg-slate-900/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900'
+                        ? 'bg-amber-500/10 border-amber-500/50'
+                        : 'bg-slate-950/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">

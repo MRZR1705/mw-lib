@@ -7,12 +7,7 @@
   }
 
   body {
-    background-color: #090d16;
-    background-image: radial-gradient(
-      ellipse 70% 40% at 50% 0%,
-      rgba(56, 189, 248, 0.06),
-      transparent 70%
-    );
+    background-color: #090D16;
     color: #e2e8f0;
     min-height: 100vh;
   }
@@ -27,38 +22,36 @@
   }
 }
 
-/* Clean, low-glare dark surfaces */
+/* Matte CIC Tactical Panels — sharp 1px border, zero glow/gradients */
 .hud-panel {
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.5);
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid #1e293b;
 }
 
 .hud-panel-hover {
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .hud-panel-hover:hover {
-  border-color: rgba(148, 163, 184, 0.3);
-  background: rgba(19, 29, 50, 0.85);
+  border-color: rgba(245, 158, 11, 0.45);
+  background-color: rgba(15, 23, 42, 0.98);
 }
 
-/* Subtle scrollbar */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #090D16;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
-  border-radius: 9999px;
+  background: #1e293b;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
+  background: #334155;
 }

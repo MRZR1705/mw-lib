@@ -99,7 +99,7 @@ export function calculateLoadoutSummary(
     let stats = weapon.stats[mode];
     const slotSpecSel = weaponSpecsBySlot?.[slot.id];
     if (slotSpecSel && (slotSpecSel.skills.length > 0 || slotSpecSel.roles.length > 0)) {
-      const specDef = findWeaponSpecialization(weapon.id, weapon.name);
+      const specDef = findWeaponSpecialization(weapon.id, weapon.name, weapon.category);
       if (specDef) {
         const bonuses = computeSpecBonuses(specDef, slotSpecSel);
         stats = applyWeaponSpecialization(stats, bonuses);

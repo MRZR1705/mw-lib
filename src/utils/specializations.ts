@@ -1,9 +1,11 @@
 import shipSpecsJson from '../data/ship-specializations.json';
 import weaponSpecsJson from '../data/weapon-specializations.json';
 import type {
+  ShipClass,
   ShipStats,
   SpecializationDefinition,
   SpecializationSelection,
+  WeaponCategory,
   WeaponStats,
 } from '../types/mw';
 import { normalizeSearchText } from './calculations';
@@ -55,16 +57,40 @@ function matchSpecFromMap(
 
 export function findShipSpecialization(
   shipId: string,
-  shipName?: string
+  shipName?: string,
+  shipClass?: ShipClass
 ): SpecializationDefinition | null {
-  return matchSpecFromMap(shipId, shipName, SHIP_SPECS);
+  const exact = matchSpecFromMap(shipId, shipName, SHIP_SPECS);
+  if (exact) return exact;
+
+  // Fallback by ship class using USS Zumwalt as baseline template
+  if (shipClass && SHIP_SPECS['uss-zumwalt']) {
+    return SHIP_SPECS['uss-zumwalt'];
+  }
+  return SHIP_SPECS['uss-zumwalt'] ?? null;
+}
+
+export function isShipSpecFallback(shipId: string, shipName?: string): boolean {
+  return matchSpecFromMap(shipId, shipName, SHIP_SPECS) === null;
 }
 
 export function findWeaponSpecialization(
   weaponId: string,
-  weaponName?: string
+  weaponName?: string,
+  weaponCategory?: WeaponCategory
 ): SpecializationDefinition | null {
-  return matchSpecFromMap(weaponId, weaponName, WEAPON_SPECS);
+  const exact = matchSpecFromMap(weaponId, weaponName, WEAPON_SPECS);
+  if (exact) return exact;
+
+  // Fallback by weapon category
+  if (weaponCategory === 'Cannon' || weaponCategory === 'Autocannon' || weaponCategory === 'Air Defense') {
+    return WEAPON_SPECS['ers-tensho-127-mm'] ?? WEAPON_SPECS['asn4g'] ?? null;
+  }
+  return WEAPON_SPECS['asn4g'] ?? WEAPON_SPECS['df-12'] ?? WEAPON_SPECS['ers-tensho-127-mm'] ?? null;
+}
+
+export function isWeaponSpecFallback(weaponId: string, weaponName?: string): boolean {
+  return matchSpecFromMap(weaponId, weaponName, WEAPON_SPECS) === null;
 }
 
 export function getMaxActiveSkills(def: SpecializationDefinition): number {

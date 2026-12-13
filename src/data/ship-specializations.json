@@ -98,5 +98,76 @@
                 }
             }
         ]
+    },
+    "uss-zumwalt-ddg-1000": {
+        "elite": {
+            "desc": "ElectronicWarfare"
+        },
+        "branches": [
+            {
+                "name": "Stormtrooper",
+                "subtitle": "Improved mobility and combat survivability.",
+                "role": {
+                    "desc": "RepairKit Capacity"
+                },
+                "t1": {
+                    "desc": ""
+                },
+                "t2": {
+                    "desc": ""
+                },
+                "t3": {
+                    "desc": ""
+                }
+            },
+            {
+                "name": "Navigator",
+                "subtitle": "Improved situational awareness and reduced risk of detection.",
+                "role": {
+                    "desc": ""
+                },
+                "t1": {
+                    "desc": ""
+                },
+                "t2": {
+                    "desc": ""
+                },
+                "t3": {
+                    "desc": ""
+                }
+            },
+            {
+                "name": "Raider",
+                "subtitle": "Sudden attacks and rapid repositioning.",
+                "role": {
+                    "desc": ""
+                },
+                "t1": {
+                    "desc": ""
+                },
+                "t2": {
+                    "desc": ""
+                },
+                "t3": {
+                    "desc": ""
+                }
+            },
+            {
+                "name": "Hunter",
+                "subtitle": "Stealthy target pursuit and improved mobility.",
+                "role": {
+                    "desc": ""
+                },
+                "t1": {
+                    "desc": ""
+                },
+                "t2": {
+                    "desc": ""
+                },
+                "t3": {
+                    "desc": ""
+                }
+            }
+        ]
     }
 }

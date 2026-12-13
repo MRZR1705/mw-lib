@@ -1,0 +1,939 @@
+{
+  "catalog": {
+    "total_internal_ids": 36566,
+    "total_catalog_bundles": 11666,
+    "total_w64_files": 11666,
+    "provider_ids": [
+      "UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider",
+      "UnityEngine.ResourceManagement.ResourceProviders.LegacyResourcesProvider",
+      "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+      ""
+    ],
+    "resource_types": [],
+    "interesting_bundles": [
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_achievements_achievement_battleshipwonbattle_3.bundle",
+        "hits": [
+          "ship"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_achievements_achievement_damagebyautocannon_1.bundle",
+        "hits": [
+          "cannon"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_achievements_achievement_damagebycannon_5.bundle",
+        "hits": [
+          "cannon"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_achievements_achievement_damagebytorpedolauncher_5.bundle",
+        "hits": [
+          "torpedo"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_achievements_achievement_destroysameclassships_3.bundle",
+        "hits": [
+          "ship"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_achievements_achievement_destroyshipsatshortrange_5.bundle",
+        "hits": [
+          "ship"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_achievements_achievement_destroyshipsbyramming_1.bundle",
+        "hits": [
+          "ship"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_adventcalendar_ac110_locked.bundle",
+        "hits": [
+          "loc"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_adventcalendar_ac111_locked.bundle",
+        "hits": [
+          "loc"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_addressables_content_decoys_shiptorpedodecoy.prefab.bundle",
+        "hits": [
+          "ship",
+          "torpedo"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_addressables_content_effects_camoskins_p_vfx_camo_spectralguest.prefab.bundle",
+        "hits": [
+          "spec"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_addressables_content_effects_explosions_p_vfx_helicopterwindwinter.prefab.bundle",
+        "hits": [
+          "helicopter"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_addressables_content_effects_smoke_aircraftsmokesmall.prefab.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_addressables_content_sounds_ships_tank.asset.bundle",
+        "hits": [
+          "ship"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_addressables_content_sounds_weapons_cannon410mm.asset.bundle",
+        "hits": [
+          "weapon",
+          "cannon"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_flymode.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_forsageoff.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_forsageon.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_grenadelauncher2off.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_grenadelauncher2on.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_grenadelauncheroff.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_grenadelauncheron.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_missilebatteryoff.anim.bundle",
+        "hits": [
+          "missile",
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_b1n_missilebatteryon.anim.bundle",
+        "hits": [
+          "missile",
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f14_break.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f14_f14.controller.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f14_forsage.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f14_normalspeed.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f18fsuperhornet_f18fsuperhornet.controller.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f18fsuperhornet_f18fsuperhornet_flymode.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f18fsuperhornet_f18fsuperhornet_forsageoff.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f18fsuperhornet_f18fsuperhornet_forsageon.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_f18fsuperhornet_f18fsuperhornet_landingmode.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_j36_j36_forsageoff.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_j36_j36_forsageon.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_j36_j36_missilebattery_id0_on.anim.bundle",
+        "hits": [
+          "missile",
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_j36_j36_missilebattery_id1_on.anim.bundle",
+        "hits": [
+          "missile",
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_j36_j36_missilebatteryoff.anim.bundle",
+        "hits": [
+          "missile",
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_q5jia_q5jia.controller.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_su33_flymode.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_su33_forsageoff.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_su33_forsageon.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_su33_landingmode.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_su33_su33.controller.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_su33_su33_hoveroff.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_aircrafts_su33_su33_hoveron.anim.bundle",
+        "hits": [
+          "aircraft"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_helicopters_jueying8_jueying8_flymode.anim.bundle",
+        "hits": [
+          "helicopter"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_helicopters_jueying8_jueying8_idle.anim.bundle",
+        "hits": [
+          "helicopter"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_helicopters_kailah_kailah.controller.bundle",
+        "hits": [
+          "helicopter"
+        ]
+      },
+      {
+        "path": "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_animations_helicopters_kailah_kailah_flymode.anim.bundle",
+        "hits": [
+          "helicopter"
+        ]
+      }
+    ],
+    "icon_bundles_count": 1286,
+    "icon_bundles_sample": [
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\5ee799d5ea583066673b5c8049dc9db5_unitybuiltinshaders.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_achievements_achievement_cruiserwonbattle_2.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_addressables_content_ui_3d_ui3dservicetrigger.prefab.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_camouflages_camo_creator_drone_camo_creator_atlas.spriteatlas.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_camouflages_camo_quintessence_noise.tga.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_materials_scenario_icon_firstaid_pickups.png.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_materials_scenario_pickupiconhealth.mat.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_materials_ui_ui_m_lootbox_dust_vfx.mat.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_materials_ui_ui_m_lootbox_sparks_vfx.mat.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_materials_ui_ui_scanlines.mat.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_mesh_enviroment_01_architecture_modern_city_materials_m_modern_city_buildings.mat.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_mesh_enviroment_01_architecture_modern_city_textures_t_modern_city_buildings_a.tif.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_mesh_enviroment_01_architecture_modern_city_textures_t_modern_city_buildings_high_mgc.tif.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_mesh_enviroment_01_architecture_modern_city_textures_t_modern_city_buildings_mgc.tif.bundle",
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}\\w64\\contentseparated_assets_assets_content_mesh_enviroment_01_architecture_modern_city_textures_t_modern_city_buildings_n.tif.bundle"
+    ],
+    "w64_interesting_names": [
+      "contentseparated2_assets_achievements_achievement_assaultlandingshipwonbattle_1.bundle",
+      "contentseparated2_assets_achievements_achievement_assaultlandingshipwonbattle_2.bundle",
+      "contentseparated2_assets_achievements_achievement_assaultlandingshipwonbattle_3.bundle",
+      "contentseparated2_assets_achievements_achievement_assaultlandingshipwonbattle_4.bundle",
+      "contentseparated2_assets_achievements_achievement_assaultlandingshipwonbattle_5.bundle",
+      "contentseparated2_assets_achievements_achievement_battleshipwonbattle_1.bundle",
+      "contentseparated2_assets_achievements_achievement_battleshipwonbattle_2.bundle",
+      "contentseparated2_assets_achievements_achievement_battleshipwonbattle_4.bundle",
+      "contentseparated2_assets_achievements_achievement_battleshipwonbattle_5.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebyautocannon_2.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebyautocannon_3.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebyautocannon_4.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebyautocannon_5.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebycannon_1.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebycannon_2.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebycannon_3.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebycannon_4.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebymissilebattery_1.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebymissilebattery_2.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebymissilebattery_3.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebymissilebattery_4.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebymissilebattery_5.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebytorpedolauncher_1.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebytorpedolauncher_2.bundle",
+      "contentseparated2_assets_achievements_achievement_damagebytorpedolauncher_3.bundle"
+    ]
+  },
+  "main_assets": {
+    "resources.assets": {
+      "TextAsset": [
+        {
+          "name": "emoji",
+          "size": 491,
+          "hits": [
+            "loc"
+          ],
+          "preview": "# Emoji and miscellaneous symbols\r # Last updated: 12.03.2017\r [\\u2600-\\u27BF]#exclude https://en.wikipedia.org/wiki/Miscellaneous_Symbols and https://en.wikipe"
+        },
+        {
+          "name": "zh",
+          "size": 46187,
+          "hits": [],
+          "preview": "三八#\"airhead, braggart, slut (lit. \"three eight\"). Used to insult women. One derivation claims that at one point in the Qing Dynasty, foreigners were only permit"
+        },
+        {
+          "name": "es",
+          "size": 38843,
+          "hits": [
+            "lang"
+          ],
+          "preview": "\\b[bЬьъƃбḃɓƀ8]{0,3}[aаɑαáàâäãåąăȧǎæ]{1,3}[\\W_0-9]{0,2}[bЬьъƃбḃɓƀ8]{1,3}[\\W_0-9]{0,2}[oоөօ0óòôöõøōǒȯœоο]{1,3}[\\W_0-9]{0,2}[sсѕşșśŝṡ5]{1,3}[\\W_0-9]{0,2}[oоөօ0óòôö"
+        },
+        {
+          "name": "pt",
+          "size": 20170,
+          "hits": [],
+          "preview": "\\b[aаɑαáàâäãåąăȧǎæ]{1,3}[\\W_0-9]{0,2}[nппонνℕñ]{1,3}[\\W_0-9]{0,2}[uᴜүυսúüԱцҗүү]{1,3}[\\W_0-9]{0,2}[sсѕşșśŝṡ5]{1,3}\\b# ânus (anus)\r \\b[a-z0-9_]{0,2}[aаɑαáàâäãåąăȧ"
+        },
+        {
+          "name": "nl",
+          "size": 22671,
+          "hits": [],
+          "preview": "# Dutch\r # Last updated: 12.03.2017\r \\baap\\b#\"Aap (literally: \"ape\" or \"monkey\") is an ethnic slur, for people of African or Indonesian descent.\"\r aardappels( )"
+        },
+        {
+          "name": "de",
+          "size": 40868,
+          "hits": [],
+          "preview": "\\b[aаɑαáàâäãåąăȧǎæ]([sсѕşșśŝṡ5]|ß){1,3}[iі¡íìîïįīǐіιℐ1]\\b# assi / aßi (Derogatory term for people of Middle Eastern origin)\r \\b[a-z0-9_]{0,2}[aаɑαáàâäãåąăȧǎæ]{1"
+        },
+        {
+          "name": "fr",
+          "size": 2003,
+          "hits": [],
+          "preview": "abruti(e)?#Idiot\r allumé(e)?#\r allumeuse#\r bais(é|e)(r)?#Fucked\r \\bb(â|a)tard\\b#Bastard\r bâton merdeux#\r beauf#\r bigornette#\r bloblos#\r bougnoul#Sandnigger\r bou"
+        },
+        {
+          "name": "ja",
+          "size": 3653,
+          "hits": [],
+          "preview": "あいえき#Sexual fluids\r アジアのかわいい女の子#\r アスホール#\r アナリングス#\r アナル#\r あほ#Fool! Idiot! Moron!\r いい加減にしろ#Stop messing around\r いたずら#\r いぬごろし#Dog killer\r いやらしい#disgusting, lewd, i"
+        },
+        {
+          "name": "tr",
+          "size": 6370,
+          "hits": [],
+          "preview": "\\bamcığ\\w*\\b\r \\bamcık\\w*\\b\r amı\r amlar\r \\bçingene\\w*\\b\r göt\r göte\r \\bgötler\\w*\\b\r götte(n)?\r götü(n)?\r \\bgötveren\\w*\\b\r \\bkaltağ\\w*\\b\r kaltak\r \\bkaltaklar\\w*\\b\r"
+        },
+        {
+          "name": "pl",
+          "size": 7045,
+          "hits": [],
+          "preview": "\\bburdel\\w*\\b\r \\bchuj\\w*\\b\r ciota#wanker\r \\bcipa\\b\r \\bcyc\\b\r debil\r do( )*kurwy( )*nędzy\r \\bdupa\\b\r dupek\r dziwka\r fiut(a)?\r gówno\r \\bhuj\\b\r jajco\r \\bjajo\\b\r je"
+        },
+        {
+          "name": "ko",
+          "size": 4336,
+          "hits": [],
+          "preview": "\\bjot같\\b\r \\bsibal\\b\r \\btlqkf\\b\r ㄱㅅㄲ\r 같은새끼\r 개가튼\r 개가튼년\r 개가튼뇬\r 개같\r 개같은년\r 개고치\r 개너미\r 개넘\r 개넷\r 개년\r 개념빠가\r 개놈\r 개늠\r 개독\r 개떡\r 개떵\r 개똥\r 개라슥\r 개련\r 개마이\r 개보지\r 개보지년\r 개부달\r 개부랄\r 개불랄"
+        },
+        {
+          "name": "bot_names_en",
+          "size": 2870,
+          "hits": [
+            "missile"
+          ],
+          "preview": "Poncho3\r Turbo_78\r Pronto\r Undo\r Bomber\r DUTY\r Alice\r Player354\r Crab\r Chunk\r xNagibatorx\r Ruslan13\r FinalBlow1\r _cracker\r LawBreaker_12\r Cruncner\r Omae Wa Mou "
+        },
+        {
+          "name": "names",
+          "size": 3525,
+          "hits": [
+            "loc"
+          ],
+          "preview": "# Forbidden names\r # Last updated: 09.06.2017\r #007#James Bond\r adam( )*warlock#Marvel\r admin#\r administrator#\r adonai#\r all(a)+h#\r alucard#Castlevania\r amatera"
+        },
+        {
+          "name": "en",
+          "size": 47300,
+          "hits": [],
+          "preview": "\\b[a-z0-9_]{0,2}[aаɑαáàâäãåąăȧǎæ]{1,3}[\\W_0-9]{0,2}[cсçčćĉċçс]{1,3}[\\W_0-9]{0,2}[rŕřŗṙяℝ]{1,3}[\\W_0-9]{0,2}[oоөօ0óòôöõøōǒȯœоο]{1,3}[\\W_0-9]{0,2}[tтτttṫťțṭʇ]{1,3"
+        },
+        {
+          "name": "device_analyzer_android_gpu_garbage",
+          "size": 2349,
+          "hits": [],
+          "preview": "Adreno 130,\r Adreno (TM) 130,\r Adreno 200,\r Adreno (TM) 200,\r Adreno 202,\r Adreno (TM) 202,\r Adreno 203,\r Adreno (TM) 203,\r Adreno 205,\r Adreno (TM) 205,\r Adren"
+        },
+        {
+          "name": "sv",
+          "size": 2303,
+          "hits": [],
+          "preview": "# Swedish\r # Last updated: 12.03.2017\r arsle#ass\r \\b\\w*arsel\\w*\\b#ass\r \\bbög\\b#faggot\r brutta#\r \\bfan\\b#damn\r fitta#cunt \r fittig#\r flens#dick cheese\r \\bhård\\b#"
+        },
+        {
+          "name": "IAPProductCatalog",
+          "size": 363,
+          "hits": [
+            "loc",
+            "data"
+          ],
+          "preview": "{\"appleSKU\":\"\",\"appleTeamID\":\"\",\"enableCodelessAutoInitialization\":false,\"products\":[{\"id\":\"\",\"type\":0,\"storeIDs\":[],\"defaultDescription\":{\"googleLocale\":4,\"tit"
+        },
+        {
+          "name": "device_analyzer_android_cpu_garbage",
+          "size": 2766,
+          "hits": [],
+          "preview": "Qualcomm MSM8260 Snapdragon S3,\r Qualcomm MSM7227A Snapdragon S1,\r Qualcomm MSM8255 Snapdragon S2,\r Qualcomm MSM8225 Snapdragon S4 Play,\r Qualcomm MSM8227 Snapd"
+        },
+        {
+          "name": "ru_base",
+          "size": 4286,
+          "hits": [],
+          "preview": "\\bebat\\b\r \\bhren\\b\r \\bhuilo\\b\r \\bhuy\\b\r \\bhuylo\\b\r \\bmanda\\b\r \\bsrat'\\b\r blyad\r blyat\r dermo\r drochit\r ebar\r eblo\r ebnut\r gandon\r govno\r kacap\r khuyovomeaning# "
+        },
+        {
+          "name": "domains",
+          "size": 9215,
+          "hits": [
+            "data"
+          ],
+          "preview": "# Based on http://data.iana.org/TLD/tlds-alpha-by-domain.txt\r # Version 2023072000, Last Updated Thu Jul 20 07:07:01 2023 UTC\r AAA\r AARP\r ABB\r ABBOTT\r ABBVIE\r A"
+        },
+        {
+          "name": "permissions_info",
+          "size": 41993,
+          "hits": [
+            "loc",
+            "data"
+          ],
+          "preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r <root>\r  <Permissions>\r   <Permission apiLevel=\"1\" category=\"\" constantValue=\"android.permission.ACCESS_CHECKIN_PROPERTI"
+        },
+        {
+          "name": "ru",
+          "size": 8177,
+          "hits": [],
+          "preview": "(а|a)(н|n)(а|a)л\\b\r (а|a)(х|x)(у|y)(е|e)(н|n)(н|n)\\w*\r (а|a)(х|x)(у|y)(е|e)(т|t)ь#\r (а|a)(х|x)(у|y)(е|e)вши\\w*\r (а|a)(х|x)(у|y)(е|e)л\\w*\r (а|a)(х|x)(у|y)и(т|t)("
+        },
+        {
+          "name": "el",
+          "size": 4531,
+          "hits": [],
+          "preview": "Χ(ο|ό)(ύ|υ)κ(ε|έ)ρ#hoyker#whore\r Π(ό|ο)ρν(η|ή)#porni#whore\r Π(ο|ό)ρν(ί|ι)δ(ι|ί)(ο|ό)#pornidio#youngwhore\r Π(ο|ό)(υ|ύ)τ(ά|α)ν(α|ά)#poutana#whore\r Π(ο|ό)(υ|ύ)τ(α|"
+        },
+        {
+          "name": "it",
+          "size": 3049,
+          "hits": [],
+          "preview": "affanculo\r allupato\r ammucchiata\r anale\r arrapat(o|i|e)\r arrus(a|o)\r asino\r assatanato\r bagascia\r bagassa\r bagnarsi\r baldracca\r balle\r \\bbastard(a|o)\\b\r battere"
+        }
+      ],
+      "MonoBehaviour": [
+        {
+          "name": "CannonHits",
+          "hits": [
+            "cannon"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "CannonShots",
+          "hits": [
+            "cannon"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "KillsAircraft",
+          "hits": [
+            "aircraft"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "KillsHelicopter",
+          "hits": [
+            "helicopter"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "LaunchedAircrafts",
+          "hits": [
+            "aircraft"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "LaunchedHelicopters",
+          "hits": [
+            "helicopter"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "MissileShots",
+          "hits": [
+            "missile"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "MissilesHits",
+          "hits": [
+            "missile"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "TorpedoHits",
+          "hits": [
+            "torpedo"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        },
+        {
+          "name": "TorpedoShots",
+          "hits": [
+            "torpedo"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name"
+          ]
+        }
+      ],
+      "SpriteCount": 746,
+      "Texture2DCount": 2327
+    },
+    "sharedassets0.assets": {
+      "TextAsset": [
+        {
+          "name": "PreloaderLocalization",
+          "size": 12739,
+          "hits": [
+            "loc",
+            "english"
+          ],
+          "preview": "Keys;English;Russian;German;Spanish;Portuguese;Chinese;Chinese (Traditional);French;Japanese;Korean;Italian;Polish;Turkish;Thai;Vietnamese;Portuguese (Brazil);S"
+        }
+      ],
+      "MonoBehaviour": [],
+      "SpriteCount": 12,
+      "Texture2DCount": 5
+    }
+  },
+  "bundles": {
+    "contentseparated_assets_achievements_achievement_battleshipwonbattle_3.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_achievements_achievement_damagebyautocannon_1.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_achievements_achievement_damagebycannon_5.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_achievements_achievement_damagebytorpedolauncher_5.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_achievements_achievement_destroysameclassships_3.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_achievements_achievement_destroyshipsatshortrange_5.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_achievements_achievement_destroyshipsbyramming_1.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_adventcalendar_ac110_locked.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_adventcalendar_ac111_locked.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 1,
+      "Texture2DCount": 1
+    },
+    "contentseparated_assets_assets_addressables_content_decoys_shiptorpedodecoy.prefab.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [
+        {
+          "name": "ShipTorpedoDecoyConsumableApplyEffectConfig",
+          "hits": [
+            "config",
+            "ship",
+            "torpedo"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name",
+            "serializationData",
+            "_default"
+          ]
+        }
+      ],
+      "SpriteCount": 0,
+      "Texture2DCount": 3
+    },
+    "contentseparated_assets_assets_addressables_content_effects_camoskins_p_vfx_camo_spectralguest.prefab.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_addressables_content_effects_explosions_p_vfx_helicopterwindwinter.prefab.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_addressables_content_effects_smoke_aircraftsmokesmall.prefab.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_addressables_content_sounds_ships_tank.asset.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_addressables_content_sounds_weapons_cannon410mm.asset.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [
+        {
+          "name": "Cannon410mm",
+          "hits": [
+            "cannon"
+          ],
+          "keys": [
+            "m_GameObject",
+            "m_Enabled",
+            "m_Script",
+            "m_Name",
+            "_soundType",
+            "_fireSoundEnd",
+            "_prepareToFireSounds",
+            "_fireSounds",
+            "_fireSoundsDistant",
+            "_fireSoundsCockpit",
+            "_fireSoundsUnderwater",
+            "_reloadStartSounds",
+            "_reloadFinishSounds",
+            "_overheatSounds"
+          ]
+        }
+      ],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_flymode.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_forsageoff.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_forsageon.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_grenadelauncher2off.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_grenadelauncher2on.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_grenadelauncheroff.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_grenadelauncheron.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_missilebatteryoff.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_b1n_missilebatteryon.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_f14_break.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_f14_f14.controller.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_f14_forsage.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_f14_normalspeed.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_f18fsuperhornet_f18fsuperhornet.controller.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    },
+    "contentseparated_assets_assets_content_animations_aircrafts_f18fsuperhornet_f18fsuperhornet_flymode.anim.bundle": {
+      "TextAsset": [],
+      "MonoBehaviour": [],
+      "SpriteCount": 0,
+      "Texture2DCount": 0
+    }
+  },
+  "il2cpp": {
+    "GameAssembly_exists": true,
+    "GameAssembly_size_mb": 108.1,
+    "global_metadata_exists": true,
+    "global_metadata_size_mb": 29.86,
+    "metadata_sample_symbols": [
+      "RicochetEffectConfig",
+      "_selectStateSwitcher",
+      "TutorialStates_",
+      "_lockedStateSwitcher",
+      "UIWinRateStat",
+      "_clanBattleStateSwitcher",
+      "NetworkStateSyncRPC2NetworkSyncBattleStateRPC8NetworkDestroyMissingViewRPC",
+      "_convertStateSwitcher",
+      "GetItemState6AWS",
+      "SetClanMemberRole8AWS",
+      "GetEventPassState6AWS",
+      "GetGachaState",
+      "GetInboxState",
+      "GetPlayerState",
+      "echanicNotificationDGetBattleExperienceConversionState",
+      "RPC0NetworkSwitchFireModeRPC8NetworkSyncSubsystemStateRPC",
+      "UpgradeBuildLayerState",
+      "_tierStateSwitcher",
+      "_rarityStateSwitcher",
+      "InputBindingConfiguration",
+      "st_SameShipTypeDestroyedCount4st_ShipsDestroyedByRamming4st_HealthRestoredBeyondMax",
+      "NetworkSendDeactivationStateRPC",
+      "_reusableStateSwitcher",
+      "CriticalState",
+      "DamageWeapon",
+      "DamageWeaponRepaired",
+      "CustomizeEmptyState",
+      "GameModeStatuses",
+      "BuildRoles",
+      "UIQuitGameConfirmation8UIShipGearNeutralAbbreviated8UIShipGearReverseAbbreviated8UILeaveMasterFromRoomMessagefUIMatchmakingPlayWithFriendsWarningCreateCustomGame",
+      "UIALL2UIPlayerShipIsNullMessage",
+      "UIRequiredPlayerStatus",
+      "UIRequiredPlayerStatusMessage",
+      "haseInsufficientMoneyHUIPurchaseInsufficientMoneyStatement",
+      "UIItemTierDoesntMatchShipTier"
+    ]
+  }
+}

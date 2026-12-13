@@ -13,52 +13,140 @@ import { CompareView } from './components/CompareView';
 import { LoadoutBuilderView } from './components/LoadoutBuilderView';
 import { MarketTaxView } from './components/MarketTaxView';
 import { SHIPS } from './data/ships';
-import type { StatMode } from './types/mw';
+import { WEAPONS } from './data/weapons';
+import type { StatMode, WeaponCategory } from './types/mw';
 
 type MainTab = 'catalog' | 'builder' | 'compare' | 'market';
 
+function parseHashState() {
+  const raw = window.location.hash.replace(/^#/, '');
+  const [tabPart, queryPart] = raw.split('?');
+  const params = new URLSearchParams(queryPart || '');
+  const tab: MainTab =
+    tabPart === 'builder' || tabPart === 'compare' || tabPart === 'market' ? tabPart : 'catalog';
+  const stat: StatMode = params.get('stat') === 'base' ? 'base' : 'max';
+  const ship = params.get('ship') || '';
+  const mode: 'ships' | 'weapons' = params.get('mode') === 'weapons' ? 'weapons' : 'ships';
+  const a = params.get('a') || '';
+  const b = params.get('b') || '';
+  const cat = (params.get('cat') as WeaponCategory | null) || undefined;
+  return { tab, stat, ship, mode, a, b, cat };
+}
+
+function buildHashUrl(
+  tab: MainTab,
+  params: Record<string, string | undefined>
+): string {
+  const sp = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v) sp.set(k, v);
+  }
+  const qs = sp.toString();
+  return qs ? `#${tab}?${qs}` : `#${tab}`;
+}
+
 const TABS: Array<{ id: MainTab; label: string; icon: React.ReactNode }> = [
-  { id: 'catalog', label: 'Database Catalog', icon: <Database className="w-4 h-4" /> },
-  { id: 'builder', label: 'Loadout & DPM', icon: <Wrench className="w-4 h-4" /> },
-  { id: 'compare', label: 'Head-to-Head', icon: <GitCompareArrows className="w-4 h-4" /> },
-  { id: 'market', label: 'Artcoin Tax', icon: <Coins className="w-4 h-4" /> },
+  { id: 'catalog', label: 'Database', icon: <Database className="w-3.5 h-3.5" /> },
+  { id: 'builder', label: 'Loadout & DPM', icon: <Wrench className="w-3.5 h-3.5" /> },
+  { id: 'compare', label: 'Compare', icon: <GitCompareArrows className="w-3.5 h-3.5" /> },
+  { id: 'market', label: 'Market Tax', icon: <Coins className="w-3.5 h-3.5" /> },
 ];
 
 export function App() {
-  const getInitialTab = (): MainTab => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash === 'builder' || hash === 'compare' || hash === 'market') return hash;
-    return 'catalog';
-  };
+  const initial = parseHashState();
 
-  const [activeTab, setActiveTab] = useState<MainTab>(getInitialTab);
-  const [statMode, setStatMode] = useState<StatMode>('max');
-  const [builderShipId, setBuilderShipId] = useState<string>(SHIPS[0].id);
-  const [compareMode, setCompareMode] = useState<'ships' | 'weapons'>('ships');
-  const [compareShipId, setCompareShipId] = useState<string>(SHIPS[0].id);
-  const [compareWeaponId, setCompareWeaponId] = useState<string>('atmaca');
+  const [activeTab, setActiveTab] = useState<MainTab>(initial.tab);
+  const [statMode, setStatMode] = useState<StatMode>(initial.stat);
+  const [builderShipId, setBuilderShipId] = useState<string>(
+    initial.ship && SHIPS.some((s) => s.id === initial.ship) ? initial.ship : SHIPS[0].id
+  );
+  const [compareMode, setCompareMode] = useState<'ships' | 'weapons'>(initial.mode);
+  const [compareShipAId, setCompareShipAId] = useState<string>(
+    initial.mode === 'ships' && initial.a && SHIPS.some((s) => s.id === initial.a)
+      ? initial.a
+      : SHIPS[0].id
+  );
+  const [compareShipBId, setCompareShipBId] = useState<string>(
+    initial.mode === 'ships' && initial.b && SHIPS.some((s) => s.id === initial.b)
+      ? initial.b
+      : SHIPS[1]?.id || SHIPS[0].id
+  );
+  const [compareWeaponAId, setCompareWeaponAId] = useState<string>(
+    initial.mode === 'weapons' && initial.a && WEAPONS.some((w) => w.id === initial.a)
+      ? initial.a
+      : WEAPONS[0].id
+  );
+  const [compareWeaponBId, setCompareWeaponBId] = useState<string>(
+    initial.mode === 'weapons' && initial.b && WEAPONS.some((w) => w.id === initial.b)
+      ? initial.b
+      : WEAPONS[1]?.id || WEAPONS[0].id
+  );
+  const [compareWeaponCat, setCompareWeaponCat] = useState<WeaponCategory | undefined>(
+    initial.cat
+  );
 
   useEffect(() => {
-    if (!window.history.state?.tab) {
-      window.history.replaceState({ tab: activeTab }, '', `#${activeTab}`);
-    }
-
-    const onPopState = (e: PopStateEvent) => {
-      const nextTab = e.state?.tab as MainTab | undefined;
-      if (nextTab && ['catalog', 'builder', 'compare', 'market'].includes(nextTab)) {
-        setActiveTab(nextTab);
-        if (e.state?.builderShipId) setBuilderShipId(e.state.builderShipId);
-        if (e.state?.compareMode) setCompareMode(e.state.compareMode);
-        if (e.state?.compareShipId) setCompareShipId(e.state.compareShipId);
-        if (e.state?.compareWeaponId) setCompareWeaponId(e.state.compareWeaponId);
+    const onPopState = () => {
+      const parsed = parseHashState();
+      setActiveTab(parsed.tab);
+      setStatMode(parsed.stat);
+      if (parsed.ship && SHIPS.some((s) => s.id === parsed.ship)) {
+        setBuilderShipId(parsed.ship);
+      }
+      setCompareMode(parsed.mode);
+      if (parsed.mode === 'ships') {
+        if (parsed.a && SHIPS.some((s) => s.id === parsed.a)) setCompareShipAId(parsed.a);
+        if (parsed.b && SHIPS.some((s) => s.id === parsed.b)) setCompareShipBId(parsed.b);
       } else {
-        setActiveTab('catalog');
+        if (parsed.a && WEAPONS.some((w) => w.id === parsed.a)) setCompareWeaponAId(parsed.a);
+        if (parsed.b && WEAPONS.some((w) => w.id === parsed.b)) setCompareWeaponBId(parsed.b);
+        if (parsed.cat) setCompareWeaponCat(parsed.cat);
       }
     };
 
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  // Keep current URL hash in sync when state changes inside active tab (without polluting history)
+  useEffect(() => {
+    if (window.history.state?.modal) return;
+    let url = `#${activeTab}`;
+    if (activeTab === 'builder') {
+      url = buildHashUrl('builder', { ship: builderShipId, stat: statMode });
+    } else if (activeTab === 'compare') {
+      url =
+        compareMode === 'ships'
+          ? buildHashUrl('compare', {
+              mode: 'ships',
+              a: compareShipAId,
+              b: compareShipBId,
+              stat: statMode,
+            })
+          : buildHashUrl('compare', {
+              mode: 'weapons',
+              cat: compareWeaponCat,
+              a: compareWeaponAId,
+              b: compareWeaponBId,
+              stat: statMode,
+            });
+    } else {
+      url = buildHashUrl(activeTab, { stat: statMode });
+    }
+    if (window.location.hash !== url) {
+      window.history.replaceState({ tab: activeTab }, '', url);
+    }
+  }, [
+    activeTab,
+    statMode,
+    builderShipId,
+    compareMode,
+    compareShipAId,
+    compareShipBId,
+    compareWeaponAId,
+    compareWeaponBId,
+    compareWeaponCat,
+  ]);
 
   const navigateToTab = useCallback(
     (
@@ -70,15 +158,53 @@ export function App() {
         compareWeaponId?: string;
       }
     ) => {
+      const nextBuilderShip = extra?.builderShipId ?? builderShipId;
+      const nextCompareMode = extra?.compareMode ?? compareMode;
+      const nextCompareShipA = extra?.compareShipId ?? compareShipAId;
+      const nextCompareWeaponA = extra?.compareWeaponId ?? compareWeaponAId;
+
       if (extra?.builderShipId) setBuilderShipId(extra.builderShipId);
       if (extra?.compareMode) setCompareMode(extra.compareMode);
-      if (extra?.compareShipId) setCompareShipId(extra.compareShipId);
-      if (extra?.compareWeaponId) setCompareWeaponId(extra.compareWeaponId);
+      if (extra?.compareShipId) setCompareShipAId(extra.compareShipId);
+      if (extra?.compareWeaponId) {
+        setCompareWeaponAId(extra.compareWeaponId);
+        const found = WEAPONS.find((w) => w.id === extra.compareWeaponId);
+        if (found) setCompareWeaponCat(found.category);
+      }
 
       setActiveTab(tab);
-      window.history.pushState({ tab, ...extra }, '', `#${tab}`);
+      let url = `#${tab}`;
+      if (tab === 'builder') {
+        url = buildHashUrl('builder', { ship: nextBuilderShip, stat: statMode });
+      } else if (tab === 'compare') {
+        url =
+          nextCompareMode === 'ships'
+            ? buildHashUrl('compare', {
+                mode: 'ships',
+                a: nextCompareShipA,
+                b: compareShipBId,
+                stat: statMode,
+              })
+            : buildHashUrl('compare', {
+                mode: 'weapons',
+                a: nextCompareWeaponA,
+                b: compareWeaponBId,
+                stat: statMode,
+              });
+      } else {
+        url = buildHashUrl(tab, { stat: statMode });
+      }
+      window.history.pushState({ tab }, '', url);
     },
-    []
+    [
+      builderShipId,
+      compareMode,
+      compareShipAId,
+      compareShipBId,
+      compareWeaponAId,
+      compareWeaponBId,
+      statMode,
+    ]
   );
 
   const handleOpenInBuilder = (shipId: string) => {
@@ -94,42 +220,34 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col text-slate-100">
-      {/* Top Command HUD Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090d16]/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          {/* Brand */}
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800/90 border border-slate-700/80 text-sky-400">
-                <Radar className="w-5 h-5" />
+    <div className="min-h-screen flex flex-col bg-[#090D16] text-slate-100">
+      {/* Compact CIC Command Bar */}
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#090D16]/95">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-900 border border-slate-800 text-amber-500">
+                <Radar className="w-4 h-4" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="text-base sm:text-lg font-semibold tracking-tight text-slate-100">
-                    MW Command Hub
-                  </h1>
-                  <span className="hidden sm:inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-mono-stat font-medium bg-slate-800 text-slate-300 border border-slate-700">
-                    TIER III
-                  </span>
-                </div>
-                <p className="text-xs text-slate-400">
-                  Naval Database & Loadout Calculator
-                </p>
+              <div className="flex items-baseline gap-2">
+                <h1 className="text-sm font-bold tracking-wider uppercase text-slate-100">
+                  MW // CIC
+                </h1>
+                <span className="hidden sm:inline-block font-mono-stat text-[10px] text-slate-500 uppercase">
+                  NAVAL TELEMETRY DB
+                </span>
               </div>
             </div>
 
-            {/* Mobile Stat Toggle */}
             <div className="md:hidden">
               <StatModeToggle statMode={statMode} onChange={setStatMode} />
             </div>
           </div>
 
-          {/* Navigation + Desktop Stat Toggle */}
-          <div className="flex items-center justify-between md:justify-end gap-3 overflow-x-auto pb-1 md:pb-0">
+          <div className="flex items-center justify-between md:justify-end gap-2.5 overflow-x-auto">
             <nav
               aria-label="Primary Navigation"
-              className="inline-flex items-center gap-1 rounded-lg bg-slate-900/80 p-1 border border-slate-800"
+              className="inline-flex items-center gap-1 rounded-md bg-slate-900 p-0.5 border border-slate-800"
             >
               {TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -140,21 +258,14 @@ export function App() {
                     onClick={() => {
                       if (tab.id !== activeTab) navigateToTab(tab.id);
                     }}
-                    className={`relative flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive ? 'text-slate-100' : 'text-slate-400 hover:text-slate-200'
+                    className={`relative flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                      isActive
+                        ? 'text-amber-400 bg-slate-950 border border-amber-500/40'
+                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="active-nav-pill"
-                        transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                        className="absolute inset-0 rounded-md bg-slate-800 border border-slate-700"
-                      />
-                    )}
-                    <span className="relative z-10 flex items-center gap-1.5">
-                      {tab.icon}
-                      <span>{tab.label}</span>
-                    </span>
+                    {tab.icon}
+                    <span>{tab.label}</span>
                   </button>
                 );
               })}
@@ -168,14 +279,14 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+      <main className="flex-1 max-w-[1400px] w-full mx-auto px-3 sm:px-5 py-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.14 }}
           >
             {activeTab === 'catalog' && (
               <CatalogView
@@ -196,8 +307,19 @@ export function App() {
               <CompareView
                 statMode={statMode}
                 initialMode={compareMode}
-                initialShipId={compareShipId}
-                initialWeaponId={compareWeaponId}
+                initialShipId={compareShipAId}
+                initialShipBId={compareShipBId}
+                initialWeaponId={compareWeaponAId}
+                initialWeaponBId={compareWeaponBId}
+                initialWeaponCategory={compareWeaponCat}
+                onSyncState={(next) => {
+                  setCompareMode(next.mode);
+                  setCompareShipAId(next.shipAId);
+                  setCompareShipBId(next.shipBId);
+                  setCompareWeaponAId(next.weaponAId);
+                  setCompareWeaponBId(next.weaponBId);
+                  setCompareWeaponCat(next.weaponCategory);
+                }}
               />
             )}
             {activeTab === 'market' && <MarketTaxView />}
@@ -205,12 +327,12 @@ export function App() {
         </AnimatePresence>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-800/70 bg-[#040911]/80 py-4 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>MW Command Hub — Modern Warships Tactical Loadout & Market Utility</span>
-          <span className="font-mono-stat">
-            STAT MODE: <strong className="text-cyan-400 uppercase">{statMode}</strong> • TIER III META
+      {/* Compact Status Footer */}
+      <footer className="border-t border-slate-800 bg-[#090D16] py-2.5 px-3 sm:px-5">
+        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] font-mono-stat text-slate-500">
+          <span>MW // COMMAND INFORMATION CENTER</span>
+          <span>
+            MODE: <strong className="text-amber-500 uppercase">{statMode}</strong>
           </span>
         </div>
       </footer>
@@ -226,14 +348,14 @@ function StatModeToggle({
   onChange: (mode: StatMode) => void;
 }) {
   return (
-    <div className="inline-flex items-center gap-1 rounded-lg bg-slate-900/90 p-1 border border-slate-800">
-      <Sliders className="w-3.5 h-3.5 text-slate-500 ml-1.5 mr-0.5 hidden sm:block" />
+    <div className="inline-flex items-center gap-0.5 rounded-md bg-slate-900 p-0.5 border border-slate-800">
+      <Sliders className="w-3 h-3 text-slate-500 ml-1.5 mr-0.5 hidden sm:block" />
       <button
         type="button"
         onClick={() => onChange('base')}
-        className={`rounded-md px-2.5 py-1 text-[11px] font-mono-stat font-medium uppercase transition-colors cursor-pointer ${
+        className={`rounded-sm px-2 py-1 text-[11px] font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
           statMode === 'base'
-            ? 'bg-slate-800 text-slate-100 border border-slate-700'
+            ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
             : 'text-slate-400 hover:text-slate-200 border border-transparent'
         }`}
       >
@@ -242,13 +364,13 @@ function StatModeToggle({
       <button
         type="button"
         onClick={() => onChange('max')}
-        className={`rounded-md px-2.5 py-1 text-[11px] font-mono-stat font-medium uppercase transition-colors cursor-pointer ${
+        className={`rounded-sm px-2 py-1 text-[11px] font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
           statMode === 'max'
-            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+            ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
             : 'text-slate-400 hover:text-slate-200 border border-transparent'
         }`}
       >
-        Max Upgrade
+        Max
       </button>
     </div>
   );

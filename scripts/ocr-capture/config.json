@@ -1,0 +1,17 @@
+{
+  "title_box": [
+    0.5088,
+    0.0837,
+    0.7507,
+    0.1268
+  ],
+  "panel_box": [
+    0.5132,
+    0.1333,
+    0.9794,
+    0.6941
+  ],
+  "hotkey_new_item": "f10",
+  "hotkey_capture": "f9",
+  "hotkey_exit": "f12"
+}

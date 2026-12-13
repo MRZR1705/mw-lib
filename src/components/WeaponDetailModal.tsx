@@ -41,7 +41,7 @@ export function WeaponDetailModal({
   const handleSpecChange = onSpecChange ?? setLocalSpec;
 
   const specDef = useMemo(
-    () => (weapon ? findWeaponSpecialization(weapon.id, weapon.name) : null),
+    () => (weapon ? findWeaponSpecialization(weapon.id, weapon.name, weapon.category) : null),
     [weapon]
   );
 
@@ -88,7 +88,7 @@ export function WeaponDetailModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.18 }}
             onClick={(e) => e.stopPropagation()}
-            className="hud-panel w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 space-y-5"
+            className="hud-panel w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-md p-4 sm:p-5 space-y-4"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
@@ -492,7 +492,7 @@ export function WeaponDetailModal({
                     onCompare(weapon.id);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 px-4 py-2 text-xs font-medium text-sky-200 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-3.5 py-1.5 text-xs font-mono-stat uppercase text-amber-300 transition-colors cursor-pointer"
                 >
                   <Crosshair className="w-3.5 h-3.5" />
                   Compare Weapon

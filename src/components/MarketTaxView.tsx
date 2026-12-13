@@ -39,26 +39,17 @@ export function MarketTaxView() {
   const targetNet = targetSellPrice - targetTax;
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="hud-panel rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="rounded-lg bg-amber-500/15 border border-amber-400/30 p-2.5 text-amber-300">
-            <Coins className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-base font-bold uppercase tracking-wider text-slate-100">
-              Artcoin Market Tax Terminal
-            </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Standard Modern Warships Market fee is <strong className="text-amber-300">20%</strong>{' '}
-              deducted from every completed sale.
-            </p>
-          </div>
+    <div className="space-y-4">
+      {/* Compact Presets Bar (No decorative hero banner) */}
+      <div className="hud-panel rounded-md p-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs font-mono-stat uppercase text-slate-300">
+          <Coins className="w-4 h-4 text-amber-500" />
+          <span>Market Tax Rate:</span>
+          <strong className="text-amber-400">20.0%</strong>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] uppercase tracking-wider text-slate-500 mr-1">
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="text-[10px] font-mono-stat uppercase tracking-wider text-slate-500 mr-1">
             Presets:
           </span>
           {PRESETS.map((p) => (
@@ -69,7 +60,7 @@ export function MarketTaxView() {
                 setSellPrice(String(p.price));
                 setBuyPrice(String(p.price));
               }}
-              className="rounded-md bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer"
+              className="rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2 py-0.5 text-[11px] font-mono-stat text-slate-300 hover:text-amber-400 transition-colors cursor-pointer"
             >
               {p.label} ({formatNumber(p.price)})
             </button>
@@ -78,22 +69,22 @@ export function MarketTaxView() {
       </div>
 
       {/* Two Calculators Side-by-Side */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Left: Net Artcoin Received */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="hud-panel rounded-xl p-6 space-y-5"
+          transition={{ duration: 0.16 }}
+          className="hud-panel rounded-md p-4 space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
             <div className="flex items-center gap-2">
-              <Percent className="w-4 h-4 text-cyan-400" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-300">
+              <Percent className="w-3.5 h-3.5 text-amber-500" />
+              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-200">
                 Net Sale Proceeds (20% Tax)
               </h3>
             </div>
-            <span className="font-mono-stat text-[11px] text-slate-400">TAX: 20.0%</span>
+            <span className="font-mono-stat text-[10px] text-slate-500">TAX: 20.0%</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -176,19 +167,19 @@ export function MarketTaxView() {
 
         {/* Right: Break-Even & Target Price */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25, delay: 0.05 }}
-          className="hud-panel rounded-xl p-6 space-y-5"
+          transition={{ duration: 0.16, delay: 0.04 }}
+          className="hud-panel rounded-md p-4 space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
+          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
             <div className="flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-emerald-400" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-300">
-                Break-Even & Target Sell Price
+              <Calculator className="w-3.5 h-3.5 text-amber-500" />
+              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-200">
+                Break-Even &amp; Target Sell Price
               </h3>
             </div>
-            <span className="font-mono-stat text-[11px] text-slate-400">÷ 0.80 FORMULA</span>
+            <span className="font-mono-stat text-[10px] text-slate-500">÷ 0.80 FORMULA</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

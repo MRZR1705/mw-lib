@@ -3,15 +3,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Anchor,
   ArrowUpDown,
+  ChevronDown,
   Crosshair,
   Eye,
+  Filter,
   Lock,
+  RotateCcw,
   Search,
   Shield,
   SlidersHorizontal,
   Sparkles,
   Unlock,
   Wrench,
+  X,
 } from 'lucide-react';
 import { SHIPS } from '../data/ships';
 import { WEAPONS } from '../data/weapons';
@@ -21,7 +25,6 @@ import {
   formatCompact,
   formatNumber,
   getDefaultLoadout,
-  getRarityStyles,
   matchesSearch,
   WEAPON_CATEGORIES,
 } from '../utils/calculations';
@@ -76,6 +79,32 @@ export function CatalogView({
   const [visibleLimit, setVisibleLimit] = useState(24);
   const [selectedWeapon, setSelectedWeapon] = useState<Weapon | null>(null);
   const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
+
+  // Sidebar & Mobile Drawer state
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [openAccordions, setOpenAccordions] = useState({
+    tier: true,
+    rarity: true,
+    classCat: true,
+  });
+
+  const activeFilterCount =
+    (tierFilter !== 'All' ? 1 : 0) +
+    (rarityFilter !== 'All' ? 1 : 0) +
+    (subTab === 'ships' ? (shipClassFilter !== 'All' ? 1 : 0) : weaponCatFilter !== 'All' ? 1 : 0);
+
+  const handleResetFilters = () => {
+    setTierFilter('All');
+    setRarityFilter('All');
+    setShipClassFilter('All');
+    setWeaponCatFilter('All');
+    setVisibleLimit(24);
+  };
+
+  const toggleAccordion = (key: 'tier' | 'rarity' | 'classCat') => {
+    setOpenAccordions((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   useEffect(() => {
     const onPopState = () => {
@@ -194,255 +223,425 @@ export function CatalogView({
     return list;
   }, [search, tierFilter, rarityFilter, weaponCatFilter, sortKey, sortAsc, statMode]);
 
-  return (
-    <div className="space-y-6">
-      {/* Sub-navigation & Search Controls */}
-      <div className="hud-panel rounded-xl p-4 space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          {/* Sub-tab switch */}
-          <div className="inline-flex rounded-lg bg-slate-900/90 p-1 border border-slate-800 self-start">
+  const renderFilterSidebarContent = (isMobile = false) => (
+    <div className="space-y-3">
+      {/* Sidebar Header + Reset */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-slate-800">
+        <div className="flex items-center gap-1.5">
+          <Filter className="w-3.5 h-3.5 text-amber-500" />
+          <span className="text-xs font-bold uppercase tracking-widest text-slate-200">
+            Filters
+          </span>
+          {activeFilterCount > 0 && (
+            <span className="font-mono-stat text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-amber-500/15 text-amber-400 border border-amber-500/40">
+              {activeFilterCount}
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            disabled={activeFilterCount === 0}
+            onClick={handleResetFilters}
+            className="inline-flex items-center gap-1 rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2 py-1 text-[10px] font-mono-stat uppercase text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-3 h-3" />
+            Reset
+          </button>
+          {isMobile && (
             <button
               type="button"
-              onClick={() => setSubTab('ships')}
-              className={`flex items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                subTab === 'ships'
-                  ? 'bg-slate-800 text-slate-100 border border-slate-700'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
+              onClick={() => setMobileDrawerOpen(false)}
+              aria-label="Close filters"
+              className="rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 p-1 text-slate-400 hover:text-slate-100 cursor-pointer"
             >
-              <Anchor className="w-3.5 h-3.5 text-sky-400" />
-              Ships ({SHIPS.length})
+              <X className="w-3.5 h-3.5" />
             </button>
-            <button
-              type="button"
-              onClick={() => setSubTab('weapons')}
-              className={`flex items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                subTab === 'weapons'
-                  ? 'bg-slate-800 text-slate-100 border border-slate-700'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-            >
-              <Crosshair className="w-3.5 h-3.5 text-sky-400" />
-              Weapons ({WEAPONS.length})
-            </button>
-          </div>
+          )}
+        </div>
+      </div>
 
-          {/* Search & Sort */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 lg:max-w-2xl justify-end">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-cyan-400/70 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={
-                  subTab === 'ships'
-                    ? 'Search ship name, hull code, nation...'
-                    : 'Search weapon name, category, nation...'
-                }
-                className="w-full rounded-lg bg-slate-950/90 border border-slate-800 pl-9 pr-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/30"
-              />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 rounded-lg bg-slate-950/90 border border-slate-800 px-2.5 py-1.5">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
-                <select
-                  value={sortKey}
-                  onChange={(e) => setSortKey(e.target.value as SortKey)}
-                  aria-label="Sort by"
-                  className="bg-transparent text-xs font-medium text-slate-200 focus:outline-none cursor-pointer"
-                >
-                  <option value="dpm" className="bg-slate-900">
-                    Sort: DPM
-                  </option>
-                  <option value="burst" className="bg-slate-900">
-                    Sort: Burst Damage
-                  </option>
-                  <option value="hp" className="bg-slate-900">
-                    {subTab === 'ships' ? 'Sort: HP' : 'Sort: Range'}
-                  </option>
-                  <option value="speed" className="bg-slate-900">
-                    {subTab === 'ships' ? 'Sort: Speed' : 'Sort: Velocity'}
-                  </option>
-                </select>
-              </div>
+      {/* Accordion 1: TIER (4-col compact grid) */}
+      <div className="border-b border-slate-800/80 pb-3">
+        <button
+          type="button"
+          onClick={() => toggleAccordion('tier')}
+          className="w-full flex items-center justify-between text-[11px] font-mono-stat font-semibold uppercase tracking-widest text-slate-400 hover:text-slate-200 py-1 cursor-pointer"
+        >
+          <span>Tier</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform ${openAccordions.tier ? 'rotate-180' : ''}`}
+          />
+        </button>
+        {openAccordions.tier && (
+          <div className="grid grid-cols-4 gap-1 mt-2">
+            {TIERS.map((t) => (
               <button
+                key={String(t)}
                 type="button"
-                onClick={() => setSortAsc((prev) => !prev)}
-                title={sortAsc ? 'Ascending' : 'Descending'}
-                className="rounded-lg bg-slate-950/90 border border-slate-800 p-2 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/40 transition-colors"
+                onClick={() => {
+                  setTierFilter(t);
+                  setVisibleLimit(24);
+                }}
+                className={`rounded-sm py-1 text-[11px] font-mono-stat font-semibold text-center transition-colors cursor-pointer ${
+                  tierFilter === t
+                    ? 'bg-amber-500/15 text-amber-400 border border-amber-500/50'
+                    : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200'
+                }`}
               >
-                <ArrowUpDown className="w-4 h-4" />
+                {t === 'All' ? 'ALL' : `T${t}`}
               </button>
-            </div>
+            ))}
           </div>
+        )}
+      </div>
+
+      {/* Accordion 2: RARITY (2-col compact grid) */}
+      <div className="border-b border-slate-800/80 pb-3">
+        <button
+          type="button"
+          onClick={() => toggleAccordion('rarity')}
+          className="w-full flex items-center justify-between text-[11px] font-mono-stat font-semibold uppercase tracking-widest text-slate-400 hover:text-slate-200 py-1 cursor-pointer"
+        >
+          <span>Rarity</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform ${openAccordions.rarity ? 'rotate-180' : ''}`}
+          />
+        </button>
+        {openAccordions.rarity && (
+          <div className="grid grid-cols-2 gap-1 mt-2">
+            {RARITIES.map((r, idx) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => {
+                  setRarityFilter(r);
+                  setVisibleLimit(24);
+                }}
+                className={`rounded-sm px-2 py-1 text-[11px] font-medium text-center transition-colors cursor-pointer ${
+                  idx === 0 ? 'col-span-2' : ''
+                } ${
+                  rarityFilter === r
+                    ? 'bg-amber-500/15 text-amber-400 border border-amber-500/50'
+                    : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200'
+                }`}
+              >
+                {r}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Accordion 3: CLASS / CATEGORY (1-col vertical scannable list) */}
+      <div>
+        <button
+          type="button"
+          onClick={() => toggleAccordion('classCat')}
+          className="w-full flex items-center justify-between text-[11px] font-mono-stat font-semibold uppercase tracking-widest text-slate-400 hover:text-slate-200 py-1 cursor-pointer"
+        >
+          <span>{subTab === 'ships' ? 'Class' : 'Category'}</span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform ${openAccordions.classCat ? 'rotate-180' : ''}`}
+          />
+        </button>
+        {openAccordions.classCat && (
+          <div className="flex flex-col gap-1 mt-2">
+            {subTab === 'ships'
+              ? SHIP_CLASSES.map((cls) => {
+                  const active = shipClassFilter === cls;
+                  return (
+                    <button
+                      key={cls}
+                      type="button"
+                      onClick={() => {
+                        setShipClassFilter(cls);
+                        setVisibleLimit(24);
+                      }}
+                      className={`w-full flex items-center justify-between rounded-sm px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-amber-500/15 text-amber-400 border border-amber-500/50 font-semibold'
+                          : 'bg-slate-950/70 text-slate-400 border border-slate-800/80 hover:text-slate-200 hover:border-slate-700'
+                      }`}
+                    >
+                      <span className="truncate">{cls}</span>
+                      {active && <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />}
+                    </button>
+                  );
+                })
+              : (['All', ...WEAPON_CATEGORIES] as const).map((cat) => {
+                  const active = weaponCatFilter === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => {
+                        setWeaponCatFilter(cat);
+                        setVisibleLimit(24);
+                      }}
+                      className={`w-full flex items-center justify-between rounded-sm px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-amber-500/15 text-amber-400 border border-amber-500/50 font-semibold'
+                          : 'bg-slate-950/70 text-slate-400 border border-slate-800/80 hover:text-slate-200 hover:border-slate-700'
+                      }`}
+                    >
+                      <span className="truncate">{cat}</span>
+                      {active && <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />}
+                    </button>
+                  );
+                })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-4">
+      {/* Clean 1-Row Top Bar: Tabs | Search | Sort | Filters Toggle */}
+      <div className="hud-panel rounded-md p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        {/* Sub-tab switch */}
+        <div className="inline-flex rounded-md bg-slate-950 p-0.5 border border-slate-800 self-start shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setSubTab('ships');
+              setVisibleLimit(24);
+            }}
+            className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
+              subTab === 'ships'
+                ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
+                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+            }`}
+          >
+            <Anchor className="w-3.5 h-3.5" />
+            Ships ({SHIPS.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSubTab('weapons');
+              setVisibleLimit(24);
+            }}
+            className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
+              subTab === 'weapons'
+                ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
+                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+            }`}
+          >
+            <Crosshair className="w-3.5 h-3.5" />
+            Weapons ({WEAPONS.length})
+          </button>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/70">
-          {/* Class / Category Filter */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] uppercase tracking-wider text-slate-500 mr-1">
-              {subTab === 'ships' ? 'Class:' : 'Category:'}
-            </span>
-            {subTab === 'ships'
-              ? SHIP_CLASSES.map((cls) => (
-                  <button
-                    key={cls}
-                    type="button"
-                    onClick={() => setShipClassFilter(cls)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                      shipClassFilter === cls
-                        ? 'bg-sky-500/15 text-sky-200 border border-sky-500/35'
-                        : 'bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200'
-                    }`}
-                  >
-                    {cls}
-                  </button>
-                ))
-              : (['All', ...WEAPON_CATEGORIES] as const).map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setWeaponCatFilter(cat)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                      weaponCatFilter === cat
-                        ? 'bg-sky-500/15 text-sky-200 border border-sky-500/35'
-                        : 'bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
+        {/* Search, Sort & Filters Toggle */}
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 justify-end">
+          <div className="relative flex-1 min-w-[180px]">
+            <Search className="w-3.5 h-3.5 text-amber-500/80 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={
+                subTab === 'ships'
+                  ? 'Search ship name, hull code, nation...'
+                  : 'Search weapon name, category, nation...'
+              }
+              className="w-full rounded-md bg-slate-950 border border-slate-800 pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/60"
+            />
           </div>
 
-          {/* Tier & Rarity Filter */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] uppercase tracking-wider text-slate-500 mr-1">
-                Tier:
-              </span>
-              {TIERS.map((t) => (
-                <button
-                  key={String(t)}
-                  type="button"
-                  onClick={() => setTierFilter(t)}
-                  className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                    tierFilter === t
-                      ? 'bg-sky-500/15 text-sky-200 border border-sky-500/35'
-                      : 'bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200'
-                  }`}
-                >
-                  {t === 'All' ? 'All' : `T${t}`}
-                </button>
-              ))}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1.5 rounded-md bg-slate-950 border border-slate-800 px-2 py-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" />
+              <select
+                value={sortKey}
+                onChange={(e) => setSortKey(e.target.value as SortKey)}
+                aria-label="Sort by"
+                className="bg-transparent text-xs font-mono-stat text-slate-200 focus:outline-none cursor-pointer"
+              >
+                <option value="dpm" className="bg-slate-900">
+                  Sort: DPM
+                </option>
+                <option value="burst" className="bg-slate-900">
+                  Sort: Burst
+                </option>
+                <option value="hp" className="bg-slate-900">
+                  {subTab === 'ships' ? 'Sort: HP' : 'Sort: Range'}
+                </option>
+                <option value="speed" className="bg-slate-900">
+                  {subTab === 'ships' ? 'Sort: Speed' : 'Sort: Velocity'}
+                </option>
+              </select>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] uppercase tracking-wider text-slate-500 mr-1">
-                Rarity:
-              </span>
-              {RARITIES.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => setRarityFilter(r)}
-                  className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                    rarityFilter === r
-                      ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-500/35'
-                      : 'bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200'
-                  }`}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              onClick={() => setSortAsc((prev) => !prev)}
+              title={sortAsc ? 'Ascending' : 'Descending'}
+              className="rounded-md bg-slate-950 border border-slate-800 p-1.5 text-slate-400 hover:text-amber-400 hover:border-amber-500/40 transition-colors cursor-pointer"
+            >
+              <ArrowUpDown className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Desktop Sidebar Toggle */}
+            <button
+              type="button"
+              onClick={() => setDesktopSidebarOpen((prev) => !prev)}
+              className={`hidden lg:inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-mono-stat font-semibold uppercase border transition-colors cursor-pointer ${
+                desktopSidebarOpen
+                  ? 'bg-amber-500/15 text-amber-400 border-amber-500/40'
+                  : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600'
+              }`}
+            >
+              <Filter className="w-3.5 h-3.5" />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="rounded-sm bg-amber-500 text-slate-950 px-1 text-[10px] font-bold">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+
+            {/* Mobile Drawer Trigger */}
+            <button
+              type="button"
+              onClick={() => setMobileDrawerOpen(true)}
+              className="lg:hidden inline-flex items-center gap-1.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/40 px-2.5 py-1.5 text-xs font-mono-stat font-semibold uppercase transition-colors cursor-pointer"
+            >
+              <Filter className="w-3.5 h-3.5" />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="rounded-sm bg-amber-500 text-slate-950 px-1 text-[10px] font-bold">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Results Grid */}
-      <AnimatePresence mode="wait">
-        {subTab === 'ships' ? (
+      {/* Main Content Layout: Sticky Left Sidebar (Desktop) + Results Grid */}
+      <div className="flex items-start gap-4">
+        {/* Desktop Sticky Left Sidebar */}
+        {desktopSidebarOpen && (
+          <aside className="hidden lg:block w-[250px] shrink-0 sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto hud-panel rounded-md p-3">
+            {renderFilterSidebarContent(false)}
+          </aside>
+        )}
+
+        {/* Results Grid */}
+        <div className="flex-1 min-w-0">
+          <AnimatePresence mode="wait">
+            {subTab === 'ships' ? (
+              <motion.div
+                key="ships-grid"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+                className={`grid grid-cols-1 md:grid-cols-2 ${
+                  desktopSidebarOpen ? 'xl:grid-cols-3' : 'xl:grid-cols-4'
+                } gap-3`}
+              >
+                {filteredShips.slice(0, visibleLimit).map(({ ship, stats, burst, dpm, antiAirDpm }) => (
+                  <ShipCard
+                    key={ship.id}
+                    ship={ship}
+                    stats={stats}
+                    burst={burst}
+                    dpm={dpm}
+                    antiAirDpm={antiAirDpm}
+                    maxHp={maxShipHp}
+                    maxSpeed={maxShipSpeed}
+                    maxDpm={maxShipDpm}
+                    statMode={statMode}
+                    onViewStats={() => openShipStats(ship)}
+                    onOpenInBuilder={() => onOpenInBuilder(ship.id)}
+                    onCompareShip={() => onCompareShip(ship.id)}
+                  />
+                ))}
+                {filteredShips.length > visibleLimit && (
+                  <div className="col-span-full flex justify-center pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleLimit((prev) => prev + 24)}
+                      className="rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 px-4 py-2 text-xs font-mono-stat uppercase text-amber-400 transition-colors cursor-pointer"
+                    >
+                      Show More ({filteredShips.length - visibleLimit} remaining)
+                    </button>
+                  </div>
+                )}
+                {filteredShips.length === 0 && (
+                  <div className="col-span-full hud-panel rounded-md p-10 text-center text-xs text-slate-400">
+                    No warships match the active filters.
+                  </div>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="weapons-grid"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.16 }}
+                className={`grid grid-cols-1 md:grid-cols-2 ${
+                  desktopSidebarOpen ? 'xl:grid-cols-3' : 'xl:grid-cols-4'
+                } gap-3`}
+              >
+                {filteredWeapons.slice(0, visibleLimit).map((weapon) => (
+                  <WeaponCard
+                    key={weapon.id}
+                    weapon={weapon}
+                    statMode={statMode}
+                    maxBurst={maxWeaponBurst}
+                    maxDpm={maxWeaponDpm}
+                    onViewStats={() => openWeaponStats(weapon)}
+                    onCompareWeapon={() => onCompareWeapon(weapon.id)}
+                  />
+                ))}
+                {filteredWeapons.length > visibleLimit && (
+                  <div className="col-span-full flex justify-center pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleLimit((prev) => prev + 24)}
+                      className="rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 px-4 py-2 text-xs font-mono-stat uppercase text-amber-400 transition-colors cursor-pointer"
+                    >
+                      Show More ({filteredWeapons.length - visibleLimit} remaining)
+                    </button>
+                  </div>
+                )}
+                {filteredWeapons.length === 0 && (
+                  <div className="col-span-full hud-panel rounded-md p-10 text-center text-xs text-slate-400">
+                    No weapons match the active filters.
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Mobile Slide-Over Filter Drawer (< lg) */}
+      <AnimatePresence>
+        {mobileDrawerOpen && (
           <motion.div
-            key="ships-grid"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMobileDrawerOpen(false)}
+            className="fixed inset-0 z-50 lg:hidden bg-black/70 backdrop-blur-xs flex"
           >
-            {filteredShips.slice(0, visibleLimit).map(({ ship, stats, burst, dpm, antiAirDpm }) => (
-              <ShipCard
-                key={ship.id}
-                ship={ship}
-                stats={stats}
-                burst={burst}
-                dpm={dpm}
-                antiAirDpm={antiAirDpm}
-                maxHp={maxShipHp}
-                maxSpeed={maxShipSpeed}
-                maxDpm={maxShipDpm}
-                statMode={statMode}
-                onViewStats={() => openShipStats(ship)}
-                onOpenInBuilder={() => onOpenInBuilder(ship.id)}
-                onCompareShip={() => onCompareShip(ship.id)}
-              />
-            ))}
-            {filteredShips.length > visibleLimit && (
-              <div className="col-span-full flex justify-center pt-2">
-                <button
-                  type="button"
-                  onClick={() => setVisibleLimit((prev) => prev + 24)}
-                  className="rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 px-5 py-2.5 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
-                >
-                  Show More ({filteredShips.length - visibleLimit} remaining)
-                </button>
-              </div>
-            )}
-            {filteredShips.length === 0 && (
-              <div className="col-span-full hud-panel rounded-xl p-10 text-center text-slate-400">
-                No warships match the active filters.
-              </div>
-            )}
-          </motion.div>
-        ) : (
-          <motion.div
-            key="weapons-grid"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
-          >
-            {filteredWeapons.slice(0, visibleLimit).map((weapon) => (
-              <WeaponCard
-                key={weapon.id}
-                weapon={weapon}
-                statMode={statMode}
-                maxBurst={maxWeaponBurst}
-                maxDpm={maxWeaponDpm}
-                onViewStats={() => openWeaponStats(weapon)}
-                onCompareWeapon={() => onCompareWeapon(weapon.id)}
-              />
-            ))}
-            {filteredWeapons.length > visibleLimit && (
-              <div className="col-span-full flex justify-center pt-2">
-                <button
-                  type="button"
-                  onClick={() => setVisibleLimit((prev) => prev + 24)}
-                  className="rounded-lg bg-slate-800/90 hover:bg-slate-800 border border-slate-700 px-5 py-2.5 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
-                >
-                  Show More ({filteredWeapons.length - visibleLimit} remaining)
-                </button>
-              </div>
-            )}
-            {filteredWeapons.length === 0 && (
-              <div className="col-span-full hud-panel rounded-xl p-10 text-center text-slate-400">
-                No weapons match the active filters.
-              </div>
-            )}
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-[280px] max-w-[85vw] h-full bg-[#090D16] border-r border-slate-800 p-4 overflow-y-auto"
+            >
+              {renderFilterSidebarContent(true)}
+            </motion.aside>
           </motion.div>
         )}
       </AnimatePresence>
@@ -503,15 +702,13 @@ function ShipCard({
   onOpenInBuilder: () => void;
   onCompareShip: () => void;
 }) {
-  const rarityStyle = getRarityStyles(ship.rarity);
-
   return (
     <motion.div
       layout
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.2 }}
-      className={`hud-panel hud-panel-hover rounded-xl p-5 flex flex-col justify-between gap-4 ${rarityStyle.glow}`}
+      className="hud-panel hud-panel-hover rounded-md p-3.5 flex flex-col justify-between gap-3"
     >
       <div className="space-y-3">
         {/* Header */}
@@ -627,29 +824,29 @@ function ShipCard({
       </div>
 
       {/* Actions */}
-      <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80">
+      <div className="grid grid-cols-3 gap-1.5 pt-2.5 border-t border-slate-800">
         <button
           type="button"
           onClick={onViewStats}
-          className="flex items-center justify-center gap-1 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1 rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2 py-1.5 text-[11px] font-mono-stat uppercase text-slate-300 transition-colors cursor-pointer"
         >
-          <Eye className="w-3.5 h-3.5 text-sky-400" />
+          <Eye className="w-3 h-3 text-amber-400" />
           Stats
         </button>
         <button
           type="button"
           onClick={onOpenInBuilder}
-          className="flex items-center justify-center gap-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 px-2.5 py-2 text-xs font-medium text-sky-200 transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1 rounded-sm bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-2 py-1.5 text-[11px] font-mono-stat uppercase text-amber-300 transition-colors cursor-pointer"
         >
-          <Wrench className="w-3.5 h-3.5" />
+          <Wrench className="w-3 h-3" />
           Builder
         </button>
         <button
           type="button"
           onClick={onCompareShip}
-          className="flex items-center justify-center gap-1 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1 rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2 py-1.5 text-[11px] font-mono-stat uppercase text-slate-300 transition-colors cursor-pointer"
         >
-          <Shield className="w-3.5 h-3.5 text-slate-400" />
+          <Shield className="w-3 h-3 text-slate-500" />
           Compare
         </button>
       </div>
@@ -673,7 +870,6 @@ function WeaponCard({
   onCompareWeapon: () => void;
 }) {
   const stats = weapon.stats[statMode];
-  const rarityStyle = getRarityStyles(weapon.rarity);
 
   return (
     <motion.div
@@ -681,7 +877,7 @@ function WeaponCard({
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.2 }}
-      className={`hud-panel hud-panel-hover rounded-xl p-5 flex flex-col justify-between gap-4 ${rarityStyle.glow}`}
+      className="hud-panel hud-panel-hover rounded-md p-3.5 flex flex-col justify-between gap-3"
     >
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-3">
@@ -765,21 +961,21 @@ function WeaponCard({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-800/80">
+      <div className="grid grid-cols-2 gap-1.5 pt-2.5 border-t border-slate-800">
         <button
           type="button"
           onClick={onViewStats}
-          className="flex items-center justify-center gap-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 px-3 py-2 text-xs font-medium text-sky-200 transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1 rounded-sm bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-2.5 py-1.5 text-[11px] font-mono-stat uppercase text-amber-300 transition-colors cursor-pointer"
         >
-          <Eye className="w-3.5 h-3.5" />
-          View Stats
+          <Eye className="w-3 h-3" />
+          Stats
         </button>
         <button
           type="button"
           onClick={onCompareWeapon}
-          className="flex items-center justify-center gap-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 px-3 py-2 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1 rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono-stat uppercase text-slate-300 transition-colors cursor-pointer"
         >
-          <Crosshair className="w-3.5 h-3.5 text-slate-400" />
+          <Crosshair className="w-3 h-3 text-slate-500" />
           Compare
         </button>
       </div>
