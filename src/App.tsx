@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Coins,
@@ -84,9 +84,17 @@ export function App() {
   const [compareWeaponCat, setCompareWeaponCat] = useState<WeaponCategory | undefined>(
     initial.cat
   );
+  const lastHashRef = useRef<string>(window.location.hash);
+  const [hashSyncTick, setHashSyncTick] = useState(0);
 
   useEffect(() => {
     const onPopState = () => {
+      if (window.location.hash === lastHashRef.current) {
+        // Modal closed via history.back() on the same URL — keep latest React state and re-sync hash
+        setHashSyncTick((t) => t + 1);
+        return;
+      }
+      lastHashRef.current = window.location.hash;
       const parsed = parseHashState();
       setActiveTab(parsed.tab);
       setStatMode(parsed.stat);
@@ -136,6 +144,7 @@ export function App() {
     if (window.location.hash !== url) {
       window.history.replaceState({ tab: activeTab }, '', url);
     }
+    lastHashRef.current = url;
   }, [
     activeTab,
     statMode,
@@ -146,6 +155,7 @@ export function App() {
     compareWeaponAId,
     compareWeaponBId,
     compareWeaponCat,
+    hashSyncTick,
   ]);
 
   const navigateToTab = useCallback(
@@ -195,6 +205,7 @@ export function App() {
         url = buildHashUrl(tab, { stat: statMode });
       }
       window.history.pushState({ tab }, '', url);
+      lastHashRef.current = url;
     },
     [
       builderShipId,

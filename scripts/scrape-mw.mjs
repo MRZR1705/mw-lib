@@ -152,6 +152,104 @@ function parseSource(str, fallback = 'Shop') {
   return fallback;
 }
 
+function inferObtainType(raw) {
+  const s = (raw || '').trim().toLowerCase();
+  if (/\bvault\b/.test(s)) return 'vault';
+  if (/\branked\b|\bleague\b|\bleaderboard\b/.test(s)) return 'ranked';
+  if (/\bship\s*stock\b|\blocked\b|\bbuilt[-\s]?in\b|\bexclusive\b/.test(s)) return 'ship_stock';
+  if (/\bmarket\b|\bartcoin\b/.test(s)) return 'market';
+  if (/\bbattle\s*pass\b|\bvip\s*pass\b|\bbp\b/.test(s)) return 'battle_pass';
+  if (/\bloot\s*box\b|\bcrate\b|\bcontainer\b|\bbox\b/.test(s)) return 'crate';
+  if (/\bgacha\b|\blottery\b|\bspin\b/.test(s)) return 'gacha';
+  if (/\bbundle\b|\boffer\b|\bpack\b/.test(s)) return 'bundle';
+  if (/\bevent\b|\btournament\b|\bchallenge\b|\badvent\b|\bcalendar\b|\bcommunity\s*goal\b/.test(s)) return 'event';
+  if (/\bgold\b/.test(s)) return 'shop_gold';
+  if (/\bdollar\b|\bcash\b|\bshop\b|\$/.test(s)) return 'shop_dollar';
+  return 'other';
+}
+
+function parseHowToObtain($, fallbackText = '', marketPriceAC = 0, isLockedExclusive = false) {
+  const results = [];
+  const seen = new Set();
+
+  const pushEntry = (label, detail) => {
+    const cleanLabel = (label || '').replace(/\s+/g, ' ').trim();
+    const cleanDetail = (detail || '').replace(/\s+/g, ' ').trim() || undefined;
+    if (!cleanLabel) return;
+    const type = inferObtainType(`${cleanLabel} ${cleanDetail || ''}`);
+    const key = `${type}|${cleanLabel.toLowerCase()}|${(cleanDetail || '').toLowerCase()}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    results.push(cleanDetail ? { type, label: cleanLabel, detail: cleanDetail } : { type, label: cleanLabel });
+  };
+
+  // Primary selector matching mwstats.info actual DOM: .obtain-via-icons .obtain-via-icon[data-tippy-content]
+  $('.obtain-via-icons .obtain-via-icon').each((_, el) => {
+    const $el = $(el);
+    const tippy = ($el.attr('data-tippy-content') || $el.attr('title') || '').replace(/\s+/g, ' ').trim();
+    const srText = $el.find('.sr-only').text().replace(/\s+/g, ' ').trim();
+    const label = tippy || srText || $el.text().replace(/\s+/g, ' ').trim();
+    if (label) {
+      pushEntry(label);
+    }
+  });
+
+  if (results.length === 0) {
+    $('table tr').each((_, tr) => {
+      const cells = $(tr).find('th, td');
+      if (cells.length < 2) return;
+      const header = $(cells[0]).text().replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!header.includes('how to obtain')) return;
+
+      const valCell = $(cells[1]);
+      const items = valCell.find('a, li, button, [data-tippy-content], [title], img[alt]');
+      if (items.length > 0) {
+        items.each((__, el) => {
+          const $el = $(el);
+          const tippy = ($el.attr('data-tippy-content') || $el.attr('title') || $el.attr('alt') || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const text = $el.text().replace(/\s+/g, ' ').trim();
+          if (tippy && text && tippy.toLowerCase() !== text.toLowerCase()) {
+            pushEntry(text, tippy);
+          } else if (tippy || text) {
+            pushEntry(tippy || text);
+          }
+        });
+      }
+
+      if (results.length === 0) {
+        const cellText = valCell.text().replace(/\s+/g, ' ').trim();
+        for (const part of cellText.split(/[,;|\n•]+/)) {
+          pushEntry(part);
+        }
+      }
+    });
+  }
+
+  if (results.length === 0 && fallbackText) {
+    for (const part of fallbackText.split(/[,;|\n•]+/)) {
+      pushEntry(part);
+    }
+  }
+
+  if (marketPriceAC > 0) {
+    const existingMarket = results.find((r) => r.type === 'market');
+    const priceDetail = `${marketPriceAC.toLocaleString('en-US')} AC`;
+    if (existingMarket) {
+      if (!existingMarket.detail) existingMarket.detail = priceDetail;
+    } else {
+      pushEntry('Market', priceDetail);
+    }
+  }
+
+  if (results.length === 0 && isLockedExclusive) {
+    pushEntry('Ship Stock (Locked)');
+  }
+
+  return results;
+}
+
 function parseSlug(url) {
   const clean = url.split('?')[0].replace(/\/+$/, '');
   return clean.split('/').pop() || clean;
@@ -252,8 +350,8 @@ function parseShipPage(html, url) {
     });
   });
 
-  const marketMatch = (meta['market price'] || meta['buy price'] || '').match(/([\d\s]+)\s*Artcoin/i);
-  const marketPriceAC = marketMatch ? Number(marketMatch[1].replace(/\s+/g, '')) : 0;
+  const marketMatch = (meta['price'] || meta['market price'] || meta['buy price'] || '').match(/([\d\s\u2009\u00a0]+)\s*Artcoin/i);
+  const marketPriceAC = marketMatch ? Number(marketMatch[1].replace(/[\s\u2009\u00a0]+/g, '')) : 0;
 
   const buildShipStats = (m) => ({
     hp: getStat('health', m),
@@ -299,6 +397,7 @@ function parseShipPage(html, url) {
     marketPriceAC,
     imageUrl,
     source: parseSource(meta['how to obtain'], 'Shop'),
+    howToObtain: parseHowToObtain($, meta['how to obtain'], marketPriceAC, false),
     stats: {
       base: buildShipStats('base'),
       max: buildShipStats('max'),
@@ -332,8 +431,8 @@ function parseWeaponPage(html, url, category) {
     /exclusive|built-in|locked/i.test(meta['how to obtain'] || '') ||
     !meta['how to obtain'];
 
-  const marketMatch = (meta['market price'] || meta['buy price'] || '').match(/([\d\s]+)\s*Artcoin/i);
-  const marketPriceAC = marketMatch ? Number(marketMatch[1].replace(/\s+/g, '')) : 0;
+  const marketMatch = (meta['price'] || meta['market price'] || meta['buy price'] || '').match(/([\d\s\u2009\u00a0]+)\s*Artcoin/i);
+  const marketPriceAC = marketMatch ? Number(marketMatch[1].replace(/[\s\u2009\u00a0]+/g, '')) : 0;
 
   const isAircraftOrUuv = [
     'Helicopter',
@@ -482,6 +581,7 @@ function parseWeaponPage(html, url, category) {
     marketPriceAC,
     imageUrl,
     source: isLockedExclusive ? 'Ship Stock' : parseSource(meta['how to obtain'], 'Shop'),
+    howToObtain: parseHowToObtain($, meta['how to obtain'], marketPriceAC, isLockedExclusive),
     stats: {
       base: baseStats,
       max: maxStats,

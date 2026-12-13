@@ -29,6 +29,7 @@ import {
   WEAPON_CATEGORIES,
 } from '../utils/calculations';
 import { CategoryBadge, RarityBadge } from './Badges';
+import { HowToObtain } from './HowToObtain';
 import { StatBar } from './StatBar';
 import { ShipDetailModal } from './ShipDetailModal';
 import { WeaponDetailModal } from './WeaponDetailModal';
@@ -743,7 +744,12 @@ function ShipCard({
                 {formatNumber(ship.marketPriceAC)} AC
               </span>
             ) : (
-              <span className="font-mono-stat text-[11px] text-slate-400">{ship.source}</span>
+              <HowToObtain
+                variant="inline"
+                obtain={ship.howToObtain ?? ship.obtain}
+                fallbackSource={ship.source}
+                marketPriceAC={ship.marketPriceAC}
+              />
             )}
           </div>
         </div>
@@ -913,7 +919,13 @@ function WeaponCard({
                 {formatNumber(weapon.marketPriceAC)} AC
               </span>
             ) : (
-              <span className="font-mono-stat text-[11px] text-slate-400">{weapon.source}</span>
+              <HowToObtain
+                variant="inline"
+                obtain={weapon.howToObtain ?? weapon.obtain}
+                fallbackSource={weapon.source}
+                marketPriceAC={weapon.marketPriceAC}
+                isLockedExclusive={weapon.isLockedExclusive}
+              />
             )}
           </div>
         </div>

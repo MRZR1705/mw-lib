@@ -138,6 +138,12 @@
         "locked": true,
         "defaultWeaponId": "cheongwang-block-1-eg7pbpxy"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -272,6 +278,12 @@
         "locked": true,
         "defaultWeaponId": "l-sam-2-gp-gk3n30pg"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -398,6 +410,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "rim-156-sm2-9rgde0m4"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -526,6 +544,12 @@
         "locked": true,
         "defaultWeaponId": "barak-1-f2q1140o"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -646,6 +670,12 @@
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -765,6 +795,16 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
       }
     ]
   },
@@ -899,6 +939,12 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "m-25-burya-2ewq0rx2"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
       }
     ]
   },
@@ -1048,6 +1094,16 @@
         "locked": true,
         "defaultWeaponId": "hq-19-bmd-7uv5lgof"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -1188,6 +1244,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rim-7-sea-sparrow-4j55ysaf"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -1330,6 +1392,16 @@
         "locked": true,
         "defaultWeaponId": "rim-156b-c21s2g5e"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -1471,6 +1543,20 @@
         "locked": true,
         "defaultWeaponId": "s-400e-d857fyvd"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -1604,6 +1690,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "aster-30r-1e8p5q56"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
       }
     ]
   },
@@ -1739,6 +1831,20 @@
         "locked": true,
         "defaultWeaponId": "swt-rim-47rz83f0"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -1858,6 +1964,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "l-sam-fd-hflwrs2s"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
       }
     ]
   },
@@ -1993,6 +2109,20 @@
         "locked": true,
         "defaultWeaponId": "rim-161c-d0whh558"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -2112,6 +2242,20 @@
         "count": 3,
         "locked": false,
         "defaultWeaponId": "hq-10-fl-3000n-7zdwd9xl"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -2254,6 +2398,20 @@
         "locked": true,
         "defaultWeaponId": "camm-mr-bh-6fgxzt1v"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -2387,6 +2545,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "rim-162-essm-s-2xm0gbv1"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
       }
     ]
   },
@@ -2535,6 +2699,20 @@
         "count": 3,
         "locked": true,
         "defaultWeaponId": "natra-hel-675d947j"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -2790,6 +2968,20 @@
         "locked": true,
         "defaultWeaponId": "rim-116-er-bcvtr14t"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -2923,6 +3115,20 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "zrk-redut-ch-6nqu2opd"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
       }
     ]
   },
@@ -3065,6 +3271,20 @@
         "locked": true,
         "defaultWeaponId": "aster-30-block-2-bmd-b3n1pter"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -3170,6 +3390,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "varunastra-533mm-4yj9lk1h"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
       }
     ]
   },
@@ -3305,6 +3531,20 @@
         "locked": true,
         "defaultWeaponId": "s-300-fort-e1skmly0"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -3424,6 +3664,20 @@
         "count": 3,
         "locked": true,
         "defaultWeaponId": "ld35h-7prnysq5"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -3559,6 +3813,20 @@
         "locked": true,
         "defaultWeaponId": "l-sam-2-4p6ww0ag"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -3686,6 +3954,12 @@
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -3812,6 +4086,12 @@
         "count": 3,
         "locked": true,
         "defaultWeaponId": "simbad-rs-6kmt7js4"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
       }
     ]
   },
@@ -3961,6 +4241,20 @@
         "locked": true,
         "defaultWeaponId": "23-type-a-sam-axhwstz2"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -4094,6 +4388,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "aster-30-block-2-8fm0xtp3"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -4229,6 +4537,20 @@
         "locked": true,
         "defaultWeaponId": "thaad-er-ma-9cja5zew"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -4355,6 +4677,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "nasams-sa-2z86hm77"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
       }
     ]
   },
@@ -4490,6 +4818,20 @@
         "locked": true,
         "defaultWeaponId": "s-400-triumf-7w58ui1m"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -4624,6 +4966,20 @@
         "locked": true,
         "defaultWeaponId": "hq-19-ajjso19m"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -4757,6 +5113,20 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "rim-156a-5fdejngn"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -4899,6 +5269,20 @@
         "locked": true,
         "defaultWeaponId": "thaad-1ij4om5j"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -5033,6 +5417,12 @@
         "locked": true,
         "defaultWeaponId": "hq-16c-c7rchzfw"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
     ]
   },
   {
@@ -5153,6 +5543,20 @@
         "locked": true,
         "defaultWeaponId": "hhq-9b-afxp5flr"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -5244,6 +5648,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "zeus-551-thunder-200-mm-2oirpxbe"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -5364,6 +5782,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "rim-161-block-iib-4u9sb2vs"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -5506,6 +5938,20 @@
         "locked": true,
         "defaultWeaponId": "hq-16c-c7rchzfw"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -5633,6 +6079,20 @@
         "locked": true,
         "defaultWeaponId": "simbad-rc-9pmcrp9r"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -5724,6 +6184,20 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "type-12-324-mm-5h3q15e4"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -5851,6 +6325,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "iris-t-slx-8ztpbcfn"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -5986,6 +6474,20 @@
         "locked": true,
         "defaultWeaponId": "l-sam-1akzqtyf"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -6056,7 +6558,13 @@
         }
       }
     },
-    "slots": []
+    "slots": [],
+    "howToObtain": [
+      {
+        "type": "event",
+        "label": "Time Limited Event"
+      }
+    ]
   },
   {
     "id": "pan-spatial-teton-t7nabh2n",
@@ -6182,6 +6690,20 @@
         "count": 3,
         "locked": true,
         "defaultWeaponId": "thaad-1ij4om5j"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -6317,6 +6839,20 @@
         "locked": true,
         "defaultWeaponId": "hq-16c-c7rchzfw"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -6436,6 +6972,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "rim-156a-5fdejngn"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -6578,6 +7128,20 @@
         "locked": true,
         "defaultWeaponId": "mlg-27-27mm-5g2u21tb"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -6704,6 +7268,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "sam-175-skysaber-8tqi0807"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Advent calendar"
       }
     ]
   },
@@ -6838,6 +7412,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "hq-16c-c7rchzfw"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -6980,6 +7568,20 @@
         "locked": false,
         "defaultWeaponId": "3m89-palash-30-mm-4wg5kw08"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -7093,6 +7695,20 @@
         "locked": true,
         "defaultWeaponId": "sea-ceptor-aa-bad94zvu"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -7198,6 +7814,20 @@
         "count": 4,
         "locked": true,
         "defaultWeaponId": "rim-200er-cqrtb6uu"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -7340,6 +7970,20 @@
         "locked": true,
         "defaultWeaponId": "cougar-b755ywsq"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -7474,6 +8118,16 @@
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -7601,6 +8255,20 @@
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -7713,6 +8381,12 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "rim-190-block-ii-33v8j8zy"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "event",
+        "label": "Time Limited Event"
       }
     ]
   },
@@ -7855,6 +8529,16 @@
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -7988,6 +8672,16 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -8243,6 +8937,12 @@
         "locked": true,
         "defaultWeaponId": "s-300a-fort-cv5ayq4r"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -8384,6 +9084,12 @@
         "locked": true,
         "defaultWeaponId": "23-type-a-sam-s-7wkrordn"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -8518,6 +9224,16 @@
         "locked": true,
         "defaultWeaponId": "project-640-3-ef8i735s"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -8623,6 +9339,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "hq-16c-ssa-badlxto0"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -8758,6 +9480,16 @@
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -8892,6 +9624,12 @@
         "locked": true,
         "defaultWeaponId": "simbad-nd-65ewf68h"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -8990,6 +9728,16 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -9132,6 +9880,12 @@
         "locked": true,
         "defaultWeaponId": "rim-161cf-7m53lgqv"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -9273,6 +10027,16 @@
         "locked": true,
         "defaultWeaponId": "aster-15-ed-c2kr8g2j"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -9371,6 +10135,12 @@
         "count": 3,
         "locked": true,
         "defaultWeaponId": "rim-162d-m-4kcguxb1"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -9499,6 +10269,16 @@
         "locked": true,
         "defaultWeaponId": "rim-162c-essm-2poynk4l"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -9604,6 +10384,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -9725,6 +10511,16 @@
         "locked": true,
         "defaultWeaponId": "osa-ma-2-30tp1bfd"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -9845,6 +10641,12 @@
         "locked": false,
         "defaultWeaponId": "hq-10-fl-3000n-7zdwd9xl"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -9964,6 +10766,16 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "hhq-9c-4ezgb6br"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -10092,6 +10904,12 @@
         "locked": true,
         "defaultWeaponId": "3k95c-kinzhal-56n8fp3t"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -10218,6 +11036,16 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "s-400-va-2x9hjhpx"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -10353,6 +11181,12 @@
         "locked": false,
         "defaultWeaponId": "3m89-palash-30-mm-4wg5kw08"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
     ]
   },
   {
@@ -10487,6 +11321,12 @@
         "locked": true,
         "defaultWeaponId": "23-type-a-sam-dx-1ifocr8s"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -10578,6 +11418,16 @@
         "count": 3,
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -10712,6 +11562,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "camm-mr-44m05ka2"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -10861,6 +11717,20 @@
         "locked": true,
         "defaultWeaponId": "rim-162-essm-h39-2f4pn9qp"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -10995,6 +11865,16 @@
         "locked": true,
         "defaultWeaponId": "aster-15f-ec-abx4cech"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -11122,6 +12002,20 @@
         "locked": true,
         "defaultWeaponId": "barak-8ern-8dp30gdi"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -11234,6 +12128,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "spearfish-533-mm-ba8x49bn"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -11361,6 +12261,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "aster-30-fearless-50a4oobd"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -11496,6 +12406,12 @@
         "locked": true,
         "defaultWeaponId": "fm-3000n051b-7smfvswa"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -11601,6 +12517,20 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "yu-7-324-mm-87r4k4rt"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -11722,6 +12652,16 @@
         "locked": true,
         "defaultWeaponId": "rim-162-essm-h-d4g2qsgb"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -11835,6 +12775,12 @@
         "locked": true,
         "defaultWeaponId": "camcopter-strazh-3yxjr6fu"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -11940,6 +12886,20 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "uku-9k-502-bk-23-mm-7vc9d4b1"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -12075,6 +13035,12 @@
         "locked": true,
         "defaultWeaponId": "rim-67-standard-er-cliky3dz"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -12195,6 +13161,16 @@
         "locked": true,
         "defaultWeaponId": "sea-ceptor-jd-87gphfts"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -12307,6 +13283,16 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "barak-8er-e6lq76vh"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -12435,6 +13421,12 @@
         "locked": true,
         "defaultWeaponId": "aster-30-block-1nt-3cc1rpke"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -12561,6 +13553,12 @@
         "count": 10,
         "locked": true,
         "defaultWeaponId": "ak-230-30-mm-8l91cbuv"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -12696,6 +13694,20 @@
         "locked": true,
         "defaultWeaponId": "s-300f-fort-19vyp6aa"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -12787,6 +13799,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "yu-7-324-mm-87r4k4rt"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -12893,6 +13911,20 @@
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hq-10-fl-3000n-7zdwd9xl"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -13013,6 +14045,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "rim-162-essm-bnzgps2t"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -13140,6 +14178,24 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "rim-161-block-iib-4u9sb2vs"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
       }
     ]
   },
@@ -13275,6 +14331,12 @@
         "locked": true,
         "defaultWeaponId": "aster-30-block-0-83l8mtom"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -13395,6 +14457,20 @@
         "locked": true,
         "defaultWeaponId": "s-300f-fort-5t3wmz16"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -13514,6 +14590,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "luchnik-e-d7d6rzjg"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -13648,6 +14734,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "rim-161-block-iib-4u9sb2vs"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -13790,6 +14890,16 @@
         "locked": false,
         "defaultWeaponId": "3m-47-gibka-anti-tank-64u9m9kd"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -13924,6 +15034,24 @@
         "locked": true,
         "defaultWeaponId": "iris-t-slx-8ztpbcfn"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -14050,6 +15178,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "rim-156a-5fdejngn"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -14185,6 +15319,20 @@
         "locked": false,
         "defaultWeaponId": "kashtan-m-30-mm-buef7e6c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -14297,6 +15445,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "fm-3000n-ch1w0ukg"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -14439,6 +15593,24 @@
         "locked": true,
         "defaultWeaponId": "fm-3000n-ch1w0ukg"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -14565,6 +15737,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "rim-156a-5fdejngn"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -14693,6 +15875,20 @@
         "locked": true,
         "defaultWeaponId": "rim-161-block-iib-4u9sb2vs"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -14798,6 +15994,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "sea-ceptor-aa-bad94zvu"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -14925,6 +16127,16 @@
         "count": 3,
         "locked": true,
         "defaultWeaponId": "rim-161-block-iib-4u9sb2vs"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -15060,6 +16272,20 @@
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Advent calendar"
+      }
     ]
   },
   {
@@ -15180,6 +16406,24 @@
         "locked": true,
         "defaultWeaponId": "mk-38-mod-4-30mm-f3mhg69c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -15292,6 +16536,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "l-sam-1akzqtyf"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -15427,6 +16681,20 @@
         "locked": true,
         "defaultWeaponId": "l-sam-1akzqtyf"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -15532,6 +16800,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -15660,6 +16934,24 @@
         "locked": true,
         "defaultWeaponId": "sea-ceptor-aa-bad94zvu"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -15779,6 +17071,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "hhq-9b-afxp5flr"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -15921,6 +17223,24 @@
         "locked": true,
         "defaultWeaponId": "hq-16c-c7rchzfw"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -16033,6 +17353,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "camm-4jihpui1"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -16161,6 +17495,16 @@
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -16287,6 +17631,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "rim-161-block-iib-4u9sb2vs"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -16422,6 +17780,16 @@
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -16555,6 +17923,20 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "aster-30-block-0-83l8mtom"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -16690,6 +18072,16 @@
         "locked": true,
         "defaultWeaponId": "iris-t-slx-8ztpbcfn"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -16824,6 +18216,12 @@
         "locked": false,
         "defaultWeaponId": "m-22-uragan-16m4ozct"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -16943,6 +18341,20 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "3k95-kinzhal-a54fk5q5"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -17064,6 +18476,16 @@
         "locked": true,
         "defaultWeaponId": "aster-30-block-0-83l8mtom"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -17169,6 +18591,24 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "type-89-533mm-2cied9oc"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
       }
     ]
   },
@@ -17297,6 +18737,20 @@
         "locked": true,
         "defaultWeaponId": "g-40-9pq4ppuh"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -17424,6 +18878,24 @@
         "locked": true,
         "defaultWeaponId": "hhq-9b-afxp5flr"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -17536,6 +19008,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "aster-30-block-0-83l8mtom"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -17678,6 +19160,20 @@
         "locked": true,
         "defaultWeaponId": "rim-156a-5fdejngn"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -17783,6 +19279,24 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "luchnik-e-d7d6rzjg"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
       }
     ]
   },
@@ -17918,6 +19432,28 @@
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -18045,6 +19581,24 @@
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -18164,6 +19718,20 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -18306,6 +19874,24 @@
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -18418,6 +20004,16 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -18546,6 +20142,24 @@
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -18651,6 +20265,20 @@
         "count": 3,
         "locked": false,
         "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -18765,6 +20393,24 @@
         "locked": true,
         "defaultWeaponId": "nasams-43ro3517"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -18877,6 +20523,12 @@
         "count": 4,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
       }
     ]
   },
@@ -19005,6 +20657,20 @@
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -19124,6 +20790,24 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -19259,6 +20943,20 @@
         "locked": false,
         "defaultWeaponId": "3m-47-gibka-anti-tank-64u9m9kd"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -19371,6 +21069,16 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -19491,6 +21199,20 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -19626,6 +21348,24 @@
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -19760,6 +21500,12 @@
         "locked": false,
         "defaultWeaponId": "rur-5b-asroc-b2umzkm5"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
     ]
   },
   {
@@ -19865,6 +21611,20 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "sea-ceptor-aa-bad94zvu"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -19985,6 +21745,20 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -20113,6 +21887,16 @@
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -20240,6 +22024,24 @@
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -20360,6 +22162,24 @@
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -20472,6 +22292,20 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -20593,6 +22427,20 @@
         "locked": false,
         "defaultWeaponId": "hpj-17-30-mm-6nazh9m7"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -20698,6 +22546,16 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "yu-7-324-mm-87r4k4rt"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -20833,6 +22691,24 @@
         "locked": false,
         "defaultWeaponId": "muh-1-marineon-5y763rd8"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
     ]
   },
   {
@@ -20938,6 +22814,16 @@
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hq-10-fl-3000n-7zdwd9xl"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -21066,6 +22952,28 @@
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -21171,6 +23079,12 @@
         "count": 3,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
       }
     ]
   },
@@ -21284,6 +23198,20 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
       }
     ]
   },
@@ -21412,6 +23340,16 @@
         "locked": false,
         "defaultWeaponId": "m-22-uragan-16m4ozct"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -21518,6 +23456,16 @@
         "locked": true,
         "defaultWeaponId": "s-400-triumf-4tqkj27a"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -21623,6 +23571,16 @@
         "count": 6,
         "locked": false,
         "defaultWeaponId": "hpj-17-30-mm-6nazh9m7"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -21737,6 +23695,16 @@
         "locked": false,
         "defaultWeaponId": "yu-7-324-mm-87r4k4rt"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -21849,6 +23817,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "53-65k-533-mm-aln5sbt8"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
       }
     ]
   },
@@ -21991,6 +23965,16 @@
         "locked": false,
         "defaultWeaponId": "kashtan-m-30-mm-buef7e6c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -22089,6 +24073,16 @@
         "count": 3,
         "locked": false,
         "defaultWeaponId": "mk-46-30-mm-210a9nwq"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -22217,6 +24211,16 @@
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -22330,6 +24334,16 @@
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -22442,6 +24456,16 @@
         "count": 24,
         "locked": true,
         "defaultWeaponId": "type-96-25-mm-ejvnc5eg"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -22562,6 +24586,12 @@
         "count": 6,
         "locked": true,
         "defaultWeaponId": "simbad-rc-9pmcrp9r"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -22690,6 +24720,12 @@
         "locked": false,
         "defaultWeaponId": "53-65k-533-mm-aln5sbt8"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -22795,6 +24831,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "yu-7-324-mm-87r4k4rt"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -22923,6 +24965,12 @@
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -23042,6 +25090,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -23163,6 +25217,12 @@
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -23268,6 +25328,12 @@
         "count": 5,
         "locked": false,
         "defaultWeaponId": "3m-47-gibka-anti-tank-64u9m9kd"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -23389,6 +25455,12 @@
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -23495,6 +25567,12 @@
         "locked": false,
         "defaultWeaponId": "53-65k-533-mm-aln5sbt8"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -23600,6 +25678,12 @@
         "count": 4,
         "locked": false,
         "defaultWeaponId": "rim-7-sea-sparrow-4j55ysaf"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -23713,6 +25797,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -23848,6 +25938,12 @@
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -23982,6 +26078,12 @@
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -24080,6 +26182,12 @@
         "count": 6,
         "locked": true,
         "defaultWeaponId": "1175-mark-2-28-mm-6qxex4rm"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
       }
     ]
   },
@@ -24180,6 +26288,12 @@
         "locked": true,
         "defaultWeaponId": "70-k67-37-mm-7eqmzkh5"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -24278,6 +26392,16 @@
         "count": 18,
         "locked": true,
         "defaultWeaponId": "type-96-25-mm-ec74zomj"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -24519,6 +26643,12 @@
         "locked": true,
         "defaultWeaponId": "rim-66et-alyjrdu8"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -24610,6 +26740,12 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "ak-630p-30-mm-9h5xu7db"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
       }
     ]
   },
@@ -24731,6 +26867,16 @@
         "locked": true,
         "defaultWeaponId": "hhq-9h-cxnkrqkm"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -24850,6 +26996,16 @@
         "count": 4,
         "locked": true,
         "defaultWeaponId": "ak-630-1-30-mm-6dssdguq"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
       }
     ]
   },
@@ -24971,6 +27127,12 @@
         "locked": true,
         "defaultWeaponId": "rim-162bh-evnrhqy1"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -25083,6 +27245,12 @@
         "count": 1,
         "locked": true,
         "defaultWeaponId": "siper-block-1-49xhywu8"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
       }
     ]
   },
@@ -25211,6 +27379,12 @@
         "locked": true,
         "defaultWeaponId": "camm-mrt-2ys7cxrf"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
     ]
   },
   {
@@ -25331,6 +27505,16 @@
         "locked": false,
         "defaultWeaponId": "hpj-12-30-mm-bac0756r"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
     ]
   },
   {
@@ -25444,6 +27628,12 @@
         "locked": false,
         "defaultWeaponId": "phalanx-ciws-20-mm-1fz8ggaf"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
     ]
   },
   {
@@ -25556,6 +27746,16 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rim-116-ram-6cvz3ozk"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
       }
     ]
   },
@@ -25677,6 +27877,16 @@
         "locked": true,
         "defaultWeaponId": "aster-15-880s4vps"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -25789,6 +27999,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "wg-13-super-lynx-chrxln0m"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -25903,6 +28119,16 @@
         "locked": false,
         "defaultWeaponId": "ak-630-2-30-mm-6l016gpb"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
     ]
   },
   {
@@ -26015,6 +28241,16 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "phalanx-ciws-20-mm-1fz8ggaf"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -26129,6 +28365,16 @@
         "locked": false,
         "defaultWeaponId": "ka-52-alligator-46ys5a8o"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -26242,6 +28488,12 @@
         "locked": false,
         "defaultWeaponId": "53-56-533-mm-7l52pxw2"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -26340,6 +28592,16 @@
         "count": 2,
         "locked": true,
         "defaultWeaponId": "uku-9k-502-ii-23-mm-1kc4hsf7"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -26446,6 +28708,16 @@
         "count": 3,
         "locked": false,
         "defaultWeaponId": "hitrole-g-127-mm-cai86gi4"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -26560,6 +28832,12 @@
         "locked": true,
         "defaultWeaponId": "cdl-ls-5g942zfw"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -26673,6 +28951,12 @@
         "locked": true,
         "defaultWeaponId": "sadral-jr-3y9la0po"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
     ]
   },
   {
@@ -26771,6 +29055,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "53-56-533-mm-7l52pxw2"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -26878,6 +29168,12 @@
         "locked": false,
         "defaultWeaponId": "mark-50-324-mm-dahgap0u"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -26984,6 +29280,12 @@
         "locked": false,
         "defaultWeaponId": "mark-26-sm-2-9lx8gahm"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -27075,6 +29377,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "53-56-533-mm-7l52pxw2"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -27196,6 +29504,12 @@
         "locked": false,
         "defaultWeaponId": "kortik-30-mm-4og4wh7u"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -27309,6 +29623,12 @@
         "locked": false,
         "defaultWeaponId": "ka-52-alligator-46ys5a8o"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -27407,6 +29727,16 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "hpj-12-30-mm-bac0756r"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -27528,6 +29858,12 @@
         "locked": false,
         "defaultWeaponId": "hhq-7-c34r01sb"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -27640,6 +29976,16 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
       }
     ]
   },
@@ -27768,6 +30114,16 @@
         "locked": false,
         "defaultWeaponId": "wg-13-super-lynx-chrxln0m"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
     ]
   },
   {
@@ -27887,6 +30243,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "wz-10-caic-etyq1znk"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -28008,6 +30370,12 @@
         "locked": false,
         "defaultWeaponId": "phalanx-ciws-20-mm-1fz8ggaf"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -28120,6 +30488,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -28240,6 +30614,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -28368,6 +30748,12 @@
         "locked": false,
         "defaultWeaponId": "mark-50-324-mm-dahgap0u"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -28480,6 +30866,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "wg-13-super-lynx-chrxln0m"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -28601,6 +30993,12 @@
         "locked": false,
         "defaultWeaponId": "ka-52-alligator-46ys5a8o"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -28707,6 +31105,12 @@
         "locked": false,
         "defaultWeaponId": "wz-10-caic-etyq1znk"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -28805,6 +31209,12 @@
         "count": 8,
         "locked": false,
         "defaultWeaponId": "kortik-30-mm-4og4wh7u"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -28905,6 +31315,12 @@
         "locked": false,
         "defaultWeaponId": "rim-116-ram-6cvz3ozk"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -28996,6 +31412,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "53-56-533-mm-7l52pxw2"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -29109,6 +31531,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -29230,6 +31658,12 @@
         "locked": false,
         "defaultWeaponId": "mk-19-40-mm-9znv1z0c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -29335,6 +31769,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -29456,6 +31896,12 @@
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -29568,6 +32014,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "hwhh-003a-300-mm-ave2x9wa"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -29682,6 +32134,12 @@
         "locked": false,
         "defaultWeaponId": "53-56-533-mm-7l52pxw2"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -29788,6 +32246,12 @@
         "locked": false,
         "defaultWeaponId": "rbu-6000-300-mm-8v1hrt1q"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -29893,6 +32357,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -30007,6 +32477,12 @@
         "locked": false,
         "defaultWeaponId": "wg-13-super-lynx-chrxln0m"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -30099,6 +32575,12 @@
         "locked": false,
         "defaultWeaponId": "53-56-533-mm-7l52pxw2"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -30183,6 +32665,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "bofors-sak-57-57-mm-5exbyqss"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -30283,6 +32771,12 @@
         "locked": false,
         "defaultWeaponId": "ak-630-30-mm-d09r7n55"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -30375,6 +32869,12 @@
         "locked": false,
         "defaultWeaponId": "bofors-l70-40mm-5z048v7t"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -30466,6 +32966,12 @@
         "count": 1,
         "locked": false,
         "defaultWeaponId": "sh-60-seahawk-60wind6c"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -30566,6 +33072,12 @@
         "locked": false,
         "defaultWeaponId": "ak-630-30-mm-d09r7n55"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -30665,6 +33177,12 @@
         "locked": false,
         "defaultWeaponId": "wz-9-harbin-6v7huzh8"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -30756,6 +33274,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "ak-630-30-mm-d09r7n55"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   },
@@ -30856,6 +33380,12 @@
         "locked": false,
         "defaultWeaponId": "sh-60-seahawk-60wind6c"
       }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
     ]
   },
   {
@@ -30940,6 +33470,12 @@
         "count": 2,
         "locked": false,
         "defaultWeaponId": "m242-bushmaster-25-mm-15skm6jm"
+      }
+    ],
+    "howToObtain": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
       }
     ]
   }

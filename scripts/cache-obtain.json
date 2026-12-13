@@ -1,0 +1,8545 @@
+{
+  "doneSections": [
+    "ships",
+    "missile-battery",
+    "cannon",
+    "autocannon",
+    "grenade-launcher",
+    "torpedo",
+    "air-defence",
+    "helicopter",
+    "strike-fighter",
+    "fighter",
+    "bomber",
+    "drone",
+    "uuvs"
+  ],
+  "ships": {
+    "ins-visakhapatnam-d66-8umh6j1n": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-shtorm-15qbwj8j": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "br-bahia-g40-9cpbtzj5": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-055-renhai-b7mloggl": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-094-6l0sg13g": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "js-ashigara-ddg-178-c6471zqn": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-admiral-nakhimov-amib76bc": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-admiral-ushakov-2gz1u0q0": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-atakr-ulyanovsk-4hzei6nx": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-varyag-4cfkqnqj": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-yuriy-dolgorukiy-k-535-14s0tkku": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-gerald-r-ford-cvn-78-zlum41u2": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-ohio-ssbn-726-4nx0rw5a": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-port-royal-cg-73-2yc9pu6t": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-vella-gulf-cg-72-1457u8dk": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "it-paolo-thaon-di-revel-p430-30qh9w30": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-054a-jiangkai-ii-7g386ptd": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-kursk-k-141-dx4f8kd4": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-seawolf-ssn-21-5t78xeqm": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "it-giuseppe-garibaldi-c-551-2khd942o": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-092-7a36qnzu": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-breeze-9o4hrjqt": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-derzkiy-axiofel8": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-075-evdk0e0f": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-052d-xiamen-1ynxa1qx": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hms-duncan-d37-esqu4tew": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ins-chennai-dg-65-37atv2y9": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "js-kurama-ddh-144-ay5qbtrv": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-arleigh-burke-ddg-51-6jr30oe9": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "f123-6w8sp643": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-yaroslav-mudryi-13jdnmyt": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-001a-shandong-5xl52ty2": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-admiral-kuznetsov-4mlam6z9": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-nimitz-cvn-68-61gorwzr": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-barrakuda-945-agqz7c6l": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-kidd-ddg-993-8h0ppgyk": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-ffgx-4kwqxhzr": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "roks-kddx-kdx-iv-71tbuso9": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-gravely-ddg-107-933a5wl6": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-053h2g-jiangwei-8bd6ivmz": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-admiral-grigorovich-1ny1b8h5": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-grad-sviyazhsk-c57u03eh": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-independence-lcs-2-2betcovp": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hms-queen-elizabeth-6dpdjzcp": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-636-1qsb52h4": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "js-hayabusa-pg-824-1ueadz5k": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-022-e1jbwunx": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "s41-tiger-type-148-8z9v4dgw": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hms-trent-p224-9s20cjt8": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "kri-golok-55pyqwub": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cn-type-056a-huangshi-d97bgzq5": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-sovetsk-karakurt-9vo7det9": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-fort-worth-lcs-3-3j50xrs8": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "uss-hurricane-pc-3-1eo2hjgs": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rf-rusich-3000-8odzuait": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "js-zuikaku-dda-1-8bl722nz": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-america-lha-6-all9qn4g": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "uss-massachusetts-bb-1012-7eh3im5l": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rf-project-2145-kxv8wpho": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "uss-ddgx-60w87p6b": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "uss-cgx-21-8fsx4dek": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-type-096-3l58t6js": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-type-004-59wtbf64": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-enterprise-cvn-80-cjv171ks": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "rf-lider-project-23560-9qy9ez3x": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-type-003-znlp2utt": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-type-100-3vtmo6h9": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rf-dmitry-donskoy-tk-208-cx2pb6xg": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "rf-tark-pyotr-velikiy-bztzpplb": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "roks-cvx-6febdxvr": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-missouri-bb-63-evcciigv": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-zumwalt-ddg-1000-u0npbb5s": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ijn-yamato-9e27la0v": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "tcg-istanbul-f-515-vwsdk5yr": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "br-tamandare-f200-9x1c4yb0": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "cn-chong-qing-e2g1anfp": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "js-takanami-dd-110-d30512wp": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "it-luigi-durand-de-la-penne-d-560-ajyoycna": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "kri-raden-eddy-martadinata-331-cbmluwkk": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-novorossiysk-762ast60": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "it-caio-duilio-b1jrhpn5": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "rf-bpk-admiral-panteleyev-ep74lngl": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "rf-loon-project-903-22bn9k76": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "it-cavour-di7z0w6t": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "cn-type-053h-jiujiang-9booq3vc": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "xwind-4000-dbik9rq9": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "roks-sejong-the-great-e5lwwqex": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "roks-hdf-6000-6f4u5rmd": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "cn-project-cg90-eb7m9t1g": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "uss-spruance-dd-963-c9mroaw8": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "fs-le-triomphant-c6r79so9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "hms-defender-d36-6dx9iyyd": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "htms-chang-lpd-792-1pce59xv": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "rf-bora-project-1239-95nbb40n": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "cn-cstp-2bdgawdc": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "rf-vladimir-andreev-3vu7558r": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "roks-jang-yeong-sil-b3ek9nuj": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "hmas-hobart-ddgh-39-9foks21l": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "ins-nilgiri-p-17a-e4ekr138": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "hms-fearless-l170-2epjvedm": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "cn-type-039c-467uigh3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "js-hyuga-bm82ei8n": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "rf-burevestnik-project-905-6q9t2gqz": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "fs-jeanne-darc-5eak11dd": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "ins-vikrant-iac-i-c8kh3nax": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "rf-kerch-139rb0et": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "cn-07x-e7r8vidg": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "uss-ted-stevens-ddg-128-2hpnkxw2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rf-typhoon-15wqctux": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "kri-ifcx-260-1zdpyf3k": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "fgs-f125-2lmuvlns": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rf-tark-kirov-ddxv37dy": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "cn-type-052dm-dazhou-7dbl4gt2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "js-katori-9u38xrhv": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "js-akizuki-dd-115-1xqixhgv": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "uss-arkansas-cgn-41-6v9740y5": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "roks-ffx-batch-iii-1eaht3js": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "sps-f-110-bmfqyo8c": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "cn-type-054b-5hrrtk9i": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "uss-long-beach-cgn-9-608zj3qy": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "uss-michael-monsoor-ddg-1001-7s3yu3vv": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "hms-glasgow-type-26-c0xwbgxg": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rf-admiral-basisty-740leay9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "js-izanami-1fipq1sz": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-type-956e-hangzhou-c33wy088": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rf-belgorod-k-329-dsfxrbn4": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "cn-ddg-203-kylin-4vjutymm": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "fgs-f127-50aq0mb8": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "uss-constitution-ddr-2000-c5hvzhch": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "hms-type-83-9r95gzzc": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "js-mogami-ffm-1-9ljpi7f5": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "cn-type-076-f1ohfqlq": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "fs-ocean-avenger-ezm5pt53": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "swordship-e20e25i0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "uss-district-of-columbia-ssbn-826-b5j3w1k7": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f126-52mx9rak": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "cn-type-055a-bot7x29q": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "dcns-evolved-8yjpcjtb": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rf-anchar-project-1199-caomvpkf": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "it-ddx-ckokn02d": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rf-admiral-gorshkov-aglz164z": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "smx-31-855arl1b": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "cn-type-058-97rswlds": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "roks-kdx-iii-batch-ii-1qm6cq75": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "js-izumo-99huj3gd": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "smx-25-bnytvir7": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "uss-new-jersey-bb-62-b8bsrvtr": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cn-project-055g-f4zhuli5": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "uss-defiant-bbg-1-4hnu8mk7": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-shkval-project-23560e-624laidz": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pan-spatial-sawtooth-by8fjw5t": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "roks-fd-8000-3e4ulpox": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "uss-boston-cag-1-c1lpsv2n": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "project-1143e-nyklq6y9": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "hms-hood-l577qcc4": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "kri-nusantara-6tr2bdxq": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "bap-almirante-grau-clm-81-wvu8elob": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "fs-super-alsace-csmtwwej": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-project-1165-svarog-d8e4s6kx": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cn-dx-125-1ij43f2l": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "roks-geobukseon-ii-37gkq0s6": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "js-ibuki-asev-1001-62xgdloq": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "hms-paladin-d200-ehn7qn9m": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "js-musashi-aegis-6wcj7mur": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-kronshtadt-815vfrkh": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cn-chengying-5e4v0jnl": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "js-amagi-ccleev5x": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "uss-montana-bb-67-9y4l2u5u": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cn-shiyan-7a4sdz11": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pan-spatial-zeus-91snxwmh": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pan-spatial-bermuda-6236okuv": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cn-project-1164e-daga2tvi": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "sps-smart-8000-1sze6uxo": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "js-taigei-ss-513-ae4ysljj": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "fgs-admiral-graf-spee-9ancrxim": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "roks-kddx-s-e50ctygf": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pan-spatial-teton-t7nabh2n": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cn-huaqing-bbe-01-7itucuns": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pan-spatial-redrum-bk6f2pz6": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "fgs-bismarck-h-41v-rjih0ip7": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cn-liren-75te7i2z": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-admiral-isakov-9yj7hmxx": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "fs-pang-2ksl5sy0": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pan-spatial-argonas-cpa5zsxm": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "uss-new-hampshire-bb-1011-7m3ycl81": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "fs-blue-shark-45c4bip0": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "js-yamato-aegis-db4surkh": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-moscow-7gzo9gh9": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "uss-arsenal-ship-cgu7mplv": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "tf-2000-cvt4hdyc": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "js-maya-ddg-179-8qup0vog": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "kpn-choe-hyon-bhknz0qx": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "roks-ocean-8200-7s6anf5j": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fgs-tirpitz-2x4vjcbx": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-iowa-bb-61-t4oh5bmo": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-battlecruiser-2000-681sg7z6": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Advent calendar"
+      }
+    ],
+    "rf-azov-1134-bf-7uxxblwg": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "js-shirane-aegis-53qnc72q": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-ssa-4a4pxtt9": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fs-normandie-d651-1ew40feg": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-california-cgn-36-90lj2ubd": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-midway-cv-41-1sfbndry": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "pan-spatial-nautilos-eav580wm": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-type-956em-ningbo-5wtc0q3v": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rf-admiral-chabanenko-djs80o6e": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "js-30dx-5r8yzujd": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "hms-type-32-5o49m5z6": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fs-forbin-bancmaay": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "hms-vanguard-s28-20cqoync": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-type-051b-shenzhen-6tz23f5p": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rf-strazh-9flih21h": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "it-vittorio-veneto-c-550-9wby2bo2": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "it-fremm-evo-9fy1wh9q": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rf-vladivostok-dlhbnv8p": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-type-093ag-k2vce4fx": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-fletcher-dd-992-6oiru4je": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fs-richelieu-ekvmsh1v": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rf-bartini-a-2000-7-2axqkqjh": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rf-project-22350m-814uzwf9": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "uss-san-antonio-lpd-17-83h504qy": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-tianjin-f1sunz6c": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "pan-spatial-hexeres-9jao5h3f": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "fs-charles-de-gaulle-r91-cc3y0mfq": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uss-jack-h-lucas-ddg-125-4c9c5khf": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "event",
+        "label": "Advent calendar"
+      }
+    ],
+    "roks-ghost-commander-ax0b5h1a": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "fs-snle-3g-c91ef9c3": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "cn-chixiao-7w1kzoq2": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "hms-uxv-combatant-ex19663a": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "roks-jss-alzep9cb": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "fgs-f124-6grl1gwv": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "fs-aquitaine-d650-alovu1b8": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "it-trieste-l9880-1qyrzkxk": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "ijn-kongo-eyttug0n": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cn-type-052c-haikou-ctx8ix1j": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-groznyy-3zrxb4hk": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "roks-bulgasari-bbg-01-chtvrowj": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "ins-vikramaditya-5jwfh9en": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "it-andrea-doria-d-553-dsvx4w7c": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "uss-south-dakota-bb-57-707cidu6": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-sovetsky-soyuz-1z7wzejn": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "uss-truxtun-cgn-35-cttin0ve": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rf-project-12322-pomornik-bjafmis8": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "htms-bhumibol-adulyadej-53fq1ef6": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "arm-benito-juarez-42gtwzal": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "brp-jose-rizal-ffg-14-7heyloap": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "oil-tanker-8fq9xzf1": [
+      {
+        "type": "event",
+        "label": "Time Limited Event"
+      }
+    ],
+    "uss-musk-cvn-x-9illys4w": [
+      {
+        "type": "event",
+        "label": "Time Limited Event"
+      }
+    ],
+    "rf-admiral-kharlamov-9mquz8yy": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "hms-rodney-4069jfe4": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "uss-shiloh-cg-67-arvf7tvk": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "s5-td9j70fl": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "sps-smart-4000-7tcicd5t": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "kri-sriwijaya-225-73a3x1fs": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "cn-type-071-2zimq6nq": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ]
+  },
+  "weapons": {
+    "type-30-jhgv-q6trjjxi": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "yj-20-1sa3b24g": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "scalp-naval-5m3xl1t9": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "k-5-a221g33l": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "nsm-block-1a-evtx5xb6": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "karambit-8a0xnnju": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hycore-68a3cx4y": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "yj-12a-awbkta8w": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "type-07-sum-a1ogg9ug": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "jl-3-e9ty7u54": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "3m22-zircon-1chft8te": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "df-17-pxusue9a": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "s-500-prometheus-1zxizfon": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "x-51-waverider-3q5e843k": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "ugm-133-trident-ii-dlbur3ua": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "jl-2-da0nn2ky": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "r-39-9zuj6hcp": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ugm-96-trident-i-5mntpmmf": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "df-11-80k50mwh": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "yj-18b-b03k10pj": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "teseo-mk2e-egi7ue6w": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "champ-6rspb2l8": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "kh-35-ei83t4lk": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "p-700-granit-1fy4mne8": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rbs-15-4atbmnyk": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rim-161-sm-3-21f238lb": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rum-139-swarmer-d65wmone": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "yj-18-afx2akc7": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "bgm-109-tomahawk-nuclear-warhead-6q85mujh": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "p-800-onyx-cluster-warhead-2uks6ve6": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "smart-324mm-7so2o2i3": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ssm-700k-c-star-9jpko8ox": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "p-500-bazalt-hzcn1hja": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "jl-1-7l4zpqpi": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "p-270-moskit-7tbixs1p": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "pj-10-brahmos-1qteddlk": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "agm-119-penguin-9wtog8he": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "otomat-s8gaj73c": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "bgm-109-tomahawk-51f4rjee": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cj-20-dfmqmqxa": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "p-800-onyx-6emdsnrp": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "yj-83a-3oazzhjn": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "c-705-1yff7985": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "exocet-97wfpreu": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "3m-54-kalibr-dru7dbws": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "agm-176-griffin-2de2fzg3": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "cj-10-9x156r3s": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ugm-84-harpoon-2pq7viwg": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rim-174-sm-6-6cj54a0q": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "m45-tn-75-bq79ee19": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "brahmos-er-eieljgzn": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "3m-80m-moskit-2nv67j18": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "type-17-ssm-1zjyjs3t": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rsm-56-bulava-3cytirih": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "yj-62a-6x4m3go7": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "ugm-27-polaris-a-3-8r5fh8wl": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "s-300-3y3xdu9n": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "type-90-ssm-1b-4w86isj8": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "mansup-7ax8mpkk": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "lrashm-3ufwf8kh": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "yj-15-6hsuugpn": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "yj-17-4ybowr01": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "s-500d-aqqza1fk": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mica-m-as1nqcg2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "kh-90-69h63ma0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "lrhw-dark-eagle-bfruzxmf": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "yj-19-9duwsau0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "shtil-1-4mmgnino": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "tayfun-block-4-7hz4xvyl": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "r-29rmu21-lajner-1rdjtzl4": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "df-31ag-dgmlzkix": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "naval-spike-er-49useb71": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "idas-bixhn30s": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "s-350-vityaz-8albm18r": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "mako-3otfauxg": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "p-750-meteorit-m-euc9um68": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "hq-26-cdw7eb1o": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "maritime-strike-84ruvxpx": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "mgm-140-ntacms-2bh368oe": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "atmaca-2468u0hc": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "yu-8-1qrkgkc2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "brahmos-ii-b4432swo": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "gtx-690-7lcr81en": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "happy-swarmer-a9qygdwn": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "p-900-alfa-ezicbluv": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "feitian-1-9hqh1y9h": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "uum-125-sea-lance-7lez5ky2": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Advent calendar"
+      }
+    ],
+    "df-12-3yejix4m": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rpk-2-vyuga-65-7tilwf72": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "rim-174um-6gsdywmg": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "mdcn-5oe7ukb5": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "hstdv-8lle3dok": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "nirbhay-b3uwzjij": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "91re1-otvet-bu1xtosu": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "pralay-8klcgyys": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mansup-er-4o93iix5": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Advent calendar"
+      }
+    ],
+    "hvgp-block-i-eyhkus9m": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "hyunmoo-3c-a5olf4q7": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "9k720-iskander-4ufylzhs": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "event",
+        "label": "Community Goal"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "red-shark-324mm-8hbxyp81": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "broomstick-rocket-e7j0cf2b": [
+      {
+        "type": "event",
+        "label": "Community Goal"
+      }
+    ],
+    "pan-spatial-m-001-25c1djyp": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "agni-1-b8h3ordu": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "uum-44-subroc-9w4t2i3e": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fattah-2-78hi19k8": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "pukguksong-4-4ylolepp": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "s-10-granat-6h74wone": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "hyfly-2-nuke-2wztl9xi": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "hyfly-2-alihw1dp": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "asn4g-2gystjpi": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "df-100-aznd3jcz": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "haeseong-iii-7gil082w": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "stratus-rs-8h4dzjd1": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "akash-ng-22a5l3m9": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "hyunmoo-44-3v09meuh": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "nasir-coc8df6l": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "gabriel-v-7islu4b3": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "cvs401-perseus-atxxhchu": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "fattah-1-emw3vwlz": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "brahmos-ng-60emiert": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "p-500-bazalt-nuke-d4pydxoz": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "monarc-155-mm-ankvs2wc": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "hpj-45b-5kp0mlvc": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "a-192-armat-130-mm-kkv0hacc": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "ak-130-buckshot-40snasjm": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "koalitsiya-f-152-mm-1tx4ryax": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "tufan-emrg-120-mm-5pl6qprt": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "hpj-33b-100-mm-6pn2407v": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "oto-leonardo-127-mm-49sww4xo": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "ak-130-130-mm-bpr7usxy": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hpj-38-130-mm-a7qbbohv": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mark-45-mod-4-127-mm-axgp40zs": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mark-51-ags-155-mm-22drh5pk": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "bofors-nag-l70-57-mm-4u7dhyvr": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "bofors-nag-stealth-57-mm-4n5aqboy": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "a-190-100-mm-dppyjuer": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ak-100-100-mm-3n0om1bv": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hpj-87-100-mm-3t3cn7x5": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mark-45-127-mm-cpu2s8wh": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "melara-rapid-76-mm-2vq3zz17": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "melara-7662-compact-76-mm-al49kym7": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "marlin-ws-20-mm-eqnhdmh4": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ak-176-ma-76-mm-9nlq670f": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "bofors-sak-57-57-mm-5exbyqss": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hpj-26-76-mm-3cg3a13r": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mark-45-mod-4b-127-mm-aox6sktz": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "mk8-mod-1-155-mm-dh95cwwn": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "arx-500-annihilator-155-mm-7x90bpyt": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "breda-12754-compact-127mm-cm4bqx4f": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "korkut-d-35-mm-94ue4z9q": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mk-45-m4-kingfisher-127-mm-8epuibe2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "project-447-155-cpy3ncus": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "djt-4547-36nxoo40": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "xm2001-crusader-ci6l0vze": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "primetron-9t6wzvlp": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "l52a1-155-mm-590r2a62": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "xm1203-nlos-c-155-mm-bt2zxre0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "den-sho-gun-203-mm-1ftg8tcw": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "oerlikon-gdf-4-35-mm-3e1o1m3y": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "sh-16-155-mm-chedsc72": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "centauro-155-155-mm-418wl1n9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "a-222-bereg-130mm-3yzuirmj": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "bofors-l50-120-mm-9fna4if4": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "bofors-m42-152mm-2gxxc4j0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "hpj-29-76mm-3mss48f9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "erlik-2050-127-mm-sumfcw4h": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "sahi-209-block-ii-65xmad8v": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "bae-systems-15539-tmf-155-mm-bk0ns92c": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "bofors-l46-120mm-30is827e": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "rg-32-mk1-150mm-9z0abj9z": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "ranked",
+        "label": "Leaderboard"
+      }
+    ],
+    "mark-71-203-mm-bddzo5c3": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mke-76-76-mm-f3n0bzsm": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "cupid-railgun-155mm-346xp5c3": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "event",
+        "label": "Community Goal"
+      }
+    ],
+    "mark-5512-305-mm-4vpi1969": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mark-42-127-mm-1n7pseo9": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "jrvg-1-76-mm-21ng3z7y": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "dana-m2-152-mm-3sn92d0t": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "a-220m-57mm-6v4uvyl7": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "k-76l62-76mm-3eplg715": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "edu-railgun-155-mm-1u4uwdje": [
+      {
+        "type": "event",
+        "label": "Community Goal"
+      }
+    ],
+    "pan-spatial-c-005-130-mm-f59x8ih8": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "spgh-eva-155-mm-6pxfrrvg": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "plz-05-155-mm-dxx3jx71": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "archer-155-mm-51ppfmkf": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rg-30-buckshot-127-mm-3yn42rol": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "emrg-konig-180-mm-8ubphgi4": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ers-tensho-127-mm-3xbuikcc": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "a-200-navigator-152-mm-c41dxmm9": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "rapidfire-40-mm-755d8qq9": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "hpj-17-30-mm-6nazh9m7": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "3m-47-gibka-anti-tank-64u9m9kd": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "oto-marlin-40-40-mm-6s53zjjx": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "mk-46-30-mm-210a9nwq": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "oerlikon-millennium-35-mm-a59t9gms": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "dp-65-55-mm-5rt5njwq": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mk-19-40-mm-9znv1z0c": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "oerlikon-kcb-30-mm-8k8sfygm": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "bofors-l70-40mm-5z048v7t": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "m242-bushmaster-25-mm-15skm6jm": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "bofors-40l70-mk3-40-mm-5d3wq1o6": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "sea-defender-127-mm-ctbv5s19": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "3m47-03e-komar-epvvsc30": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "afgs-er12wgcz": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "denel-35dpg-35-mm-68tcvv3d": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "csan-3-30-mm-e3ecra6o": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "bofors-40l70-mk4-40mm-5872nfsv": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "seahawk-sigma-30-mm-48c57dgq": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "type-30-jeag-40-mm-1t6atf36": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "typhoon-mls-nlos-k4wtop6f": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rapidfire-lmm-ool4lipk": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "urws-30-mm-jxw3qlu7": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "aft-10-ailhakxo": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "oerlikon-skyranger-30-hybrid-12049fw8": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "paket-nk-6v7rkxig": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mk-47-sea-striker-c1g7esff": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "paket-nkm-1r8iwasx": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "oerlikon-skyranger-buckshot-7topxh8r": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "ikara-324mm-8iiq8xru": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "type-726-4a-76mzr9h9": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "hwhh-003b-300-mm-d6zpwy4y": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rbu-12000-300-mm-65espk9e": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rur-5b-asroc-b2umzkm5": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "malafon-533mm-mwj7yxg3": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hwhh-003a-300-mm-ave2x9wa": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rbu-6000-300-mm-8v1hrt1q": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rur-5-asroc-26f022lf": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rbu-1000-300-mm-4emsmdsf": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hjj12-122-mm-4lavs3km": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "astros-av-tm-300-b01avqjb": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "sarma-mlrs-300-mm-30w1zx52": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "deterrence-300-8538a868": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "m142-himars-gmlrs-58qckysa": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "phl-191-370-mm-24l1bqph": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "lars-2-110-mm-cgb2jtls": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "fire-dragon-480-20i8ru9u": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "trg-230-230-mm-cmbixfyx": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "rbu-2500-212-mm-5rwijgff": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "ch-901-1hev2ead": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "c-as-8j3lc3i2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rur-5c-asroc-22np73v3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "rpk-1-vikhr-eou1pjg5": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "sr-5-122300-6s7e5ccj": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "pkx-b-130mm-5o3cft9l": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fqf-6000-97ip8dvc": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "roketsan-asw-20u9hlin": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "hjj30-8-300-300-mm-7ltplsad": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "a-22-140-mm-8dqkf1pi": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "a-215-grad-m-122mm-4ngnghh9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "happy-launcher-e67yq9j1": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "m270-mlrs-270mm-8hn0kdap": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rbu-1200-250-mm-2z1eu22e": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "r-han-122b-c007b4mk": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "t-122-sakarya-122-mm-7t4g64v3": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "astros-ii-mk6-12jv3mh9": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rbu-10000-300-mm-2ctqpwly": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pumpkin-launcher-375pm-9laggarv": [
+      {
+        "type": "event",
+        "label": "Community Goal"
+      }
+    ],
+    "k136-kooryong-2957yyo6": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "sy-400-dpv17jg3": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mar-290-290-mm-ax6q6ief": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fqf-2500-240-mm-9p1b1h8w": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "swarmer-2-atlas-dhtozx3z": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "trg-300-tiger-300-mm-7lvepyux": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fireworks-launcher-c0d3wqrc": [
+      {
+        "type": "event",
+        "label": "Time Limited Event"
+      }
+    ],
+    "ws-3-400-mm-5cnsqhpn": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "pinaka-mk3-dpmfg4hr": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "varunastra-533mm-4yj9lk1h": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "black-shark-2e1xosvn": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "spearfish-533-mm-ba8x49bn": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "type-12-324-mm-5h3q15e4": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "yu-7-324-mm-87r4k4rt": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "a244-slwt-324-mm-4z1d89ei": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ugst-physic-533-mm-9l8ntpee": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "53-65k-533-mm-aln5sbt8": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mark-48-533-mm-27glitni": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "huws-324-mm-egcmfzuo": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "va-111-shkval-533-mm-aylkoqit": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mu90-impact-323-mm-4zeyrs2t": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "k745-blue-shark-5w08syrm": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "53-56-533-mm-7l52pxw2": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mark-50-324-mm-dahgap0u": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "type-89-533mm-2cied9oc": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "type-73-324-mm-b9zy1d3l": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "dm2a5-63zki3oy": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "yu-12-324-mm-ai362dtd": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "dtcn-l5-533-mm-am5a8t6j": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "type-65-76a-kit-3kic4u49": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "spearfish-mod1-4sdvgfv9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "tiger-shark-533mm-9jvd9yr5": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "f21-artemis-533-mm-ayfqzg1g": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "torped-62-533-mm-89569p6l": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "akya-533mm-df16283w": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "piranha-324-mm-dzevbcgs": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "tal-shyena-324-mm-4abn8zq2": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "sut-264-533-mm-erukr47u": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "poison-torpedo-1adwgx4j": [
+      {
+        "type": "event",
+        "label": "Community Goal"
+      }
+    ],
+    "k731-white-shark-2sbha7fj": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mark-45-astor-483-mm-8w5w6gyq": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ugst-futlyar-533-mm-8m2m5uhc": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "et40-533-mm-allar4yf": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "torped-47-400-mm-18asii31": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "garpun-30mm-eq78clwp": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "crotale-r440-5yrqci5a": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "type-730c-rvhf06vy": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "3m89-palash-30-mm-4wg5kw08": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "anseq-3-3em18jcf": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "pantsir-m-30-mm-4su007mw": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "hpj-11-30-mm-5v831qdc": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hq-10-fl-3000n-7zdwd9xl": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "kashtan-m-30-mm-buef7e6c": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "m-22-uragan-16m4ozct": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rim-7-sea-sparrow-4j55ysaf": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "sea-ram-187mqk8c": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "m-11-shtorm-17qsoezy": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mark-26-sm-2-9lx8gahm": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hhq-7-c34r01sb": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hitrole-g-127-mm-cai86gi4": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "3m-47-gibka-dobowwwz": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ak-630-2-30-mm-6l016gpb": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "hpj-12-30-mm-bac0756r": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "kortik-30-mm-4og4wh7u": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "osa-m-533negdc": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "phalanx-ciws-20-mm-1fz8ggaf": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rim-116-ram-6cvz3ozk": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ak-630-30-mm-d09r7n55": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ksam-block-2-8icg0r0m": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "excalibur-perhel-3yvp1yta": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "sea-snake-30-mm-1qakpuu8": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "goalkeeper-ciws-70un1txd": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mk-iia-3his27e4": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "ly-70-bzmn2cy0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "peresvet-e9e0msrd": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "iron-beam-4r21vocj": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "alka-dews-srgt5jbo": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "spyder-mr-a5rlhxr4": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "hpls-100-73cdli6i": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "myriad-ciws-25-mm-4afu39h0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "gokdeniz-er-4lf97te0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "helma-p-1ox3s0p4": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "type-93-kin-sam-c5o0n193": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "rim-162d-6ff6r2be": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "silent-hunter-eqq2uwd3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ciws-ii-30mm-3t0koz25": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "jrng-6-ciws-97kx4m5d": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "helios-laser-22irsq12": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "osu-35k-35-mm-29yaoji7": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "type-2030-30-mm-3mkrccma": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "oerlikon-hel-cmv5j90d": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "thel-aa1sn5w8": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "pantsir-smd-e-c5bm4kaj": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "gws-25-sea-wolf-aoavch5q": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "dragonfire-4mwqdusq": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "roland-2-4oh3s6aw": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ly-1-4sgor7ep": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "jm61-rfs-dual-20-mm-fgufzmcc": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ak-630m2-kvartet-445opzjt": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "type-1130-aesa-30-mm-8d133a5m": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "rim-8-talos-nuke-1cc1np77": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "sea-dart-ehogy9bl": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "muh-1-marineon-5y763rd8": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "ka-58-black-ghost-3t2amz2h": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rah-66-comanche-6y5auu4k": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "wz-19-caic-1itawg3u": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "s-97-raider-bpxojy3n": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "wg-13-super-lynx-chrxln0m": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ah-64-apache-kennou9k": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ka-52-alligator-46ys5a8o": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "sv-22-osprey-8g33yjyh": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "wz-10-caic-etyq1znk": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ka-27-helix-1jz3p0mw": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "sh-60-seahawk-60wind6c": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "wz-9-harbin-6v7huzh8": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "ar-2000-c7gv7ha9": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "z-9d-harbin-1m0pdyt7": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "csh-2-rooivalk-et5vizxc": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      }
+    ],
+    "bell-360-invictus-93hxo9by": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ah-64e-apache-guardian-5czd7t6i": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "z-10me-ca5yx1o8": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "ah-1w-supercobra-aoh35e5a": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "x-49-speedhawk-79jy7jzp": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mi-42-comet-dzjwaeep": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "rah-66b-sea-comanche-8h8u5ztm": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "mah-marineon-krszq7lm": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "wildcat-hma-2-d9b4mfdk": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "ka-29-helix-b-6akz0hxu": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "ch-53e-super-stallion-cx5lbhku": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "z-21-dqmrv8e3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "uh-15a-super-cougar-2rm1mk6q": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "ka-90-elapid-66es9hl1": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mi-171sh-9c9tppzw": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "phenom-59kt264k": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "z-20j-6xhi92wi": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "oh-1-ninja-9li3ynkk": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "v-247-vigilant-3b2guas2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "kai-lah-7j00799s": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "z-19e-kite-8q9z23td": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "nh-90-nhf-ajldkrwh": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "pan-spatial-dragon-wing-7x8v0ze2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "mh-47n-chinook-czds5gso": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "merlin-hm2-9cr92df3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "ap-fujin-2021-33lufp09": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "ka-52m-c0t03hxv": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "t-929-atak-2-7vzvdkli": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "jueying-8-5ojxbdei": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "ec-665-tiger-97v53zyb": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mv-75-v-280-valor-bon9sygh": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "kamov-xx-a0z83piz": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "ah-64e-b2c-99jlsg7u": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "ah-1z-viper-4qlyjee0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "mi-35m-22cjlck4": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "scorpion-5ic52vjq": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "ap-phoenix-1983-52vlaxv3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "ka-50-black-shark-8103drno": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "hammerhead-prlhevcc": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "ad-12-dragonfly-2f1ez84x": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "mi-30d-mantis-4om0dafd": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "ch-1-9aa8dw29": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "invictus-2-6nfd48y7": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pan-spatial-chimaera-cl7xihrd": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "aw249-fenice-d0sku1y3": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "mi-8tv-hip-biqm4mfi": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Advent calendar"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "mh-60l-dap-5u83di3w": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "a129-cbt-mangusta-5ltl2uu5": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "event",
+        "label": "Community Goal"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "mi-24-superhind-mkiii-d8s0lxj3": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "defiant-x-8d5hfd5u": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "mi-28nm-havoc-4662flef": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fara-ct1c1c0z": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "oh-2b-shuriken-1443odyv": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "z-18f-bnuyggpr": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "d-327-vhxm-btc0n7al": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rodrigo-avella-coleopter-9nboil6e": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "ka-27-pk-5acgq7ke": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "z-6b-1au2bd68": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "yak-38-71xsq2r4": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "f-15n-eagle-dkk441hl": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "j-26-9v7bhops": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "rafale-m-39ho4f5l": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "f-35-lightning-ii-g36p7izj": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "su-57-b-felon-20v7ok9u": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "av-08-harrier-90gk63ew": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "f-14-tomcat-25lfp0zj": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "j-15-flanker-d-86j8mqfo": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "su-34-fullback-baco7bed": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "j-31-6ggti7dl": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fa-xx-a1qhjdqs": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "jh-7-6dbtttuk": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "f-2a-f244kej3": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "fcas-9p7wsqc8": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "a-6e-tram-bs3m39ux": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mirage-4000-4kxmksx1": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-19-hellcat-c5y41zwf": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "jf-17-thunder-block-3-2a3v9hfy": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "nanchang-q-5jia-aqzb4f2d": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mig-27k-flogger-j2-9cltzy9w": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "fs-2020-4gwp1ohp": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "tedbf-cmf532o5": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "av-8b-harrier-ii-night-attack-46m7m5t2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "j-36-dztr7yug": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mig-144-flatpack-21suqq7d": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "a-10c-thunderbolt-ii-1ad43cnb": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-4s-phantom-ii-1peeg2vs": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "sh-37-viggen-5vmdrkz0": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "su-39-88x0frw6": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "su-27sm3-esb087h3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-16c-fighting-falcon-an9ewe04": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mirage-2000-5f-a0978pc9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "j-16-4949gb8s": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "pan-spatial-rhombat-2t1b43th": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "f-2-super-kai-7yrftfnh": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-117a-nighthawk-79f6ajo3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "psf-01-bwrhvyew": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "j-35-tib0maqj": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "mig-41m-super-fulmar-4mfexzps": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "su-35s-flanker-e-bqf4xgpt": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "fa-18ef-super-hornet-dillxnob": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "typhoon-f2-3cqlsf5w": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "jh-xx-4filsb6o": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mig-31bm-foxhound-87vw8hni": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-90-1sj1ye1h": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "su-37-terminator-2ezk6i63": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "jas-39-gripen-7280u7yb": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "tf-x-cau246fl": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-7-3b957rui": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-28-tomcat-ii-n9e8uwts": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "bae-system-tempest-spam2pff": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-3-4gqtwwqs": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "kai-kf-21-boramae-9rk4kk50": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "j-25-62qrs41i": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "su-75-checkmate-ng0hbdzf": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "su-25ubp-frogfoot-uhrye111": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "su-47-berkut-10780e64": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "a-10a-thunderbolt-ii-45wx8q77": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "pan-spatial-strikeswitch-711o3kaa": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "su-57m-2dwos2se": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "a-14b-equalizer-40cl8ukg": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "pan-spatial-killswitch-dpdq4t3l": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "gcap-dqhusini": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "fb-111a-agk0peap": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "divine-eagle-2xfqgsqq": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "super-etendard-8f5ot1f1": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "event",
+        "label": "Advent calendar"
+      }
+    ],
+    "yak-141-freestyle-f0ys3ppy": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "su-24m-fencer-3jwiq7vf": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      },
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "hal-amca-6o7lp2t9": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "q-5a-fantan-aalxo5lj": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "tejas-np-2-4fu9qv7i": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rodrigo-avella-t-60-golub-7ages1g4": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "shenyang-j-xds-bdb493ae": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "rodrigo-avella-f-47-phoenix-9o1gq8bm": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "al-301-3gyhlqju": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "chengdu-j-10a-5i19dryh": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "f-22-raptor-7k0btghv": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "su-57-a-felon-4lzun55r": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "f-18-hornet-7n11ulx1": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "mig-29k-fulcrum-4efaj0k0": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "j-20-8z7kcfer": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "t-4-eh3i566n": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "tornado-fmk3-a30ldht3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "project-231-9yy8perx": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "atn-51-black-plague-46qd2pfx": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "yf-23-black-widow-ii-8y4jzn98": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "f-15-jx-43mfnah3": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "p125-4p3d7x6h": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "atd-x-shinshin-85m3daig": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "rodrigo-avella-trident-4mvq7cto": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mig-41-b60ovv6q": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "j-36-asf-g2odu6es": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "b-21-raider-67dt2oq3": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "pak-da-b4heoef5": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "xian-h-20-ayad1u0b": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "xb-70-valkyrie-8jxsjwdt": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "swordfish-mpa-global-6000-38uyvu4k": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "nimrod-mra4-6jt9u880": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "p-8a-poseidon-adud8ef9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "pak-da-m-4uxi1tv1": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "pan-spatial-jacknife-3mgt76eh": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "p-1-b7gz8hmo": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "kb-x-623u4mts": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "xian-h-8-azfjdz2p": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "tu-95ms-bear-h-4uu0glo9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "b-52h-stratofortress-2l6veslv": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "sdb-1-cnqhkkeg": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "xian-h-10-9r1v3uhf": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "sr-72-dark-star-616te71q": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "tu-22m3m-al362yf9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "xian-h-6k-2j636bh9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "tu-160m-fyxqvlb7": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "b-1b-lancer-asiojx1e": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "b-2a-spirit-4yv4ga6r": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "sr-71d-blackbird-2xbfjyp0": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "tu-222-90eo4d3q": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "xian-h-18-5280ydza": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "moskalyev-dsb-lk-9s030eio": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "b-1n-lancer-43pjf5er": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "mirage-ivp-2qjr08o4": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "wh-7-76s4rohb": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "tu-142m3m-bear-f-719lnke6": [
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "senior-peg-79luqxaa": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "s-t4-afvaarlq": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "mq-9-reaper-8ej9iixa": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "kus-fc-90w5uxr3": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "s-70-okhotnik-2ya0aw46": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "x-47b-3agbf1fh": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      }
+    ],
+    "skat-8kdeypbf": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop (Dollars)"
+      }
+    ],
+    "fl-71-7yy73m5d": [
+      {
+        "type": "shop_gold",
+        "label": "Shop (Gold)"
+      },
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "neuron-2arbssvp": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "thanatos-7l4yvqv8": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "shahed-149-gaza-26b28btd": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "qaher-313-cs3qj2h2": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "s-70bm-sledopit-89hylegw": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "aksungur-5163y1wa": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "md-22-ex903st9": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "kus-fs-e7ovm0zx": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "bayraktar-akinci-d7o1mddk": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "tb-001a-scorpion-6u2ifxqb": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "pan-spatial-spyder-wing-3wpqh0na": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mantis-4aarrdji": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "fh-97a-wi5w13t1": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "xq-58-valkyrie-c42652fd": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "gongji-11-sharp-sword-6gola70p": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mq-20-avenger-d0ezud6f": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "dark-sword-5s34s8xp": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "bae-system-taranis-9vwb0ani": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "bayraktar-kizilelma-c4lmqxhs": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "sp-12-sapsan-axk0p7mt": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "ch-4-rainbow-d66hzg40": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "sabre-warrior-7y9608tf": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "jiutian-6tz4qdze": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "wingman-67a4wrsb": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "ch-7-rainbow-bbl41f6x": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "mq-25-stingray-x-54ugkd3z": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      },
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "f-50u-3w06svw4": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "bayraktar-tb3-b1twezlh": [
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "sea-archer-b5246zui": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "d-2500-a0ka9mi8": [
+      {
+        "type": "ranked",
+        "label": "Ranked Store"
+      }
+    ],
+    "rd09-marlin-aswg9lf3": [
+      {
+        "type": "market",
+        "label": "Market"
+      },
+      {
+        "type": "bundle",
+        "label": "Bundle"
+      }
+    ],
+    "type-102-7qzhgu83": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      },
+      {
+        "type": "crate",
+        "label": "Loot box"
+      }
+    ],
+    "hsu100-as4wctxv": [
+      {
+        "type": "event",
+        "label": "Event Pass"
+      }
+    ],
+    "murena-300s-8lcdn73t": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop"
+      }
+    ],
+    "pan-spatial-ramstorm-1-blu8n0l6": [
+      {
+        "type": "gacha",
+        "label": "Gacha"
+      }
+    ],
+    "pan-spatial-ramstorm-4-5zxgl28o": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "mars-uev-8ayb9cai": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop"
+      }
+    ],
+    "ch-t1-b5a267gx": [
+      {
+        "type": "battle_pass",
+        "label": "Battle Pass"
+      },
+      {
+        "type": "market",
+        "label": "Market"
+      }
+    ],
+    "icarus-usv-cyb3a6hh": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop"
+      }
+    ],
+    "jari-usv-1xuhwbzb": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop"
+      }
+    ],
+    "type-101-dt1or35q": [
+      {
+        "type": "shop_dollar",
+        "label": "Shop"
+      }
+    ]
+  }
+}

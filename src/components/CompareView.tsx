@@ -9,18 +9,27 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
-import { Anchor, ArrowLeftRight, Crosshair, Search } from 'lucide-react';
+import { Anchor, ArrowLeftRight, Award, ChevronDown, ChevronUp, Crosshair, Search } from 'lucide-react';
 import { SHIPS } from '../data/ships';
 import { WEAPONS } from '../data/weapons';
-import type { StatMode, WeaponCategory } from '../types/mw';
+import type { SpecializationSelection, StatMode, WeaponCategory } from '../types/mw';
 import {
   calculateLoadoutSummary,
   formatNumber,
   getDefaultLoadout,
   WEAPON_CATEGORIES,
 } from '../utils/calculations';
+import {
+  applyWeaponSpecialization,
+  computeSpecBonuses,
+  emptySpecializationSelection,
+  findWeaponSpecialization,
+  getMaxActiveSkills,
+  isEliteActive,
+} from '../utils/specializations';
 import { CategoryBadge, RarityBadge } from './Badges';
 import { ShipPickerModal } from './ShipPickerModal';
+import { SpecializationPanel } from './SpecializationPanel';
 import { WeaponPickerModal } from './WeaponPickerModal';
 
 interface CompareViewProps {
@@ -112,6 +121,10 @@ export function CompareView({
   const [pickerTarget, setPickerTarget] = useState<'shipA' | 'shipB' | 'weaponA' | 'weaponB' | null>(
     null
   );
+  const [weaponSpecMapA, setWeaponSpecMapA] = useState<Record<string, SpecializationSelection>>({});
+  const [weaponSpecMapB, setWeaponSpecMapB] = useState<Record<string, SpecializationSelection>>({});
+  const [showSpecA, setShowSpecA] = useState(false);
+  const [showSpecB, setShowSpecB] = useState(false);
 
   useEffect(() => {
     setCompareType(initialMode);
@@ -185,6 +198,48 @@ export function CompareView({
       WEAPONS[0],
     [sameCategoryWeapons, weaponBId]
   );
+
+  const isMissileCompare = compareType === 'weapons' && weaponCategory === 'Missile';
+
+  const weaponSpecDefA = useMemo(
+    () =>
+      isMissileCompare
+        ? findWeaponSpecialization(weaponA.id, weaponA.name, weaponA.category)
+        : null,
+    [isMissileCompare, weaponA]
+  );
+  const weaponSpecDefB = useMemo(
+    () =>
+      isMissileCompare
+        ? findWeaponSpecialization(weaponB.id, weaponB.name, weaponB.category)
+        : null,
+    [isMissileCompare, weaponB]
+  );
+
+  const weaponSpecA = useMemo(
+    () => weaponSpecMapA[weaponA.id] ?? emptySpecializationSelection(),
+    [weaponSpecMapA, weaponA.id]
+  );
+  const weaponSpecB = useMemo(
+    () => weaponSpecMapB[weaponB.id] ?? emptySpecializationSelection(),
+    [weaponSpecMapB, weaponB.id]
+  );
+
+  const weaponSpecBonusesA = useMemo(
+    () => (isMissileCompare ? computeSpecBonuses(weaponSpecDefA, weaponSpecA) : {}),
+    [isMissileCompare, weaponSpecDefA, weaponSpecA]
+  );
+  const weaponSpecBonusesB = useMemo(
+    () => (isMissileCompare ? computeSpecBonuses(weaponSpecDefB, weaponSpecB) : {}),
+    [isMissileCompare, weaponSpecDefB, weaponSpecB]
+  );
+
+  const setWeaponSpecA = (next: SpecializationSelection) => {
+    setWeaponSpecMapA((prev) => ({ ...prev, [weaponA.id]: next }));
+  };
+  const setWeaponSpecB = (next: SpecializationSelection) => {
+    setWeaponSpecMapB((prev) => ({ ...prev, [weaponB.id]: next }));
+  };
 
   // Compute Ship Comparison Data (Full in-game specs)
   const shipComparison = useMemo(() => {
@@ -341,8 +396,12 @@ export function CompareView({
 
   // Compute Weapon Comparison Data (Same-Category Peers + Full in-game specs)
   const weaponComparison = useMemo(() => {
-    const stA = weaponA.stats[statMode];
-    const stB = weaponB.stats[statMode];
+    const stA = isMissileCompare
+      ? applyWeaponSpecialization(weaponA.stats[statMode], weaponSpecBonusesA)
+      : weaponA.stats[statMode];
+    const stB = isMissileCompare
+      ? applyWeaponSpecialization(weaponB.stats[statMode], weaponSpecBonusesB)
+      : weaponB.stats[statMode];
     const peers = sameCategoryWeapons.length > 0 ? sameCategoryWeapons : WEAPONS;
 
     const maxBurst = Math.max(...peers.map((w) => w.stats[statMode].burstDamage), 1);
@@ -386,6 +445,17 @@ export function CompareView({
       { label: 'Reload Time', a: stA.reload, b: stB.reload, unit: ' s', decimals: 2, lowerIsBetter: true },
       { label: 'Effective Range', a: stA.range, b: stB.range, unit: ' km', decimals: 2, lowerIsBetter: false },
       { label: 'Max Projectile Speed', a: stA.projectileSpeed, b: stB.projectileSpeed, unit: ' kts', lowerIsBetter: false },
+      ...((stA.projectileStartSpeed ?? 0) > 0 || (stB.projectileStartSpeed ?? 0) > 0
+        ? [
+            {
+              label: 'Initial Launch Speed',
+              a: stA.projectileStartSpeed ?? 0,
+              b: stB.projectileStartSpeed ?? 0,
+              unit: ' kts',
+              lowerIsBetter: false,
+            },
+          ]
+        : []),
       { label: 'Projectiles / Salvo', a: stA.projectilesPerSalvo, b: stB.projectilesPerSalvo, unit: 'x', lowerIsBetter: false },
     ];
 
@@ -398,7 +468,6 @@ export function CompareView({
       lowerIsBetter: boolean;
     }> = [
       { label: 'Total Potential Damage', a: stA.totalDamage, b: stB.totalDamage, unit: '', lowerIsBetter: false },
-      { label: 'Start Speed', a: stA.projectileStartSpeed, b: stB.projectileStartSpeed, unit: ' kts', lowerIsBetter: false },
       { label: 'Acceleration', a: stA.projectileAcceleration, b: stB.projectileAcceleration, unit: '', lowerIsBetter: false },
       { label: 'Projectile HP (Durability)', a: stA.projectileHealth, b: stB.projectileHealth, unit: '', lowerIsBetter: false },
       { label: 'Lock-on Time', a: stA.lockTime, b: stB.lockTime, unit: ' s', decimals: 2, lowerIsBetter: true },
@@ -460,7 +529,7 @@ export function CompareView({
     }
 
     return { radarData, rows, textRows };
-  }, [weaponA, weaponB, sameCategoryWeapons, statMode]);
+  }, [weaponA, weaponB, sameCategoryWeapons, statMode, isMissileCompare, weaponSpecBonusesA, weaponSpecBonusesB]);
 
   const activeRadar = compareType === 'ships' ? shipComparison.radarData : weaponComparison.radarData;
   const activeRows = compareType === 'ships' ? shipComparison.rows : weaponComparison.rows;
@@ -473,8 +542,14 @@ export function CompareView({
       setShipAId(shipBId);
       setShipBId(shipAId);
     } else {
+      const prevA = weaponSpecA;
+      const prevB = weaponSpecB;
       setWeaponAId(weaponBId);
       setWeaponBId(weaponAId);
+      if (isMissileCompare) {
+        setWeaponSpecMapA((prev) => ({ ...prev, [weaponB.id]: prevB }));
+        setWeaponSpecMapB((prev) => ({ ...prev, [weaponA.id]: prevA }));
+      }
     }
   };
 
@@ -588,6 +663,38 @@ export function CompareView({
                 <span>Search</span>
               </div>
             </button>
+
+            {isMissileCompare && weaponSpecDefA && (
+              <button
+                type="button"
+                onClick={() => setShowSpecA((prev) => !prev)}
+                className={`w-full flex items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-xs font-mono-stat uppercase transition-colors cursor-pointer ${
+                  showSpecA || weaponSpecA.skills.length > 0
+                    ? 'bg-sky-500/15 text-sky-300 border-sky-500/40'
+                    : 'bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-600'
+                }`}
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Award className="w-3.5 h-3.5" />
+                  Specialization
+                  {isEliteActive(weaponSpecDefA, weaponSpecA) && (
+                    <span className="rounded-sm bg-amber-500/20 border border-amber-500/40 px-1 py-0.2 text-[10px] text-amber-300">
+                      ELITE
+                    </span>
+                  )}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[11px]">
+                  <span>
+                    {weaponSpecA.skills.length}/{getMaxActiveSkills(weaponSpecDefA)}
+                  </span>
+                  {showSpecA ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </span>
+              </button>
+            )}
           </div>
 
           {/* Unit B */}
@@ -633,8 +740,93 @@ export function CompareView({
                 <span>Search</span>
               </div>
             </button>
+
+            {isMissileCompare && weaponSpecDefB && (
+              <button
+                type="button"
+                onClick={() => setShowSpecB((prev) => !prev)}
+                className={`w-full flex items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-xs font-mono-stat uppercase transition-colors cursor-pointer ${
+                  showSpecB || weaponSpecB.skills.length > 0
+                    ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                    : 'bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-600'
+                }`}
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Award className="w-3.5 h-3.5" />
+                  Specialization
+                  {isEliteActive(weaponSpecDefB, weaponSpecB) && (
+                    <span className="rounded-sm bg-amber-500/20 border border-amber-500/40 px-1 py-0.2 text-[10px] text-amber-300">
+                      ELITE
+                    </span>
+                  )}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[11px]">
+                  <span>
+                    {weaponSpecB.skills.length}/{getMaxActiveSkills(weaponSpecDefB)}
+                  </span>
+                  {showSpecB ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </span>
+              </button>
+            )}
           </div>
         </div>
+
+        {/* Collapsible Missile Specialization Panels (A & B) */}
+        {isMissileCompare && (showSpecA || showSpecB) && (
+          <div className="space-y-3 pt-2 border-t border-slate-800">
+            {showSpecA && weaponSpecDefA && (
+              <div className="rounded-xl bg-slate-950/75 border border-sky-500/30 p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
+                    Unit Alpha (A) — {weaponA.name}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowSpecA(false)}
+                    className="text-[11px] font-mono-stat uppercase text-slate-400 hover:text-slate-200 cursor-pointer"
+                  >
+                    Hide
+                  </button>
+                </div>
+                <SpecializationPanel
+                  kind="weapon"
+                  definition={weaponSpecDefA}
+                  selection={weaponSpecA}
+                  onChange={setWeaponSpecA}
+                  compact
+                />
+              </div>
+            )}
+
+            {showSpecB && weaponSpecDefB && (
+              <div className="rounded-xl bg-slate-950/75 border border-amber-500/30 p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                    Unit Bravo (B) — {weaponB.name}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowSpecB(false)}
+                    className="text-[11px] font-mono-stat uppercase text-slate-400 hover:text-slate-200 cursor-pointer"
+                  >
+                    Hide
+                  </button>
+                </div>
+                <SpecializationPanel
+                  kind="weapon"
+                  definition={weaponSpecDefB}
+                  selection={weaponSpecB}
+                  onChange={setWeaponSpecB}
+                  compact
+                />
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Radar Chart + Complete Side-by-Side Stat Table */}
@@ -705,8 +897,22 @@ export function CompareView({
             <thead>
               <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="py-2.5 pr-3">Metric</th>
-                <th className="py-2.5 px-3 text-right text-sky-300">{labelA}</th>
-                <th className="py-2.5 px-3 text-right text-amber-300">{labelB}</th>
+                <th className="py-2.5 px-3 text-right text-sky-300">
+                  <span>{labelA}</span>
+                  {isMissileCompare && weaponSpecA.skills.length > 0 && (
+                    <span className="ml-1.5 inline-flex items-center rounded-sm bg-sky-500/15 border border-sky-500/35 px-1 py-0.5 text-[9px] font-mono-stat text-sky-300 align-middle">
+                      SPEC {weaponSpecA.skills.length}
+                    </span>
+                  )}
+                </th>
+                <th className="py-2.5 px-3 text-right text-amber-300">
+                  <span>{labelB}</span>
+                  {isMissileCompare && weaponSpecB.skills.length > 0 && (
+                    <span className="ml-1.5 inline-flex items-center rounded-sm bg-amber-500/15 border border-amber-500/35 px-1 py-0.5 text-[9px] font-mono-stat text-amber-300 align-middle">
+                      SPEC {weaponSpecB.skills.length}
+                    </span>
+                  )}
+                </th>
                 <th className="py-2.5 pl-3 text-right">Delta (A − B)</th>
               </tr>
             </thead>

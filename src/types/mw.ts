@@ -31,6 +31,31 @@ export type WeaponCategory =
 
 export type StatMode = 'base' | 'max';
 
+export type ObtainSourceType =
+  | 'shop_dollar'
+  | 'shop_gold'
+  | 'market'
+  | 'battle_pass'
+  | 'vault'
+  | 'gacha'
+  | 'crate'
+  | 'bundle'
+  | 'event'
+  | 'ranked'
+  | 'ship_stock'
+  | 'other';
+
+export interface ObtainMethod {
+  type: ObtainSourceType;
+  label: string;
+  detail?: string;
+}
+
+export type ObtainSourceInput =
+  | string
+  | ObtainMethod
+  | Array<string | ObtainMethod>;
+
 export interface WeaponStats {
   /** Damage per single projectile / hit */
   damage: number;
@@ -153,8 +178,12 @@ export interface Weapon {
   marketPriceAC?: number;
   /** Icon / thumbnail image URL */
   imageUrl?: string;
-  /** Acquisition source */
-  source: 'Shop' | 'Market' | 'Battle Pass' | 'Gacha' | 'Ship Stock';
+  /** Acquisition source (legacy single string) */
+  source: 'Shop' | 'Market' | 'Battle Pass' | 'Gacha' | 'Bundle' | 'Ship Stock';
+  /** Multi-source acquisition methods (supports array of objects or legacy string) */
+  howToObtain?: ObtainSourceInput;
+  /** Optional alias for howToObtain */
+  obtain?: ObtainSourceInput;
   stats: {
     base: WeaponStats;
     max: WeaponStats;
@@ -241,7 +270,12 @@ export interface Ship {
   description: string;
   marketPriceAC?: number;
   imageUrl?: string;
+  /** Acquisition source (legacy single string) */
   source: 'Shop' | 'Market' | 'Battle Pass' | 'Gacha' | 'Bundle';
+  /** Multi-source acquisition methods (supports array of objects or legacy string) */
+  howToObtain?: ObtainSourceInput;
+  /** Optional alias for howToObtain */
+  obtain?: ObtainSourceInput;
   stats: {
     base: ShipStats;
     max: ShipStats;

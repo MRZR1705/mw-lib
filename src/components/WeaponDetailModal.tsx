@@ -10,6 +10,7 @@ import {
   findWeaponSpecialization,
 } from '../utils/specializations';
 import { CategoryBadge, RarityBadge } from './Badges';
+import { HowToObtain } from './HowToObtain';
 import { SpecializationPanel } from './SpecializationPanel';
 
 interface WeaponDetailModalProps {
@@ -116,7 +117,7 @@ export function WeaponDetailModal({
                   </div>
                   <h2 className="text-xl font-semibold text-slate-100">{weapon.name}</h2>
                   <p className="text-xs text-slate-400">
-                    {weapon.nation} • {weapon.source}
+                    {weapon.nation}
                     {weapon.marketPriceAC ? ` • ${formatNumber(weapon.marketPriceAC)} AC` : ''}
                   </p>
                 </div>
@@ -134,6 +135,14 @@ export function WeaponDetailModal({
 
             {/* Description */}
             <p className="text-xs text-slate-300 leading-relaxed">{weapon.description}</p>
+
+            {/* How to obtain */}
+            <HowToObtain
+              obtain={weapon.howToObtain ?? weapon.obtain}
+              fallbackSource={weapon.source}
+              marketPriceAC={weapon.marketPriceAC}
+              isLockedExclusive={weapon.isLockedExclusive}
+            />
 
             {/* Tactical Flags */}
             <div className="flex flex-wrap gap-2">
@@ -258,7 +267,7 @@ export function WeaponDetailModal({
                   />
                   {activeStats!.base.projectileStartSpeed !== undefined && (
                     <StatRow
-                      label="Start Speed"
+                      label="Initial Launch Speed"
                       base={`${activeStats!.base.projectileStartSpeed} kts`}
                       max={`${activeStats!.max.projectileStartSpeed ?? activeStats!.base.projectileStartSpeed} kts`}
                       statMode={statMode}

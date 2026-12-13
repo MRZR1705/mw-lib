@@ -10,6 +10,7 @@ import {
   findShipSpecialization,
 } from '../utils/specializations';
 import { RarityBadge } from './Badges';
+import { HowToObtain } from './HowToObtain';
 import { SpecializationPanel } from './SpecializationPanel';
 
 interface ShipDetailModalProps {
@@ -97,7 +98,7 @@ export function ShipDetailModal({
                   </div>
                   <h2 className="text-xl font-semibold text-slate-100">{ship.name}</h2>
                   <p className="text-xs text-slate-400">
-                    {ship.shipClass} • {ship.nation} • {ship.source}
+                    {ship.shipClass} • {ship.nation}
                     {ship.marketPriceAC ? ` • ${formatNumber(ship.marketPriceAC)} AC` : ''}
                   </p>
                 </div>
@@ -114,6 +115,13 @@ export function ShipDetailModal({
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed">{ship.description}</p>
+
+            {/* How to obtain */}
+            <HowToObtain
+              obtain={ship.howToObtain ?? ship.obtain}
+              fallbackSource={ship.source}
+              marketPriceAC={ship.marketPriceAC}
+            />
 
             {/* Base vs Max Stats Table */}
             <div className="rounded-xl bg-slate-900/60 border border-slate-800 overflow-hidden">

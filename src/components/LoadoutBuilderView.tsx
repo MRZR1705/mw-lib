@@ -47,6 +47,7 @@ import {
   findWeaponSpecialization,
 } from '../utils/specializations';
 import { CategoryBadge, RarityBadge } from './Badges';
+import { HowToObtain } from './HowToObtain';
 import { ShipPickerModal } from './ShipPickerModal';
 import { SpecializationPanel } from './SpecializationPanel';
 import { StatBar } from './StatBar';
@@ -301,10 +302,18 @@ export function LoadoutBuilderView({
                   T{ship.tier} • {ship.hullCode}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                {ship.shipClass} • {ship.nation} • {ship.source}
-                {ship.marketPriceAC ? ` (${formatNumber(ship.marketPriceAC)} AC)` : ''}
-              </p>
+              <div className="flex items-center gap-2 flex-wrap mt-0.5">
+                <p className="text-xs text-slate-400">
+                  {ship.shipClass} • {ship.nation}
+                  {ship.marketPriceAC ? ` (${formatNumber(ship.marketPriceAC)} AC)` : ''}
+                </p>
+                <HowToObtain
+                  variant="inline"
+                  obtain={ship.howToObtain ?? ship.obtain}
+                  fallbackSource={ship.source}
+                  marketPriceAC={ship.marketPriceAC}
+                />
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-3">
