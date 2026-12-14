@@ -1,4 +1,799 @@
 {
+    "cn-project-cg90": {
+        "elite": {
+            "desc": "+2 Electronic Warfare Capacity",
+            "ewFlat": 2
+        },
+        "branches": [
+            {
+                "name": "Stormtrooper",
+                "subtitle": "Improved mobility and combat survivability.",
+                "role": {
+                    "desc": "+1 Missile Decoy Capacity, +1 Ammunition Reserve Capacity",
+                    "decoyFlat": 1,
+                    "ammoFlat": 1
+                },
+                "t1": {
+                    "desc": "+5% Maneuverability",
+                    "maneuver": 5
+                },
+                "t2": {
+                    "desc": "+5% View Range, +5% Durability",
+                    "viewRange": 5,
+                    "hp": 5
+                },
+                "t3": {
+                    "desc": "+7% Durability, +6% Speed",
+                    "hp": 7,
+                    "speed": 6
+                }
+            },
+            {
+                "name": "Scout",
+                "subtitle": "Stealthy movement in battle with improved situational awareness.",
+                "role": {
+                    "desc": "-10% Surface Visibility, -10% Movement Penalty",
+                    "surfaceVisibility": -10,
+                    "movementPenalty": -10
+                },
+                "t1": {
+                    "desc": "+5% View Range",
+                    "viewRange": 5
+                },
+                "t2": {
+                    "desc": "+10% View Range, +20% Recon Data",
+                    "viewRange": 10,
+                    "reconData": 20
+                },
+                "t3": {
+                    "desc": "+6% Speed, -10% Movement Penalty, +40% Recon Data",
+                    "speed": 6,
+                    "movementPenalty": -10,
+                    "reconData": 40
+                }
+            },
+            {
+                "name": "Raider",
+                "subtitle": "Sudden attacks and rapid repositioning.",
+                "role": {
+                    "desc": "-10% Aerial Visibility, -10% Movement Penalty",
+                    "aerialVisibility": -10,
+                    "movementPenalty": -10
+                },
+                "t1": {
+                    "desc": "-10% Movement Penalty",
+                    "movementPenalty": -10
+                },
+                "t2": {
+                    "desc": "+5% Speed, +40% Recon Data",
+                    "speed": 5,
+                    "reconData": 40
+                },
+                "t3": {
+                    "desc": "+10% Maneuverability, -15% Surface Visibility",
+                    "maneuver": 10,
+                    "surfaceVisibility": -15
+                }
+            },
+            {
+                "name": "Hunter",
+                "subtitle": "Stealthy target pursuit and improved mobility.",
+                "role": {
+                    "desc": "+1 Repair Kit Capacity",
+                    "repairFlat": 1
+                },
+                "t1": {
+                    "desc": "+5% Durability",
+                    "hp": 5
+                },
+                "t2": {
+                    "desc": "+5% Speed, -10% Underwater Visibility",
+                    "speed": 5,
+                    "underwaterVisibility": -10
+                },
+                "t3": {
+                    "desc": "-15% Aerial Visibility, -10% Surface Visibility, +5% Maneuverability",
+                    "aerialVisibility": -15,
+                    "surfaceVisibility": -10,
+                    "maneuver": 5
+                }
+            }
+        ]
+    },
+    "f126": {
+        "elite": {
+            "desc": "+2 Electronic Warfare Capacity",
+            "ewFlat": 2
+        },
+        "branches": [
+            {
+                "name": "Scout",
+                "subtitle": "Stealthy movement in battle with improved situational awareness.",
+                "role": {
+                    "desc": "-10% Surface Visibility, -10% Movement Penalty",
+                    "surfaceVisibility": -10,
+                    "movementPenalty": -10
+                },
+                "t1": {
+                    "desc": "+5% View Range",
+                    "viewRange": 5
+                },
+                "t2": {
+                    "desc": "+10% View Range, +40% Recon Data",
+                    "viewRange": 10,
+                    "reconData": 40
+                },
+                "t3": {
+                    "desc": "+7% Speed, -15% Movement Penalty, +40% Recon Data",
+                    "speed": 7,
+                    "movementPenalty": -15,
+                    "reconData": 40
+                }
+            },
+            {
+                "name": "Ghost",
+                "subtitle": "Stealthy movement and high mobility in battle.",
+                "role": {
+                    "desc": "-25% Movement Penalty",
+                    "movementPenalty": -25
+                },
+                "t1": {
+                    "desc": "-10% Underwater Visibility",
+                    "underwaterVisibility": -10
+                },
+                "t2": {
+                    "desc": "-15% Surface Visibility, +10% Maneuverability",
+                    "surfaceVisibility": -15,
+                    "maneuver": 10
+                },
+                "t3": {
+                    "desc": "-18% Aerial Visibility, +10% Speed, +5% Durability",
+                    "aerialVisibility": -18,
+                    "speed": 10,
+                    "hp": 5
+                }
+            },
+            {
+                "name": "Raider",
+                "subtitle": "Sudden attacks and rapid repositioning.",
+                "role": {
+                    "desc": "-12% Aerial Visibility, -20% Movement Penalty",
+                    "aerialVisibility": -12,
+                    "movementPenalty": -20
+                },
+                "t1": {
+                    "desc": "-15% Movement Penalty",
+                    "movementPenalty": -15
+                },
+                "t2": {
+                    "desc": "+5% Speed, +40% Recon Data",
+                    "speed": 5,
+                    "reconData": 40
+                },
+                "t3": {
+                    "desc": "+10% Maneuverability, -10% Surface Visibility",
+                    "maneuver": 10,
+                    "surfaceVisibility": -10
+                }
+            },
+            {
+                "name": "Hunter",
+                "subtitle": "Stealthy target pursuit and improved mobility.",
+                "role": {
+                    "desc": "+1 Repair Kit Capacity, +5% Durability",
+                    "repairFlat": 1,
+                    "hp": 5
+                },
+                "t1": {
+                    "desc": "+6% Durability",
+                    "hp": 6
+                },
+                "t2": {
+                    "desc": "+5% Speed, -10% Underwater Visibility",
+                    "speed": 5,
+                    "underwaterVisibility": -10
+                },
+                "t3": {
+                    "desc": "-10% Aerial Visibility, -10% Surface Visibility, +5% Maneuverability",
+                    "aerialVisibility": -10,
+                    "surfaceVisibility": -10,
+                    "maneuver": 5
+                }
+            }
+        ]
+    },
+    "fs-le-triomphant": {
+        "elite": {
+            "desc": "+2 Oxygen Reserve Capacity",
+            "oxygenFlat": 2
+        },
+        "branches": [
+            {
+                "name": "Shadow",
+                "subtitle": "Stealthy movement and high mobility in battle.",
+                "role": {
+                    "desc": "-10% Underwater Visibility, -10% Movement Penalty",
+                    "underwaterVisibility": -10,
+                    "movementPenalty": -10
+                },
+                "t1": {
+                    "desc": "-10% Underwater Visibility",
+                    "underwaterVisibility": -10
+                },
+                "t2": {
+                    "desc": "-10% Aerial Visibility, -15% Surface Visibility",
+                    "aerialVisibility": -10,
+                    "surfaceVisibility": -15
+                },
+                "t3": {
+                    "desc": "-20% Movement Penalty, +10% Maneuverability, +6% Speed",
+                    "movementPenalty": -20,
+                    "maneuver": 10,
+                    "speed": 6
+                }
+            },
+            {
+                "name": "Pursuer",
+                "subtitle": "Active target pursuit with enhanced detection range and survivability.",
+                "role": {
+                    "desc": "+2 Torpedo Decoy Capacity, -15% Movement Penalty",
+                    "decoyFlat": 2,
+                    "movementPenalty": -15
+                },
+                "t1": {
+                    "desc": "+5% Speed",
+                    "speed": 5
+                },
+                "t2": {
+                    "desc": "-10% Underwater Visibility, +50% Recon Data",
+                    "underwaterVisibility": -10,
+                    "reconData": 50
+                },
+                "t3": {
+                    "desc": "+10% Durability, +10% View Range, +3% Speed",
+                    "hp": 10,
+                    "viewRange": 10,
+                    "speed": 3
+                }
+            },
+            {
+                "name": "Diver",
+                "subtitle": "Enhanced underwater endurance and improved survivability.",
+                "role": {
+                    "desc": "+10% Oxygen Capacity",
+                    "oxygenFlat": 10
+                },
+                "t1": {
+                    "desc": "+10% Oxygen Capacity",
+                    "oxygenFlat": 10
+                },
+                "t2": {
+                    "desc": "+5% Durability, +10% Maneuverability",
+                    "hp": 5,
+                    "maneuver": 10
+                },
+                "t3": {
+                    "desc": "-10% Underwater Visibility, +50% Durability Recovery",
+                    "underwaterVisibility": -10,
+                    "hp": 50
+                }
+            },
+            {
+                "name": "Navigator",
+                "subtitle": "Improved situational awareness and reduced risk of detection.",
+                "role": {
+                    "desc": "+10% View Range, +2 Missile Decoy Capacity",
+                    "viewRange": 10,
+                    "decoyFlat": 2
+                },
+                "t1": {
+                    "desc": "+50% Recon Data",
+                    "reconData": 50
+                },
+                "t2": {
+                    "desc": "+50% Recon Data, +15% View Range",
+                    "reconData": 50,
+                    "viewRange": 15
+                },
+                "t3": {
+                    "desc": "-15% Aerial Visibility, -15% Surface Visibility",
+                    "aerialVisibility": -15,
+                    "surfaceVisibility": -15
+                }
+            }
+        ]
+    },
+    "hms-type-32": {
+        "elite": {
+            "desc": "+2 Smoke Bomb Capacity",
+            "smokeFlat": 2
+        },
+        "branches": [
+            {
+                "name": "Scout",
+                "subtitle": "Stealthy movement in battle with improved situational awareness.",
+                "role": {
+                    "desc": "-10% Surface Visibility, -10% Movement Penalty",
+                    "surfaceVisibility": -10,
+                    "movementPenalty": -10
+                },
+                "t1": {
+                    "desc": "+5% View Range",
+                    "viewRange": 5
+                },
+                "t2": {
+                    "desc": "+10% View Range, +40% Recon Data",
+                    "viewRange": 10,
+                    "reconData": 40
+                },
+                "t3": {
+                    "desc": "+7% Speed, -15% Movement Penalty, +40% Recon Data",
+                    "speed": 7,
+                    "movementPenalty": -15,
+                    "reconData": 40
+                }
+            },
+            {
+                "name": "Ghost",
+                "subtitle": "Stealthy movement and high mobility in battle.",
+                "role": {
+                    "desc": "-25% Movement Penalty",
+                    "movementPenalty": -25
+                },
+                "t1": {
+                    "desc": "-10% Underwater Visibility",
+                    "underwaterVisibility": -10
+                },
+                "t2": {
+                    "desc": "-15% Surface Visibility, +10% Maneuverability",
+                    "surfaceVisibility": -15,
+                    "maneuver": 10
+                },
+                "t3": {
+                    "desc": "-18% Aerial Visibility, +10% Speed, +5% Durability",
+                    "aerialVisibility": -18,
+                    "speed": 10,
+                    "hp": 5
+                }
+            },
+            {
+                "name": "Raider",
+                "subtitle": "Sudden attacks and rapid repositioning.",
+                "role": {
+                    "desc": "-12% Aerial Visibility, -20% Movement Penalty",
+                    "aerialVisibility": -12,
+                    "movementPenalty": -20
+                },
+                "t1": {
+                    "desc": "-15% Movement Penalty",
+                    "movementPenalty": -15
+                },
+                "t2": {
+                    "desc": "+5% Speed, +40% Recon Data",
+                    "speed": 5,
+                    "reconData": 40
+                },
+                "t3": {
+                    "desc": "+10% Maneuverability, -10% Surface Visibility",
+                    "maneuver": 10,
+                    "surfaceVisibility": -10
+                }
+            },
+            {
+                "name": "Hunter",
+                "subtitle": "Stealthy target pursuit and improved mobility.",
+                "role": {
+                    "desc": "+1 Repair Kit Capacity, +5% Durability",
+                    "repairFlat": 1,
+                    "hp": 5
+                },
+                "t1": {
+                    "desc": "+6% Durability",
+                    "hp": 6
+                },
+                "t2": {
+                    "desc": "+5% Speed, -10% Underwater Visibility",
+                    "speed": 5,
+                    "underwaterVisibility": -10
+                },
+                "t3": {
+                    "desc": "-10% Aerial Visibility, -10% Surface Visibility, +5% Maneuverability",
+                    "aerialVisibility": -10,
+                    "surfaceVisibility": -10,
+                    "maneuver": 5
+                }
+            }
+        ]
+    },
+    "kpn-choe-hyon": {
+        "elite": {
+            "desc": "+2 Smoke Bomb Capacity",
+            "smokeFlat": 2
+        },
+        "branches": [
+            {
+                "name": "Stormtrooper",
+                "subtitle": "Improved mobility and combat survivability.",
+                "role": {
+                    "desc": "+1 Missile Decoy Capacity, +1 Ammunition Reserve Capacity",
+                    "decoyFlat": 1,
+                    "ammoFlat": 1
+                },
+                "t1": {
+                    "desc": "+7% Maneuverability",
+                    "maneuver": 7
+                },
+                "t2": {
+                    "desc": "+5% View Range, +4% Durability",
+                    "viewRange": 5,
+                    "hp": 4
+                },
+                "t3": {
+                    "desc": "+6% Durability, +7% Speed",
+                    "hp": 6,
+                    "speed": 7
+                }
+            },
+            {
+                "name": "Navigator",
+                "subtitle": "Improved situational awareness and reduced risk of detection.",
+                "role": {
+                    "desc": "+10% View Range, +2 Missile Decoy Capacity",
+                    "viewRange": 10,
+                    "decoyFlat": 2
+                },
+                "t1": {
+                    "desc": "+50% Recon Data",
+                    "reconData": 50
+                },
+                "t2": {
+                    "desc": "+50% Recon Data, +10% View Range",
+                    "reconData": 50,
+                    "viewRange": 10
+                },
+                "t3": {
+                    "desc": "-15% Aerial Visibility, -18% Surface Visibility",
+                    "aerialVisibility": -15,
+                    "surfaceVisibility": -18
+                }
+            },
+            {
+                "name": "Raider",
+                "subtitle": "Sudden attacks and rapid repositioning.",
+                "role": {
+                    "desc": "-10% Aerial Visibility, -20% Movement Penalty",
+                    "aerialVisibility": -10,
+                    "movementPenalty": -20
+                },
+                "t1": {
+                    "desc": "-15% Movement Penalty",
+                    "movementPenalty": -15
+                },
+                "t2": {
+                    "desc": "+6% Speed, +40% Recon Data",
+                    "speed": 6,
+                    "reconData": 40
+                },
+                "t3": {
+                    "desc": "+10% Maneuverability, -12% Surface Visibility",
+                    "maneuver": 10,
+                    "surfaceVisibility": -12
+                }
+            },
+            {
+                "name": "Hunter",
+                "subtitle": "Stealthy target pursuit and improved mobility.",
+                "role": {
+                    "desc": "+1 Repair Kit Capacity",
+                    "repairFlat": 1
+                },
+                "t1": {
+                    "desc": "+5% Durability",
+                    "hp": 5
+                },
+                "t2": {
+                    "desc": "+5% Speed, -15% Underwater Visibility",
+                    "speed": 5,
+                    "underwaterVisibility": -15
+                },
+                "t3": {
+                    "desc": "-10% Aerial Visibility, -10% Surface Visibility, +5% Maneuverability",
+                    "aerialVisibility": -10,
+                    "surfaceVisibility": -10,
+                    "maneuver": 5
+                }
+            }
+        ]
+    },
+    "rf-tark-pyotr-velikiy": {
+        "elite": {
+            "desc": "+2 Electronic Warfare Capacity",
+            "ewFlat": 2
+        },
+        "branches": [
+            {
+                "name": "Stormtrooper",
+                "subtitle": "Improved mobility and combat survivability.",
+                "role": {
+                    "desc": "+1 Missile Decoy Capacity, +1 Ammunition Reserve Capacity",
+                    "decoyFlat": 1,
+                    "ammoFlat": 1
+                },
+                "t1": {
+                    "desc": "+5% Maneuverability",
+                    "maneuver": 5
+                },
+                "t2": {
+                    "desc": "+5% View Range, +6% Durability",
+                    "viewRange": 5,
+                    "hp": 6
+                },
+                "t3": {
+                    "desc": "+8% Durability, +7% Speed",
+                    "hp": 8,
+                    "speed": 7
+                }
+            },
+            {
+                "name": "Navigator",
+                "subtitle": "Improved situational awareness and reduced risk of detection.",
+                "role": {
+                    "desc": "+10% View Range, +2 Missile Decoy Capacity",
+                    "viewRange": 10,
+                    "decoyFlat": 2
+                },
+                "t1": {
+                    "desc": "+50% Recon Data",
+                    "reconData": 50
+                },
+                "t2": {
+                    "desc": "+50% Recon Data, +10% View Range",
+                    "reconData": 50,
+                    "viewRange": 10
+                },
+                "t3": {
+                    "desc": "-15% Aerial Visibility, -15% Surface Visibility",
+                    "aerialVisibility": -15,
+                    "surfaceVisibility": -15
+                }
+            },
+            {
+                "name": "Phoenix",
+                "subtitle": "Enhanced recovery of survivability in battle.",
+                "role": {
+                    "desc": "+1 Repair Kit Capacity",
+                    "repairFlat": 1
+                },
+                "t1": {
+                    "desc": "-10% Durability Recovery Time",
+                    "hp": -10
+                },
+                "t2": {
+                    "desc": "+15% Durability Recovery",
+                    "hp": 15
+                },
+                "t3": {
+                    "desc": "+15% Durability Recovery, -10% Durability Recovery Time",
+                    "hp": -10
+                }
+            },
+            {
+                "name": "Hunter",
+                "subtitle": "Stealthy target pursuit and improved mobility.",
+                "role": {
+                    "desc": "+1 Repair Kit Capacity",
+                    "repairFlat": 1
+                },
+                "t1": {
+                    "desc": "+6% Durability",
+                    "hp": 6
+                },
+                "t2": {
+                    "desc": "+5% Speed, -10% Underwater Visibility",
+                    "speed": 5,
+                    "underwaterVisibility": -10
+                },
+                "t3": {
+                    "desc": "-10% Aerial Visibility, -10% Surface Visibility, +5% Maneuverability",
+                    "aerialVisibility": -10,
+                    "surfaceVisibility": -10,
+                    "maneuver": 5
+                }
+            }
+        ]
+    },
+    "uss-enterprise-cvn-80": {
+        "elite": {
+            "desc": "+2 Engine Boost Capacity",
+            "engineBoostFlat": 2
+        },
+        "branches": [
+            {
+                "name": "Vanguard",
+                "subtitle": "Improved mobility, continuous air support, and enhanced survivability.",
+                "role": {
+                    "desc": "+10% Speed, -10% Surface Visibility",
+                    "speed": 10,
+                    "surfaceVisibility": -10
+                },
+                "t1": {
+                    "desc": "+4% Speed",
+                    "speed": 4
+                },
+                "t2": {
+                    "desc": "+15% Reloading Point, +10% Maneuverability, +4% Durability",
+                    "maneuver": 10,
+                    "hp": 4
+                },
+                "t3": {
+                    "desc": "-20% Movement Penalty, +6% Durability, +3% Speed",
+                    "movementPenalty": -20,
+                    "hp": 6,
+                    "speed": 3
+                }
+            },
+            {
+                "name": "Phantom",
+                "subtitle": "Stealthy movement and continuous air support.",
+                "role": {
+                    "desc": "-15% Surface Visibility",
+                    "surfaceVisibility": -15
+                },
+                "t1": {
+                    "desc": "-10% Surface Visibility",
+                    "surfaceVisibility": -10
+                },
+                "t2": {
+                    "desc": "-10% Aerial Visibility, -10% Underwater Visibility",
+                    "aerialVisibility": -10,
+                    "underwaterVisibility": -10
+                },
+                "t3": {
+                    "desc": "-20% Movement Penalty, +15% Reloading Point, +5% View Range",
+                    "movementPenalty": -20,
+                    "viewRange": 5
+                }
+            },
+            {
+                "name": "Navigator",
+                "subtitle": "Improved situational awareness and reduced risk of detection.",
+                "role": {
+                    "desc": "+10% View Range, +2 Missile Decoy Capacity",
+                    "viewRange": 10,
+                    "decoyFlat": 2
+                },
+                "t1": {
+                    "desc": "+50% Recon Data",
+                    "reconData": 50
+                },
+                "t2": {
+                    "desc": "+50% Recon Data, +10% View Range",
+                    "reconData": 50,
+                    "viewRange": 10
+                },
+                "t3": {
+                    "desc": "-15% Aerial Visibility, -15% Surface Visibility",
+                    "aerialVisibility": -15,
+                    "surfaceVisibility": -15
+                }
+            },
+            {
+                "name": "Phoenix",
+                "subtitle": "Enhanced recovery of survivability in battle.",
+                "role": {
+                    "desc": "+1 Repair Kit Capacity",
+                    "repairFlat": 1
+                },
+                "t1": {
+                    "desc": "-15% Durability Recovery Time",
+                    "hp": -15
+                },
+                "t2": {
+                    "desc": "+15% Durability Recovery",
+                    "hp": 15
+                },
+                "t3": {
+                    "desc": "+20% Durability Recovery, -10% Durability Recovery Time",
+                    "hp": -10
+                }
+            }
+        ]
+    },
+    "uss-iowa-bb-61": {
+        "elite": {
+            "desc": "+1 Engine Boost Capacity, +1 Electronic Warfare Capacity",
+            "engineBoostFlat": 1,
+            "ewFlat": 1
+        },
+        "branches": [
+            {
+                "name": "Stormtrooper",
+                "subtitle": "Improved mobility and combat survivability.",
+                "role": {
+                    "desc": "+1 Missile Decoy Capacity, +1 Ammunition Reserve Capacity",
+                    "decoyFlat": 1,
+                    "ammoFlat": 1
+                },
+                "t1": {
+                    "desc": "+5% Maneuverability",
+                    "maneuver": 5
+                },
+                "t2": {
+                    "desc": "+5% View Range, +5% Durability",
+                    "viewRange": 5,
+                    "hp": 5
+                },
+                "t3": {
+                    "desc": "+7% Durability, +7% Speed",
+                    "hp": 7,
+                    "speed": 7
+                }
+            },
+            {
+                "name": "Citadel",
+                "subtitle": "Increased survivability under enemy fire.",
+                "role": {
+                    "desc": "+3% Durability",
+                    "hp": 3
+                },
+                "t1": {
+                    "desc": "+3% Durability",
+                    "hp": 3
+                },
+                "t2": {
+                    "desc": "+7% Durability",
+                    "hp": 7
+                },
+                "t3": {
+                    "desc": "+7% Durability, +15% Durability Recovery",
+                    "hp": 15
+                }
+            },
+            {
+                "name": "Navigator",
+                "subtitle": "Improved situational awareness and reduced risk of detection.",
+                "role": {
+                    "desc": "+10% View Range, +2 Missile Decoy Capacity",
+                    "viewRange": 10,
+                    "decoyFlat": 2
+                },
+                "t1": {
+                    "desc": "+50% Recon Data",
+                    "reconData": 50
+                },
+                "t2": {
+                    "desc": "+50% Recon Data, +10% View Range",
+                    "reconData": 50,
+                    "viewRange": 10
+                },
+                "t3": {
+                    "desc": "-15% Aerial Visibility, -15% Surface Visibility",
+                    "aerialVisibility": -15,
+                    "surfaceVisibility": -15
+                }
+            },
+            {
+                "name": "Phoenix",
+                "subtitle": "Enhanced recovery of survivability in battle.",
+                "role": {
+                    "desc": "+1 Repair Kit Capacity",
+                    "repairFlat": 1
+                },
+                "t1": {
+                    "desc": "-10% Durability Recovery Time",
+                    "hp": -10
+                },
+                "t2": {
+                    "desc": "+15% Durability Recovery",
+                    "hp": 15
+                },
+                "t3": {
+                    "desc": "+15% Durability Recovery, -10% Durability Recovery Time",
+                    "hp": -10
+                }
+            }
+        ]
+    },
     "uss-zumwalt-ddg-1000": {
         "elite": {
             "desc": "+2 Electronic Warfare Capacity",

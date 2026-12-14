@@ -1,0 +1,310 @@
+{
+  "total_ships_in_catalog": 257,
+  "filled_ocr_count": 9,
+  "filled_template_count": 205,
+  "total_filled_unique_ships": 214,
+  "needs_manual_ocr_count": 43,
+  "needs_manual_ocr": [
+    {
+      "id": "uss-defiant-bbg-1",
+      "name": "USS Defiant",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-boston-cag-1",
+      "name": "USS Boston",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-shiloh-cg-67",
+      "name": "USS Shiloh",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "bap-almirante-grau-clm-81",
+      "name": "BAP Almirante Grau",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-project-1165-svarog",
+      "name": "RF Project 1165 Svarog",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "roks-geobukseon-ii",
+      "name": "ROKS Geobukseon II",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "js-ibuki-asev-1001",
+      "name": "JS Ibuki",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "js-amagi",
+      "name": "JS Amagi",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "cn-shiyan",
+      "name": "CN ShiYan",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "cn-project-1164e",
+      "name": "CN Project 1164E",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "fgs-admiral-graf-spee",
+      "name": "FGS Admiral Graf Spee",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "oil-tanker",
+      "name": "Oil Tanker",
+      "class": "Battleship",
+      "tier": 3,
+      "reason": "Special/ambiguous ship (0 or >2 special consumables)"
+    },
+    {
+      "id": "uss-battlecruiser-2000",
+      "name": "USS Battlecruiser 2000",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "cn-liren",
+      "name": "CN Liren",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-admiral-isakov",
+      "name": "RF Admiral Isakov",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-arsenal-ship",
+      "name": "USS Arsenal Ship",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-azov-1134-bf",
+      "name": "RF Azov",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-california-cgn-36",
+      "name": "USS California",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "it-vittorio-veneto-c-550",
+      "name": "IT Vittorio Veneto",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "fs-jeanne-darc",
+      "name": "FS Jeanne d'Arc",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-vladivostok",
+      "name": "RF Vladivostok",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-kerch",
+      "name": "RF Kerch",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "kri-ifcx-260",
+      "name": "KRI IFCX 260",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-tark-kirov",
+      "name": "RF TARK Kirov",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-arkansas-cgn-41",
+      "name": "USS Arkansas",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-long-beach-cgn-9",
+      "name": "USS Long Beach",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-cgx-21",
+      "name": "USS CG(X)-21",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-admiral-nakhimov",
+      "name": "RF Admiral Nakhimov",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-varyag",
+      "name": "RF Varyag",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-port-royal-cg-73",
+      "name": "USS Port Royal",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-vella-gulf-cg-72",
+      "name": "USS Vella Gulf",
+      "class": "Cruiser",
+      "tier": 3,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "uss-truxtun-cgn-35",
+      "name": "USS Truxtun",
+      "class": "Cruiser",
+      "tier": 2,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "rf-groznyy",
+      "name": "RF Groznyy",
+      "class": "Cruiser",
+      "tier": 2,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "cn-chong-qing",
+      "name": "CN Chongqing",
+      "class": "Cruiser",
+      "tier": 2,
+      "reason": "Cruiser has multiple branch layouts (e.g. cn-project-cg90 vs rf-tark-pyotr-velikiy)"
+    },
+    {
+      "id": "js-hayabusa-pg-824",
+      "name": "JS Hayabusa",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    },
+    {
+      "id": "cn-type-022",
+      "name": "CN Type 022",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    },
+    {
+      "id": "s41-tiger-type-148",
+      "name": "FGS S41 Tiger",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    },
+    {
+      "id": "hms-trent-p224",
+      "name": "HMS Trent",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    },
+    {
+      "id": "kri-golok",
+      "name": "KRI Golok",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    },
+    {
+      "id": "cn-type-056a-huangshi",
+      "name": "CN Type 056A Huangshi",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    },
+    {
+      "id": "rf-sovetsk-karakurt",
+      "name": "RF Sovetsk Karakurt",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    },
+    {
+      "id": "uss-fort-worth-lcs-3",
+      "name": "USS Fort Worth",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    },
+    {
+      "id": "uss-hurricane-pc-3",
+      "name": "USS Hurricane",
+      "class": "Destroyer",
+      "tier": 1,
+      "reason": "Tier 1 ship (no special consumables)"
+    }
+  ]
+}

@@ -178,6 +178,9 @@ export function applyShipSpecialization(
         ammoReserve: (stats.consumables.ammoReserve ?? 0) + (bonuses.ammoFlat || 0),
         electronicWarfare:
           (stats.consumables.electronicWarfare ?? 0) + (bonuses.ewFlat || 0),
+        smoke: (stats.consumables.smoke ?? 0) + (bonuses.smokeFlat || 0),
+        engineBoost: (stats.consumables.engineBoost ?? 0) + (bonuses.engineBoostFlat || 0),
+        oxygenReserve: (stats.consumables.oxygenReserve ?? 0) + (bonuses.oxygenFlat || 0),
       }
     : undefined;
 
