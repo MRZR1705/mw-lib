@@ -4,8 +4,12 @@ import {
   Coins,
   Database,
   GitCompareArrows,
+  Moon,
   Radar,
+  Search,
+  Sun,
   Wrench,
+  X,
 } from 'lucide-react';
 import { CatalogView } from './components/CatalogView';
 import { CompareView } from './components/CompareView';
@@ -85,6 +89,23 @@ export function App() {
   );
   const lastHashRef = useRef<string>(window.location.hash);
   const [hashSyncTick, setHashSyncTick] = useState(0);
+  const [catalogSearch, setCatalogSearch] = useState('');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('mw-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('mw-theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -230,24 +251,22 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-ink-1 text-fg">
-      <header className="sticky top-0 z-30 border-b border-fg/8 bg-ink-0">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-x-8">
-          <div className="order-1 flex h-14 items-center gap-3">
-            <Radar className="size-[18px] text-amber-500" strokeWidth={1.5} aria-hidden="true" />
-            <h1 className="text-[15px] font-medium leading-none text-fg">MW Command Hub</h1>
-            <span className="hidden xl:inline text-[13px] leading-none text-fg-3">
-              Ship & weapon database
-            </span>
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+      {/* Compact Top Bar: Logo | Nav | Search | Base/Max | Theme */}
+      <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-xs">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-x-5 gap-y-2 py-2 lg:py-0 lg:h-14">
+          {/* Logo */}
+          <div className="order-1 flex items-center gap-2.5 shrink-0">
+            <Radar className="size-[18px] text-cobalt" strokeWidth={1.5} aria-hidden="true" />
+            <h1 className="text-[15px] font-semibold leading-none tracking-[-0.01em] text-ink">
+              MW Command Hub
+            </h1>
           </div>
 
-          <div className="order-2 lg:order-3 ml-auto">
-            <StatModeToggle statMode={statMode} onChange={setStatMode} />
-          </div>
-
+          {/* Primary Nav */}
           <nav
             aria-label="Primary Navigation"
-            className="order-3 lg:order-2 -ml-3 lg:ml-0 flex w-[calc(100%+0.75rem)] lg:w-auto overflow-x-auto"
+            className="order-4 lg:order-2 -ml-2.5 lg:ml-0 flex w-[calc(100%+0.625rem)] lg:w-auto overflow-x-auto border-t border-line lg:border-t-0 pt-1 lg:pt-0"
           >
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -259,22 +278,72 @@ export function App() {
                   onClick={() => {
                     if (tab.id !== activeTab) navigateToTab(tab.id);
                   }}
-                  className={`relative flex h-11 lg:h-14 items-center gap-2 px-3 text-sm whitespace-nowrap transition-colors duration-150 cursor-pointer ${
-                    isActive ? 'text-fg' : 'text-fg-3 hover:text-fg-2'
+                  className={`relative flex h-10 lg:h-14 items-center gap-2 px-3 text-sm whitespace-nowrap transition-colors duration-150 cursor-pointer ${
+                    isActive ? 'text-ink font-medium' : 'text-ink-3 hover:text-ink-2'
                   }`}
                 >
-                  {tab.icon}
+                  <span className={isActive ? 'text-cobalt' : ''}>{tab.icon}</span>
                   <span>{tab.label}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-amber-500"
+                      className="absolute inset-x-3 bottom-0 h-0.5 bg-cobalt-solid"
                     />
                   )}
                 </button>
               );
             })}
           </nav>
+
+          {/* Search Input */}
+          <div className="order-3 lg:order-3 relative flex-1 min-w-[180px] lg:max-w-[260px] lg:ml-auto">
+            <Search
+              className="size-4 text-ink-3 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              strokeWidth={1.5}
+            />
+            <input
+              type="text"
+              value={catalogSearch}
+              onChange={(e) => {
+                setCatalogSearch(e.target.value);
+                if (activeTab !== 'catalog' && e.target.value.trim().length > 0) {
+                  navigateToTab('catalog');
+                }
+              }}
+              placeholder="Search ships, weapons, hull codes"
+              aria-label="Search database"
+              className="h-8 w-full rounded-lg border border-line bg-canvas pl-9 pr-7 text-[13px] text-ink placeholder:text-ink-3 transition-colors duration-150 hover:border-line-strong focus:bg-surface focus:outline-none focus:border-cobalt"
+            />
+            {catalogSearch && (
+              <button
+                type="button"
+                onClick={() => setCatalogSearch('')}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-3 hover:text-ink cursor-pointer"
+              >
+                <X className="size-3.5" strokeWidth={1.5} />
+              </button>
+            )}
+          </div>
+
+          {/* Right Controls: Base/Max + Theme Toggle */}
+          <div className="order-2 lg:order-4 ml-auto lg:ml-0 flex items-center gap-2 shrink-0">
+            <StatModeToggle statMode={statMode} onChange={setStatMode} />
+
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-canvas text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Sun className="size-4" strokeWidth={1.5} />
+              ) : (
+                <Moon className="size-4" strokeWidth={1.5} />
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -285,11 +354,13 @@ export function App() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, transition: { duration: 0.12 } }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             {activeTab === 'catalog' && (
               <CatalogView
                 statMode={statMode}
+                externalSearch={catalogSearch}
+                onExternalSearchChange={setCatalogSearch}
                 onOpenInBuilder={handleOpenInBuilder}
                 onCompareShip={handleCompareShip}
                 onCompareWeapon={handleCompareWeapon}
@@ -326,8 +397,8 @@ export function App() {
         </AnimatePresence>
       </main>
 
-      <footer className="border-t border-fg/8 bg-ink-0">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex h-12 items-center justify-between text-xs text-fg-3">
+      <footer className="border-t border-line bg-surface">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex h-12 items-center justify-between text-xs text-ink-3">
           <span>MW Command Hub</span>
           <span>{statMode === 'max' ? 'Showing max-level stats' : 'Showing base stats'}</span>
         </div>
@@ -348,32 +419,29 @@ function StatModeToggle({
     { id: 'max', label: 'Max' },
   ];
   return (
-    <div className="flex items-center gap-2">
-      <span className="hidden sm:inline text-[13px] text-fg-3">Stats</span>
-      <div
-        role="group"
-        aria-label="Stat level"
-        className="inline-flex h-8 items-center rounded-lg border border-fg/8 bg-ink-2 p-0.5"
-      >
-        {options.map((opt) => {
-          const active = statMode === opt.id;
-          return (
-            <button
-              key={opt.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onChange(opt.id)}
-              className={`h-full rounded-md px-3 text-[13px] transition-colors duration-150 cursor-pointer ${
-                active
-                  ? 'bg-ink-4 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                  : 'text-fg-3 hover:text-fg-2'
-              }`}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
+    <div
+      role="group"
+      aria-label="Stat level"
+      className="inline-flex h-8 items-center rounded-lg border border-line bg-canvas p-0.5"
+    >
+      {options.map((opt) => {
+        const active = statMode === opt.id;
+        return (
+          <button
+            key={opt.id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(opt.id)}
+            className={`h-full rounded-md px-2.5 text-[13px] transition-colors duration-150 cursor-pointer ${
+              active
+                ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
+                : 'text-ink-3 hover:text-ink-2'
+            }`}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

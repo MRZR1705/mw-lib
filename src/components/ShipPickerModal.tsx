@@ -34,7 +34,7 @@ const CLASSES: Array<'All' | ShipClass> = [
 
 export function ShipPickerModal({
   isOpen,
-  title = 'Select Warship',
+  title = 'Select warship',
   currentShipId,
   ships,
   statMode,
@@ -86,73 +86,79 @@ export function ShipPickerModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--c-backdrop)] backdrop-blur-[2px] p-3 sm:p-4"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 10 }}
-            transition={{ duration: 0.16 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="hud-panel w-full max-w-2xl max-h-[88vh] flex flex-col rounded-md overflow-hidden"
+            className="bridge-panel w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl"
           >
             {/* Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-800 space-y-3">
+            <div className="p-5 border-b border-line space-y-3.5 bg-canvas/70">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-sm sm:text-base font-semibold text-slate-100">
-                  {title} ({filtered.length})
-                </h2>
+                <div className="flex items-baseline gap-2">
+                  <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">{title}</h2>
+                  <span className="font-mono-stat text-xs text-ink-3">{filtered.length}</span>
+                </div>
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Close ship picker"
-                  className="rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 p-1.5 text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
+                  className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-3 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="size-4" strokeWidth={1.5} />
                 </button>
               </div>
 
               {/* Search Input */}
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search
+                  className="size-4 text-ink-3 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  strokeWidth={1.5}
+                />
                 <input
                   ref={inputRef}
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search ship name, hull code, nation (e.g. zumwalt, 055a, iowa)..."
-                  className="w-full rounded-lg bg-slate-950/90 border border-slate-700/80 pl-9 pr-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-400/70"
+                  placeholder="Search ship name, hull code, or nation"
+                  className="h-9 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-cobalt transition-colors duration-150"
                 />
               </div>
 
               {/* Filters & Sort */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {TIERS.map((t) => (
-                    <button
-                      key={String(t)}
-                      type="button"
-                      onClick={() => setTierFilter(t)}
-                      className={`rounded-sm px-2 py-0.5 text-[11px] font-mono-stat font-medium transition-colors cursor-pointer ${
-                        tierFilter === t
-                          ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
-                          : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200'
-                      }`}
-                    >
-                      {t === 'All' ? 'All Tiers' : `T${t}`}
-                    </button>
-                  ))}
+                  <div className="inline-flex h-8 items-center rounded-lg border border-line bg-raised p-0.5">
+                    {TIERS.map((t) => (
+                      <button
+                        key={String(t)}
+                        type="button"
+                        onClick={() => setTierFilter(t)}
+                        className={`h-full rounded-md px-2 font-mono-stat text-xs transition-colors cursor-pointer ${tierFilter === t
+                            ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
+                            : 'text-ink-3 hover:text-ink'
+                          }`}
+                      >
+                        {t === 'All' ? 'All' : `T${t}`}
+                      </button>
+                    ))}
+                  </div>
 
                   <select
                     value={classFilter}
                     onChange={(e) => setClassFilter(e.target.value as 'All' | ShipClass)}
                     aria-label="Filter by class"
-                    className="rounded-md bg-slate-900/90 border border-slate-800 px-2 py-1 text-[11px] text-slate-200 focus:outline-none focus:border-sky-400/60"
+                    className="h-8 rounded-lg bg-surface border border-line px-2.5 text-xs text-ink focus:outline-none focus:border-cobalt"
                   >
                     {CLASSES.map((c) => (
-                      <option key={c} value={c} className="bg-slate-900">
-                        {c === 'All' ? 'All Classes' : c}
+                      <option key={c} value={c} className="bg-surface text-ink">
+                        {c === 'All' ? 'All classes' : c}
                       </option>
                     ))}
                   </select>
@@ -161,25 +167,26 @@ export function ShipPickerModal({
                     value={rarityFilter}
                     onChange={(e) => setRarityFilter(e.target.value as 'All' | Rarity)}
                     aria-label="Filter by rarity"
-                    className="rounded-md bg-slate-900/90 border border-slate-800 px-2 py-1 text-[11px] text-slate-200 focus:outline-none focus:border-sky-400/60"
+                    className="h-8 rounded-lg bg-surface border border-line px-2.5 text-xs text-ink focus:outline-none focus:border-cobalt"
                   >
                     {RARITIES.map((r) => (
-                      <option key={r} value={r} className="bg-slate-900">
-                        {r === 'All' ? 'All Rarities' : r}
+                      <option key={r} value={r} className="bg-surface text-ink">
+                        {r === 'All' ? 'All rarities' : r}
                       </option>
                     ))}
                   </select>
                 </div>
 
-                <div className="inline-flex rounded-lg bg-slate-900/90 p-0.5 border border-slate-800 text-[11px]">
+                <div className="inline-flex h-8 items-center rounded-lg bg-raised p-0.5 border border-line text-xs">
                   {(['hp', 'speed', 'name'] as const).map((k) => (
                     <button
                       key={k}
                       type="button"
                       onClick={() => setSortBy(k)}
-                      className={`rounded-md px-2 py-1 font-medium capitalize transition-colors cursor-pointer ${
-                        sortBy === k ? 'bg-slate-800 text-slate-100' : 'text-slate-400'
-                      }`}
+                      className={`h-full rounded-md px-2.5 capitalize transition-colors cursor-pointer ${sortBy === k
+                          ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
+                          : 'text-ink-3 hover:text-ink'
+                        }`}
                     >
                       {k === 'hp' ? 'HP' : k}
                     </button>
@@ -189,7 +196,7 @@ export function ShipPickerModal({
             </div>
 
             {/* Scrollable Ship List */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-2">
+            <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-canvas/50">
               {filtered.slice(0, 80).map((s) => {
                 const stats = s.stats[statMode];
                 const isSelected = s.id === currentShipId;
@@ -201,11 +208,10 @@ export function ShipPickerModal({
                       onSelect(s.id);
                       onClose();
                     }}
-                    className={`w-full text-left rounded-md p-2.5 border transition-colors flex items-center justify-between gap-3 cursor-pointer ${
-                      isSelected
-                        ? 'bg-amber-500/10 border-amber-500/50'
-                        : 'bg-slate-950/70 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
-                    }`}
+                    className={`w-full text-left rounded-xl p-3 border transition-colors duration-150 flex items-center justify-between gap-3 cursor-pointer ${isSelected
+                        ? 'bg-surface border-cobalt-border shadow-[var(--c-shadow-card)]'
+                        : 'bg-surface border-line hover:border-line-strong hover:bg-canvas/60'
+                      }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {s.imageUrl && (
@@ -213,35 +219,34 @@ export function ShipPickerModal({
                           src={s.imageUrl}
                           alt={s.name}
                           loading="lazy"
-                          className="w-14 h-10 rounded-lg object-cover bg-slate-950 border border-slate-800 shrink-0"
+                          className="w-14 h-10 rounded-lg object-cover bg-raised border border-line shrink-0"
                         />
                       )}
-                      <div className="min-w-0 space-y-1">
+                      <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono-stat text-[10px] text-slate-300 bg-slate-800 border border-slate-700 px-1.5 py-0.5 rounded">
-                            T{s.tier}
-                          </span>
-                          <span className="text-sm font-semibold text-slate-100 truncate">
+                          <span className="font-mono-stat text-xs text-ink-3">T{s.tier}</span>
+                          <span className="text-sm font-semibold text-ink truncate">
                             {s.name}
                           </span>
                           <RarityBadge rarity={s.rarity} />
                           {isSelected && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-sky-300">
-                              <Check className="w-3 h-3" /> Selected
+                            <span className="inline-flex items-center gap-1 text-xs font-medium text-cobalt">
+                              <Check className="size-3.5" strokeWidth={2} /> Selected
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-slate-400">
-                          {s.shipClass} • {s.nation} • {s.hullCode}
+                        <div className="text-xs text-ink-3">
+                          {s.shipClass} · {s.nation} ·{' '}
+                          <span className="font-mono-stat">{s.hullCode}</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="text-right shrink-0 space-y-0.5">
-                      <div className="font-mono-stat text-sm font-semibold text-emerald-300">
+                      <div className="font-mono-stat text-[13px] font-medium text-ink">
                         {formatNumber(stats.hp)} HP
                       </div>
-                      <div className="font-mono-stat text-xs text-slate-400">
+                      <div className="font-mono-stat text-xs text-ink-3">
                         {stats.speed.toFixed(1)} kts
                       </div>
                     </div>
@@ -250,8 +255,8 @@ export function ShipPickerModal({
               })}
 
               {filtered.length === 0 && (
-                <div className="py-10 text-center text-sm text-slate-400">
-                  No ships match "{search}".
+                <div className="py-12 text-center text-sm text-ink-3">
+                  No ships match "{search}"
                 </div>
               )}
             </div>

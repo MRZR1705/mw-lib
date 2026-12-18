@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   Bar,
   BarChart,
@@ -12,12 +11,10 @@ import {
 import {
   ChevronDown,
   Eye,
-  Flame,
   Lock,
   RotateCcw,
   Search,
-  ShieldAlert,
-  Sparkles,
+  Sliders,
   Unlock,
   Zap,
 } from 'lucide-react';
@@ -46,7 +43,7 @@ import {
   findShipSpecialization,
   findWeaponSpecialization,
 } from '../utils/specializations';
-import { CategoryBadge, RarityBadge } from './Badges';
+import { RarityBadge } from './Badges';
 import { HowToObtain } from './HowToObtain';
 import { ShipPickerModal } from './ShipPickerModal';
 import { SpecializationPanel } from './SpecializationPanel';
@@ -183,39 +180,47 @@ export function LoadoutBuilderView({
     [currentSummary.breakdown]
   );
 
+  const maxChartDpm = useMemo(
+    () => Math.max(...chartData.map((c) => c.dpm), 1),
+    [chartData]
+  );
+
   return (
-    <div className="space-y-4">
-      {/* Top Ship Selector & Quick Actions */}
-      <div className="hud-panel rounded-md p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
+    <div className="space-y-6">
+      {/* Header: Ship Selector & Quick Actions */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-line pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 flex-1 min-w-0">
           <button
             type="button"
             onClick={openShipPicker}
-            className="flex items-center justify-between gap-3 rounded-md bg-slate-950 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 text-left transition-colors cursor-pointer flex-1 max-w-md min-w-0"
+            className="bridge-panel bridge-panel-hover flex items-center justify-between gap-4 rounded-xl px-4 py-3 text-left cursor-pointer flex-1 max-w-lg min-w-0"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-3.5 min-w-0">
               {ship.imageUrl && (
                 <img
                   src={ship.imageUrl}
                   alt={ship.name}
-                  className="w-11 h-8 rounded-sm object-cover bg-slate-950 border border-slate-800 shrink-0"
+                  className="w-16 h-11 rounded-lg object-cover bg-raised border border-line shrink-0"
                 />
               )}
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-slate-100 truncate">{ship.name}</div>
-                <div className="font-mono-stat text-[11px] text-slate-400 truncate">
-                  T{ship.tier} • {ship.shipClass} • {ship.hullCode}
+                <div className="font-mono-stat text-xs text-ink-3 truncate">
+                  T{ship.tier} · {ship.hullCode} · {ship.shipClass}
+                </div>
+                <div className="text-lg font-semibold tracking-[-0.01em] text-ink truncate leading-snug">
+                  {ship.name}
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-1 text-xs font-mono-stat text-amber-400 shrink-0">
-              <Search className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Search</span>
+            <div className="flex items-center gap-1.5 text-[13px] text-ink-2 shrink-0">
+              <Search className="size-4 text-ink-3" strokeWidth={1.5} />
+              <span className="hidden sm:inline">Change ship</span>
             </div>
           </button>
-          <div className="flex items-center gap-2">
+
+          <div className="flex items-center gap-3">
             <RarityBadge rarity={ship.rarity} />
-            <span className="text-xs font-mono-stat text-slate-400">{ship.nation}</span>
+            <span className="text-xs text-ink-3">{ship.nation}</span>
           </div>
         </div>
 
@@ -223,431 +228,354 @@ export function LoadoutBuilderView({
           <button
             type="button"
             onClick={handleAutoMaxDpm}
-            className="flex items-center gap-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-3 py-1.5 text-xs font-mono-stat uppercase text-amber-300 transition-colors cursor-pointer"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-cobalt-solid px-4 text-[13px] font-medium text-white shadow-[var(--c-shadow-card)] hover:bg-cobalt-hover transition-colors duration-150 cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            Max DPM
+            <Zap className="size-4" strokeWidth={1.5} />
+            Optimize max DPM
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center gap-1.5 rounded-md bg-slate-950 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 text-xs font-mono-stat uppercase text-slate-300 transition-colors cursor-pointer"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="size-4" strokeWidth={1.5} />
             Reset
           </button>
         </div>
       </div>
 
-      {/* KPI Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard
-          title="Total Burst Damage"
-          value={formatNumber(currentSummary.totalBurstDamage)}
-          delta={burstDelta}
-          icon={<Flame className="w-4 h-4 text-amber-500" />}
-          accent="amber"
-        />
+      {/* KPI Summary Row */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
           title="Sustained DPM"
           value={formatNumber(currentSummary.totalDpm)}
           delta={dpmDelta}
-          icon={<Zap className="w-4 h-4 text-amber-500" />}
-          accent="amber"
+          highlight
         />
         <KpiCard
-          title="Air Defense DPM"
+          title="Total burst damage"
+          value={formatNumber(currentSummary.totalBurstDamage)}
+          delta={burstDelta}
+        />
+        <KpiCard
+          title="Air defense DPM"
           value={formatNumber(currentSummary.antiAirDpm)}
           delta={aaDelta}
-          icon={<ShieldAlert className="w-4 h-4 text-slate-400" />}
-          accent="cyan"
         />
-        <div className="hud-panel rounded-md p-3.5 flex flex-col justify-between">
-          <div className="text-[10px] font-mono-stat uppercase tracking-wider text-slate-400 font-semibold">
-            Hull Survivability ({statMode.toUpperCase()})
-          </div>
-          <div className="mt-1.5 flex items-baseline justify-between">
-            <span className="font-mono-stat text-xl font-bold text-amber-400">
+        <div className="bridge-panel rounded-xl p-5 flex flex-col justify-between">
+          <div className="text-xs text-ink-3">Hull survivability ({statMode})</div>
+          <div className="mt-2 flex items-baseline justify-between gap-2">
+            <span className="font-mono-stat text-2xl leading-none font-semibold text-ink">
               {formatNumber(shipStats.hp)}
             </span>
-            <span className="text-xs text-slate-300 font-mono-stat">
+            <span className="font-mono-stat text-xs text-ink-2">
               {shipStats.speed.toFixed(1)} kts
             </span>
           </div>
-          <div className="mt-1.5 flex items-center justify-between text-[11px] font-mono-stat text-slate-500">
-            <span>RDR {shipStats.radarRange}km</span>
-            <span>SNR {shipStats.sonarRange}km</span>
-            <span>STL {shipStats.stealth}</span>
+          <div className="mt-2 flex items-center justify-between text-xs font-mono-stat text-ink-3">
+            <span>Radar {shipStats.radarRange} km</span>
+            <span>Sonar {shipStats.sonarRange} km</span>
+            <span>Stealth {shipStats.stealth}</span>
           </div>
         </div>
       </div>
 
-      {/* Ship Tactical Stats Panel (Above Weapon Hardpoints) */}
-      <div className="hud-panel rounded-md p-3.5 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
-          <div className="flex items-center gap-3">
-            {ship.imageUrl && (
-              <img
-                src={ship.imageUrl}
-                alt={ship.name}
-                className="w-16 h-11 rounded-lg object-cover bg-slate-900 border border-slate-800 shrink-0"
-              />
-            )}
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-100">
-                  Ship Specifications — {ship.name}
+      {/* Asymmetric 2-Column Layout: Specs & Hardpoints (7) | Sticky Telemetry (5) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 space-y-6">
+          {/* Vessel Specification Sheet */}
+          <section className="bridge-panel rounded-xl p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
+              <div>
+                <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">
+                  Vessel specifications
                 </h2>
-                <span className="font-mono-stat text-[11px] text-slate-300 bg-slate-800 border border-slate-700 px-1.5 py-0.5 rounded">
-                  T{ship.tier} • {ship.hullCode}
-                </span>
+                <div className="mt-1 flex items-center gap-2 flex-wrap text-xs text-ink-3">
+                  <span>
+                    {ship.shipClass} · {ship.nation}
+                    {ship.marketPriceAC ? ` · ${formatNumber(ship.marketPriceAC)} AC` : ''}
+                  </span>
+                  <HowToObtain
+                    variant="inline"
+                    obtain={ship.howToObtain ?? ship.obtain}
+                    fallbackSource={ship.source}
+                    marketPriceAC={ship.marketPriceAC}
+                  />
+                </div>
               </div>
-              <div className="flex items-center gap-2 flex-wrap mt-0.5">
-                <p className="text-xs text-slate-400">
-                  {ship.shipClass} • {ship.nation}
-                  {ship.marketPriceAC ? ` (${formatNumber(ship.marketPriceAC)} AC)` : ''}
-                </p>
-                <HowToObtain
-                  variant="inline"
-                  obtain={ship.howToObtain ?? ship.obtain}
-                  fallbackSource={ship.source}
-                  marketPriceAC={ship.marketPriceAC}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            {shipSpecDef && (
-              <button
-                type="button"
-                onClick={() => setShowShipSpec((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-mono-stat uppercase border transition-colors cursor-pointer ${
-                  showShipSpec || shipSpec.skills.length > 0 || shipSpec.roles.length > 0
-                    ? 'bg-amber-500/15 text-amber-400 border-amber-500/40'
-                    : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600'
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                Ship Skills ({shipSpec.skills.length}/6)
-              </button>
-            )}
-            <span className="text-xs font-mono-stat text-slate-500">
-              MODE: <strong className="text-amber-400 uppercase">{statMode}</strong>
-            </span>
-          </div>
-        </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-xs">
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Health (HP)</div>
-            <div className="font-mono-stat text-sm font-semibold text-emerald-300">
-              {formatNumber(shipStats.hp)}
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Top Speed</div>
-            <div className="font-mono-stat text-sm font-semibold text-sky-300">
-              {shipStats.speed.toFixed(2)} kts
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Maneuvering</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-100">
-              {shipStats.maneuverability}
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Radar / View Range</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-100">
-              {shipStats.radarRange} km
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Stealth Rating</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-100">
-              {shipStats.stealth}
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Surface Visibility</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-200">
-              {shipStats.surfaceVisibility !== undefined
-                ? `${shipStats.surfaceVisibility} km`
-                : '—'}
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Aerial Visibility</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-200">
-              {shipStats.aerialVisibility !== undefined
-                ? `${shipStats.aerialVisibility} km`
-                : '—'}
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Underwater / Sonar</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-200">
-              {shipStats.underwaterVisibility ?? shipStats.sonarRange} km
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Movement Penalty</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-200">
-              {shipStats.movementPenalty !== undefined ? `${shipStats.movementPenalty}%` : '—'}
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Recon Data</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-200">
-              {shipStats.reconData !== undefined ? `${shipStats.reconData} s` : '—'}
-            </div>
-          </div>
-          {shipStats.oxygenCapacity !== undefined && shipStats.oxygenCapacity > 0 && (
-            <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-              <div className="text-[11px] text-slate-400">Oxygen Capacity</div>
-              <div className="font-mono-stat text-sm font-semibold text-sky-300">
-                {formatNumber(shipStats.oxygenCapacity)}
-              </div>
-            </div>
-          )}
-          {shipStats.carrierDeckResources !== undefined && shipStats.carrierDeckResources > 0 && (
-            <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-              <div className="text-[11px] text-slate-400">Deck Resources</div>
-              <div className="font-mono-stat text-sm font-semibold text-amber-300">
-                {formatNumber(shipStats.carrierDeckResources)}
-              </div>
-            </div>
-          )}
-          {shipStats.stealthRate !== undefined && shipStats.stealthRate > 0 && (
-            <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-              <div className="text-[11px] text-slate-400">Stealth Rate</div>
-              <div className="font-mono-stat text-sm font-semibold text-emerald-300">
-                {(shipStats.stealthRate * 100).toFixed(0)}%
-              </div>
-            </div>
-          )}
-          {shipStats.totalDpmSurface !== undefined && (
-            <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-              <div className="text-[11px] text-slate-400">Stock DPM (Surface)</div>
-              <div className="font-mono-stat text-sm font-semibold text-slate-200">
-                {formatCompact(shipStats.totalDpmSurface)}
-              </div>
-            </div>
-          )}
-          {shipStats.totalDpmUnderwater !== undefined && shipStats.totalDpmUnderwater > 0 && (
-            <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-              <div className="text-[11px] text-slate-400">Stock DPM (Sub)</div>
-              <div className="font-mono-stat text-sm font-semibold text-slate-200">
-                {formatCompact(shipStats.totalDpmUnderwater)}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {shipStats.consumables && (
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-300">
-            <span className="text-slate-400 font-medium mr-1">Consumables:</span>
-            <span className="rounded bg-slate-900 border border-slate-800 px-2 py-0.5 font-mono-stat">
-              Repair: {shipStats.consumables.damageControl ?? 0}
-            </span>
-            <span className="rounded bg-slate-900 border border-slate-800 px-2 py-0.5 font-mono-stat">
-              Flares: {shipStats.consumables.countermeasures ?? 0}
-            </span>
-            <span className="rounded bg-slate-900 border border-slate-800 px-2 py-0.5 font-mono-stat">
-              Ammo: {shipStats.consumables.ammoReserve ?? 0}
-            </span>
-            {(shipStats.consumables.smoke ?? 0) > 0 && (
-              <span className="rounded bg-slate-900 border border-slate-800 px-2 py-0.5 font-mono-stat">
-                Smoke: {shipStats.consumables.smoke}
-              </span>
-            )}
-            {(shipStats.consumables.engineBoost ?? 0) > 0 && (
-              <span className="rounded bg-slate-900 border border-slate-800 px-2 py-0.5 font-mono-stat">
-                Engine Boost: {shipStats.consumables.engineBoost}
-              </span>
-            )}
-            {(shipStats.consumables.electronicWarfare ?? 0) > 0 && (
-              <span className="rounded bg-slate-900 border border-slate-800 px-2 py-0.5 font-mono-stat">
-                EW: {shipStats.consumables.electronicWarfare}
-              </span>
-            )}
-            {(shipStats.consumables.torpedoCountermeasures ?? 0) > 0 && (
-              <span className="rounded bg-slate-900 border border-slate-800 px-2 py-0.5 font-mono-stat">
-                Torp CM: {shipStats.consumables.torpedoCountermeasures}
-              </span>
-            )}
-          </div>
-        )}
-
-        {/* Ship Specialization Panel (Collapsible) */}
-        {shipSpecDef && showShipSpec && (
-          <div className="pt-4 border-t border-slate-800/80">
-            <SpecializationPanel
-              kind="ship"
-              definition={shipSpecDef}
-              selection={shipSpec}
-              onChange={setShipSpec}
-              compact
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Main Builder Grid: Slots on Left, Damage Distribution on Right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Weapon Slots */}
-        <div className="lg:col-span-7 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-cyan-300">
-              Weapon Hardpoints ({ship.slots.length} Groups)
-            </h2>
-            <span className="text-xs text-slate-400">
-              Mode: <strong className="text-cyan-300 uppercase">{statMode}</strong>
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            {ship.slots.map((slot) => {
-              const activeWeaponId = slot.locked
-                ? slot.defaultWeaponId
-                : loadout[slot.id] || slot.defaultWeaponId;
-              const weapon = getWeaponById(activeWeaponId);
-              const slotSpecSel = slotWeaponSpecs[slot.id];
-              const weaponSpecDef = weapon
-                ? findWeaponSpecialization(weapon.id, weapon.name, weapon.category)
-                : null;
-              const weaponSpecBonuses =
-                weaponSpecDef && slotSpecSel
-                  ? computeSpecBonuses(weaponSpecDef, slotSpecSel)
-                  : {};
-              const wStats = weapon
-                ? applyWeaponSpecialization(weapon.stats[statMode], weaponSpecBonuses)
-                : undefined;
-              const hasActiveWeaponSpec =
-                Boolean(slotSpecSel && (slotSpecSel.skills.length > 0 || slotSpecSel.roles.length > 0));
-
-              return (
-                <motion.div
-                  key={slot.id}
-                  layout
-                  className={`hud-panel rounded-xl p-4 space-y-3 ${
-                    slot.locked ? 'border-amber-500/25' : ''
+              {shipSpecDef && (
+                <button
+                  type="button"
+                  onClick={() => setShowShipSpec((prev) => !prev)}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs transition-colors duration-150 cursor-pointer ${
+                    showShipSpec || shipSpec.skills.length > 0 || shipSpec.roles.length > 0
+                      ? 'border-cobalt-border bg-cobalt-soft text-cobalt font-medium'
+                      : 'border-line bg-canvas text-ink-2 hover:bg-raised hover:text-ink'
                   }`}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono-stat text-xs font-semibold px-2 py-1 rounded-md bg-slate-800 text-slate-100 border border-slate-700">
-                        {slot.count}x
-                      </span>
-                      <CategoryBadge category={slot.category} />
-                      {slot.locked ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-300/90 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded">
-                          <Lock className="w-3 h-3" />
-                          Locked
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
-                          <Unlock className="w-3 h-3 text-slate-500" />
-                          Custom
-                        </span>
-                      )}
-                    </div>
+                  <Sliders className="size-3.5" strokeWidth={1.5} />
+                  Ship skills ({shipSpec.skills.length}/6)
+                </button>
+              )}
+            </div>
 
-                    <div className="flex items-center gap-2 flex-1 sm:justify-end min-w-0">
-                      {slot.locked ? (
-                        <div className="flex items-center gap-2 rounded-lg bg-slate-900/70 border border-amber-500/25 px-3 py-1.5 min-w-0">
-                          {weapon?.imageUrl && (
-                            <img
-                              src={weapon.imageUrl}
-                              alt={weapon.name}
-                              className="w-6 h-6 rounded object-cover shrink-0"
-                            />
-                          )}
-                          <span className="text-xs font-semibold text-amber-200 truncate">
-                            {weapon?.name ?? slot.defaultWeaponId}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-3.5">
+              <SpecCell label="Health (HP)" value={formatNumber(shipStats.hp)} />
+              <SpecCell label="Top speed" value={`${shipStats.speed.toFixed(2)} kts`} />
+              <SpecCell label="Maneuvering" value={String(shipStats.maneuverability)} />
+              <SpecCell label="Radar range" value={`${shipStats.radarRange} km`} />
+              <SpecCell label="Stealth rating" value={String(shipStats.stealth)} />
+              <SpecCell
+                label="Surface visibility"
+                value={
+                  shipStats.surfaceVisibility !== undefined
+                    ? `${shipStats.surfaceVisibility} km`
+                    : '—'
+                }
+              />
+              <SpecCell
+                label="Aerial visibility"
+                value={
+                  shipStats.aerialVisibility !== undefined
+                    ? `${shipStats.aerialVisibility} km`
+                    : '—'
+                }
+              />
+              <SpecCell
+                label="Underwater / sonar"
+                value={`${shipStats.underwaterVisibility ?? shipStats.sonarRange} km`}
+              />
+              <SpecCell
+                label="Movement penalty"
+                value={
+                  shipStats.movementPenalty !== undefined
+                    ? `${shipStats.movementPenalty}%`
+                    : '—'
+                }
+              />
+              <SpecCell
+                label="Recon data"
+                value={shipStats.reconData !== undefined ? `${shipStats.reconData} s` : '—'}
+              />
+              {shipStats.oxygenCapacity !== undefined && shipStats.oxygenCapacity > 0 && (
+                <SpecCell label="Oxygen capacity" value={formatNumber(shipStats.oxygenCapacity)} />
+              )}
+              {shipStats.carrierDeckResources !== undefined &&
+                shipStats.carrierDeckResources > 0 && (
+                  <SpecCell
+                    label="Deck resources"
+                    value={formatNumber(shipStats.carrierDeckResources)}
+                  />
+                )}
+              {shipStats.stealthRate !== undefined && shipStats.stealthRate > 0 && (
+                <SpecCell label="Stealth rate" value={`${(shipStats.stealthRate * 100).toFixed(0)}%`} />
+              )}
+              {shipStats.totalDpmSurface !== undefined && (
+                <SpecCell label="Stock DPM (surface)" value={formatNumber(shipStats.totalDpmSurface)} />
+              )}
+              {shipStats.totalDpmUnderwater !== undefined && shipStats.totalDpmUnderwater > 0 && (
+                <SpecCell label="Stock DPM (sub)" value={formatNumber(shipStats.totalDpmUnderwater)} />
+              )}
+            </div>
+
+            {shipStats.consumables && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line pt-3.5 text-xs text-ink-2">
+                <span className="text-ink-3">Consumables</span>
+                <span className="font-mono-stat">
+                  Repair <strong className="font-medium text-ink">{shipStats.consumables.damageControl ?? 0}</strong>
+                </span>
+                <span className="font-mono-stat">
+                  Flares <strong className="font-medium text-ink">{shipStats.consumables.countermeasures ?? 0}</strong>
+                </span>
+                <span className="font-mono-stat">
+                  Ammo <strong className="font-medium text-ink">{shipStats.consumables.ammoReserve ?? 0}</strong>
+                </span>
+                {(shipStats.consumables.smoke ?? 0) > 0 && (
+                  <span className="font-mono-stat">
+                    Smoke <strong className="font-medium text-ink">{shipStats.consumables.smoke}</strong>
+                  </span>
+                )}
+                {(shipStats.consumables.engineBoost ?? 0) > 0 && (
+                  <span className="font-mono-stat">
+                    Boost <strong className="font-medium text-ink">{shipStats.consumables.engineBoost}</strong>
+                  </span>
+                )}
+                {(shipStats.consumables.electronicWarfare ?? 0) > 0 && (
+                  <span className="font-mono-stat">
+                    EW <strong className="font-medium text-ink">{shipStats.consumables.electronicWarfare}</strong>
+                  </span>
+                )}
+                {(shipStats.consumables.torpedoCountermeasures ?? 0) > 0 && (
+                  <span className="font-mono-stat">
+                    Torp CM <strong className="font-medium text-ink">{shipStats.consumables.torpedoCountermeasures}</strong>
+                  </span>
+                )}
+              </div>
+            )}
+
+            {shipSpecDef && showShipSpec && (
+              <div className="pt-4 border-t border-line">
+                <SpecializationPanel
+                  kind="ship"
+                  definition={shipSpecDef}
+                  selection={shipSpec}
+                  onChange={setShipSpec}
+                  compact
+                />
+              </div>
+            )}
+          </section>
+
+          {/* Weapon Hardpoints */}
+          <section className="space-y-3">
+            <div className="flex items-baseline justify-between">
+              <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">
+                Weapon hardpoints
+              </h2>
+              <span className="font-mono-stat text-xs text-ink-3">
+                {ship.slots.length} groups
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              {ship.slots.map((slot) => {
+                const activeWeaponId = slot.locked
+                  ? slot.defaultWeaponId
+                  : loadout[slot.id] || slot.defaultWeaponId;
+                const weapon = getWeaponById(activeWeaponId);
+                const slotSpecSel = slotWeaponSpecs[slot.id];
+                const weaponSpecDef = weapon
+                  ? findWeaponSpecialization(weapon.id, weapon.name, weapon.category)
+                  : null;
+                const weaponSpecBonuses =
+                  weaponSpecDef && slotSpecSel
+                    ? computeSpecBonuses(weaponSpecDef, slotSpecSel)
+                    : {};
+                const wStats = weapon
+                  ? applyWeaponSpecialization(weapon.stats[statMode], weaponSpecBonuses)
+                  : undefined;
+                const hasActiveWeaponSpec = Boolean(
+                  slotSpecSel && (slotSpecSel.skills.length > 0 || slotSpecSel.roles.length > 0)
+                );
+
+                return (
+                  <div key={slot.id} className="bridge-panel rounded-xl p-4 space-y-3.5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-mono-stat text-xs font-semibold text-ink">
+                          {slot.count}×
+                        </span>
+                        <span className="text-[13px] font-medium text-ink">{slot.category}</span>
+                        {slot.locked ? (
+                          <span className="inline-flex items-center gap-1 text-xs text-ink-3">
+                            <Lock className="size-3" strokeWidth={1.5} />
+                            Locked
                           </span>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => openWeaponPicker(slot)}
-                          className="flex items-center justify-between gap-2.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-1.5 text-left transition-colors cursor-pointer flex-1 sm:flex-initial sm:min-w-[230px] max-w-full"
-                        >
-                          <div className="flex items-center gap-2 min-w-0">
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-xs text-ink-3">
+                            <Unlock className="size-3" strokeWidth={1.5} />
+                            Custom
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-2 flex-1 sm:justify-end min-w-0">
+                        {slot.locked ? (
+                          <div className="flex items-center gap-2 rounded-lg bg-raised border border-line px-3 py-1.5 min-w-0">
                             {weapon?.imageUrl && (
                               <img
                                 src={weapon.imageUrl}
                                 alt={weapon.name}
-                                className="w-6 h-6 rounded object-cover shrink-0 bg-slate-950"
+                                className="size-6 rounded object-cover shrink-0 bg-surface"
                               />
                             )}
-                            <span className="text-xs font-medium text-slate-100 truncate">
-                              {weapon?.name ?? activeWeaponId}
+                            <span className="text-[13px] font-medium text-ink truncate">
+                              {weapon?.name ?? slot.defaultWeaponId}
                             </span>
                           </div>
-                          <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        </button>
-                      )}
-                      {weapon && (
-                        <button
-                          type="button"
-                          onClick={() => openWeaponStats(slot.id, weapon)}
-                          title="View full weapon stats & skills"
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer shrink-0 ${
-                            hasActiveWeaponSpec
-                              ? 'bg-sky-500/15 border-sky-500/35 text-sky-200'
-                              : 'bg-slate-800/90 hover:bg-slate-800 border-slate-700 text-slate-200'
-                          }`}
-                        >
-                          <Eye className="w-3.5 h-3.5 text-sky-400" />
-                          {weaponSpecDef ? 'Stats / Skills' : 'Stats'}
-                        </button>
-                      )}
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => openWeaponPicker(slot)}
+                            className="flex items-center justify-between gap-2.5 rounded-lg bg-canvas hover:bg-raised border border-line px-3 py-1.5 text-left transition-colors duration-150 cursor-pointer flex-1 sm:flex-initial sm:min-w-[240px] max-w-full"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              {weapon?.imageUrl && (
+                                <img
+                                  src={weapon.imageUrl}
+                                  alt={weapon.name}
+                                  className="size-6 rounded object-cover shrink-0 bg-surface border border-line"
+                                />
+                              )}
+                              <span className="text-[13px] font-medium text-ink truncate">
+                                {weapon?.name ?? activeWeaponId}
+                              </span>
+                            </div>
+                            <ChevronDown className="size-4 text-ink-3 shrink-0" strokeWidth={1.5} />
+                          </button>
+                        )}
+                        {weapon && (
+                          <button
+                            type="button"
+                            onClick={() => openWeaponStats(slot.id, weapon)}
+                            title="View full weapon stats & skills"
+                            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors duration-150 cursor-pointer shrink-0 ${
+                              hasActiveWeaponSpec
+                                ? 'bg-cobalt-soft border-cobalt-border text-cobalt font-medium'
+                                : 'bg-surface hover:bg-raised border-line text-ink-2 hover:text-ink'
+                            }`}
+                          >
+                            <Eye className="size-3.5" strokeWidth={1.5} />
+                            {weaponSpecDef ? 'Stats / skills' : 'Stats'}
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </div>
 
-                  {wStats && (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
-                      <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-2.5 py-1.5">
-                        <div className="text-[11px] text-slate-400">Slot Burst</div>
-                        <div className="font-mono-stat font-semibold text-slate-100">
-                          {formatNumber(wStats.burstDamage * slot.count)}
+                    {wStats && (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-line pt-3 text-xs">
+                        <div>
+                          <div className="text-ink-3">Slot burst</div>
+                          <div className="mt-0.5 font-mono-stat text-[13px] font-medium text-ink">
+                            {formatNumber(wStats.burstDamage * slot.count)}
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-ink-3">Slot DPM</div>
+                          <div className="mt-0.5 font-mono-stat text-[13px] font-semibold text-cobalt">
+                            {formatNumber(wStats.dpm * slot.count)}
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-ink-3">Reload</div>
+                          <div className="mt-0.5 font-mono-stat text-[13px] text-ink">
+                            {wStats.reload.toFixed(2)} s
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-ink-3">Range</div>
+                          <div className="mt-0.5 font-mono-stat text-[13px] text-ink">
+                            {wStats.range.toFixed(1)} km
+                          </div>
                         </div>
                       </div>
-                      <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-2.5 py-1.5">
-                        <div className="text-[11px] text-slate-400">Slot DPM</div>
-                        <div className="font-mono-stat font-semibold text-sky-300">
-                          {formatNumber(wStats.dpm * slot.count)}
-                        </div>
-                      </div>
-                      <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-2.5 py-1.5">
-                        <div className="text-[11px] text-slate-400">Reload</div>
-                        <div className="font-mono-stat font-semibold text-slate-200">
-                          {wStats.reload.toFixed(2)}s
-                        </div>
-                      </div>
-                      <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-2.5 py-1.5">
-                        <div className="text-[11px] text-slate-400">Range</div>
-                        <div className="font-mono-stat font-semibold text-slate-200">
-                          {wStats.range.toFixed(1)} km
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
 
-        {/* Right Column: Damage Distribution & Telemetry */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="hud-panel rounded-xl p-5 space-y-4">
+        {/* Sticky Right Column: DPM Distribution & Hull Profile */}
+        <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
+          <div className="bridge-panel rounded-xl p-5 space-y-4">
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-300">
-                Offensive DPM Distribution
+              <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
+                Offensive DPM distribution
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-ink-3 mt-0.5">
                 Sustained damage output per weapon category (excludes Air Defense)
               </p>
             </div>
@@ -662,63 +590,68 @@ export function LoadoutBuilderView({
                   <XAxis
                     type="number"
                     tickFormatter={(v) => formatCompact(Number(v))}
-                    stroke="#64748b"
+                    stroke="var(--c-ink-3)"
                     fontSize={11}
+                    tickLine={false}
+                    axisLine={{ stroke: 'var(--c-line)' }}
                   />
                   <YAxis
                     type="category"
                     dataKey="name"
-                    width={78}
-                    stroke="#94a3b8"
+                    width={82}
+                    stroke="var(--c-ink-2)"
                     fontSize={11}
+                    tickLine={false}
+                    axisLine={false}
                   />
                   <Tooltip
-                    cursor={{ fill: 'rgba(34, 211, 238, 0.06)' }}
+                    cursor={{ fill: 'var(--c-cobalt-soft)' }}
                     contentStyle={{
-                      backgroundColor: '#091322',
-                      borderColor: 'rgba(34, 211, 238, 0.3)',
+                      backgroundColor: 'var(--c-surface)',
+                      borderColor: 'var(--c-line-strong)',
                       borderRadius: '8px',
                       fontSize: '12px',
+                      color: 'var(--c-ink)',
+                      boxShadow: 'var(--c-shadow-overlay)',
                     }}
                     formatter={(value) => [formatNumber(Number(value ?? 0)), 'DPM']}
                   />
-                  <Bar dataKey="dpm" radius={[0, 6, 6, 0]}>
+                  <Bar dataKey="dpm" radius={[0, 4, 4, 0]}>
                     {chartData.map((entry) => (
-                      <Cell key={entry.name} fill={entry.color} />
+                      <Cell
+                        key={entry.name}
+                        fill={
+                          entry.dpm === maxChartDpm
+                            ? 'var(--c-cobalt-solid)'
+                            : 'var(--c-ink-3)'
+                        }
+                      />
                     ))}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
 
-            <div className="space-y-2.5 pt-2 border-t border-slate-800/80">
+            <div className="space-y-2.5 pt-3 border-t border-line">
               {currentSummary.breakdown.map((item) => (
                 <StatBar
                   key={item.category}
                   label={`${item.category} (${item.percentage}%)`}
                   value={item.dpm}
                   maxValue={currentSummary.totalDpm}
-                  displayValue={`${formatCompact(item.dpm)} DPM`}
-                  accent={
-                    item.category === 'Missile'
-                      ? 'cyan'
-                      : item.category === 'Torpedo'
-                        ? 'emerald'
-                        : item.category === 'Grenade Launcher'
-                          ? 'rose'
-                          : 'amber'
-                  }
+                  displayValue={`${formatNumber(item.dpm)} DPM`}
+                  accent={item.dpm === maxChartDpm ? 'amber' : 'cyan'}
                   compact
                 />
               ))}
             </div>
           </div>
 
-          <div className="hud-panel rounded-xl p-5 space-y-3">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200">
-              Hull Tactical Profile
+          <div className="bridge-panel rounded-xl p-5 space-y-3.5">
+            <h3 className="text-base font-semibold tracking-[-0.01em] text-ink">
+              Hull tactical profile
             </h3>
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <StatBar
                 label="Maneuverability"
                 value={shipStats.maneuverability}
@@ -728,11 +661,11 @@ export function LoadoutBuilderView({
                 compact
               />
               <StatBar
-                label="Stealth Index"
+                label="Stealth index"
                 value={shipStats.stealth}
                 maxValue={100}
                 displayValue={`${shipStats.stealth}%`}
-                accent="emerald"
+                accent="cyan"
                 compact
               />
             </div>
@@ -788,7 +721,7 @@ export function LoadoutBuilderView({
 
       <ShipPickerModal
         isOpen={showShipPicker}
-        title="Select Active Warship"
+        title="Select active warship"
         currentShipId={ship.id}
         ships={SHIPS}
         statMode={statMode}
@@ -805,42 +738,43 @@ export function LoadoutBuilderView({
   );
 }
 
+function SpecCell({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="min-w-0">
+      <div className="text-xs text-ink-3">{label}</div>
+      <div className="mt-0.5 font-mono-stat text-[13px] font-medium text-ink">{value}</div>
+    </div>
+  );
+}
+
 function KpiCard({
   title,
   value,
   delta,
-  icon,
-  accent,
+  highlight = false,
 }: {
   title: string;
   value: string;
   delta: number;
-  icon: React.ReactNode;
-  accent: 'amber' | 'cyan' | 'violet';
+  highlight?: boolean;
 }) {
-  const valueColor =
-    accent === 'amber'
-      ? 'text-amber-400'
-      : accent === 'cyan'
-        ? 'text-slate-100'
-        : 'text-slate-200';
-
   return (
-    <div className="hud-panel rounded-md p-3.5 flex flex-col justify-between">
-      <div className="flex items-center justify-between">
-        <span className="text-[10px] font-mono-stat uppercase tracking-wider text-slate-400 font-semibold">
-          {title}
-        </span>
-        {icon}
+    <div className="bridge-panel rounded-xl p-5 flex flex-col justify-between">
+      <div className="text-xs text-ink-3">{title}</div>
+      <div
+        className={`mt-2 font-mono-stat text-2xl leading-none font-semibold ${
+          highlight ? 'text-cobalt' : 'text-ink'
+        }`}
+      >
+        {value}
       </div>
-      <div className={`mt-1.5 font-mono-stat text-xl font-bold ${valueColor}`}>{value}</div>
-      <div className="mt-1 text-[11px] font-mono-stat">
+      <div className="mt-2 text-xs font-mono-stat">
         {delta === 0 ? (
-          <span className="text-slate-500">Stock baseline</span>
+          <span className="text-ink-3">Stock baseline</span>
         ) : delta > 0 ? (
-          <span className="text-amber-400">+{formatNumber(delta)} vs stock</span>
+          <span className="text-pos">+{formatNumber(delta)} vs stock</span>
         ) : (
-          <span className="text-rose-400">{formatNumber(delta)} vs stock</span>
+          <span className="text-neg">{formatNumber(delta)} vs stock</span>
         )}
       </div>
     </div>

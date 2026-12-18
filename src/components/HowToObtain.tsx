@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Award,
+  Calendar,
   CircleHelp,
   Coins,
   Dices,
@@ -8,7 +9,6 @@ import {
   Lock,
   Package,
   ShoppingBag,
-  Sparkles,
   Trophy,
   Vault,
 } from 'lucide-react';
@@ -46,7 +46,7 @@ function ArtcoinIcon({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -58,78 +58,69 @@ function ArtcoinIcon({ className }: { className?: string }) {
   );
 }
 
+const QUIET_BADGE =
+  'bg-raised text-ink-2 border-line hover:bg-raised-hover hover:text-ink hover:border-line-strong';
+
 const SOURCE_VISUALS: Record<ObtainSourceType, SourceVisualConfig> = {
   shop_dollar: {
-    badgeClass:
-      'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20 hover:border-emerald-400/50',
-    accentClass: 'text-emerald-400',
-    renderIcon: (cls) => <DollarSign className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-emerald-700',
+    renderIcon: (cls) => <DollarSign className={cls} strokeWidth={1.5} />,
   },
   shop_gold: {
-    badgeClass:
-      'bg-amber-500/10 text-amber-300 border-amber-500/35 hover:bg-amber-500/20 hover:border-amber-400/60',
-    accentClass: 'text-amber-300',
-    renderIcon: (cls) => <Coins className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-amber-700',
+    renderIcon: (cls) => <Coins className={cls} strokeWidth={1.5} />,
   },
   market: {
-    badgeClass:
-      'bg-sky-500/10 text-sky-300 border-sky-500/35 hover:bg-sky-500/20 hover:border-sky-400/60',
-    accentClass: 'text-sky-300',
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-cobalt',
     renderIcon: (cls) => <ArtcoinIcon className={cls} />,
   },
   battle_pass: {
-    badgeClass:
-      'bg-indigo-500/10 text-indigo-300 border-indigo-500/35 hover:bg-indigo-500/20 hover:border-indigo-400/60',
-    accentClass: 'text-indigo-300',
-    renderIcon: (cls) => <Award className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-indigo-700',
+    renderIcon: (cls) => <Award className={cls} strokeWidth={1.5} />,
   },
   vault: {
-    badgeClass:
-      'bg-purple-500/10 text-purple-300 border-purple-500/35 hover:bg-purple-500/20 hover:border-purple-400/60',
-    accentClass: 'text-purple-300',
-    renderIcon: (cls) => <Vault className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-purple-700',
+    renderIcon: (cls) => <Vault className={cls} strokeWidth={1.5} />,
   },
   gacha: {
-    badgeClass:
-      'bg-fuchsia-500/10 text-fuchsia-300 border-fuchsia-500/35 hover:bg-fuchsia-500/20 hover:border-fuchsia-400/60',
-    accentClass: 'text-fuchsia-300',
-    renderIcon: (cls) => <Dices className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-fuchsia-700',
+    renderIcon: (cls) => <Dices className={cls} strokeWidth={1.5} />,
   },
   crate: {
-    badgeClass:
-      'bg-orange-500/10 text-orange-300 border-orange-500/35 hover:bg-orange-500/20 hover:border-orange-400/60',
-    accentClass: 'text-orange-300',
-    renderIcon: (cls) => <Package className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-orange-700',
+    renderIcon: (cls) => <Package className={cls} strokeWidth={1.5} />,
   },
   bundle: {
-    badgeClass:
-      'bg-rose-500/10 text-rose-300 border-rose-500/35 hover:bg-rose-500/20 hover:border-rose-400/60',
-    accentClass: 'text-rose-300',
-    renderIcon: (cls) => <ShoppingBag className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-rose-700',
+    renderIcon: (cls) => <ShoppingBag className={cls} strokeWidth={1.5} />,
   },
   event: {
-    badgeClass:
-      'bg-teal-500/10 text-teal-300 border-teal-500/35 hover:bg-teal-500/20 hover:border-teal-400/60',
-    accentClass: 'text-teal-300',
-    renderIcon: (cls) => <Sparkles className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-teal-700',
+    renderIcon: (cls) => <Calendar className={cls} strokeWidth={1.5} />,
   },
   ranked: {
-    badgeClass:
-      'bg-yellow-500/10 text-yellow-300 border-yellow-500/35 hover:bg-yellow-500/20 hover:border-yellow-400/60',
-    accentClass: 'text-yellow-300',
-    renderIcon: (cls) => <Trophy className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-amber-700',
+    renderIcon: (cls) => <Trophy className={cls} strokeWidth={1.5} />,
   },
   ship_stock: {
-    badgeClass:
-      'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800 hover:border-slate-500',
-    accentClass: 'text-slate-300',
-    renderIcon: (cls) => <Lock className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-ink-2',
+    renderIcon: (cls) => <Lock className={cls} strokeWidth={1.5} />,
   },
   other: {
-    badgeClass:
-      'bg-slate-800/80 text-slate-400 border-slate-700 hover:bg-slate-800 hover:border-slate-500',
-    accentClass: 'text-slate-400',
-    renderIcon: (cls) => <CircleHelp className={cls} />,
+    badgeClass: QUIET_BADGE,
+    accentClass: 'text-ink-3',
+    renderIcon: (cls) => <CircleHelp className={cls} strokeWidth={1.5} />,
   },
 };
 
@@ -208,36 +199,32 @@ export function HowToObtain({
                 e.stopPropagation();
                 setPinnedIdx((prev) => (prev === idx ? null : idx));
               }}
-              className={`inline-flex items-center justify-center rounded-lg border transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500/40 ${
-                isInline ? 'w-6 h-6 rounded-md' : 'w-8 h-8'
-              } ${visual.badgeClass} ${pinnedIdx === idx ? 'ring-1 ring-slate-400/60' : ''}`}
+              className={`inline-flex items-center justify-center rounded-md border transition-colors duration-150 cursor-pointer ${
+                isInline ? 'size-6' : 'size-8 rounded-lg'
+              } ${visual.badgeClass} ${pinnedIdx === idx ? 'border-line-strong text-ink' : ''}`}
             >
-              {visual.renderIcon(isInline ? 'w-3.5 h-3.5' : 'w-4 h-4')}
+              {visual.renderIcon(isInline ? 'size-3.5' : 'size-4')}
             </button>
 
             {isTooltipOpen && (
               <div
                 id={tooltipId}
                 role="tooltip"
-                className="absolute bottom-full right-0 mb-2 z-30 w-max max-w-[240px] rounded-lg bg-slate-950/95 border border-slate-700/90 px-3 py-2 shadow-xl shadow-black/60 pointer-events-none"
+                className="absolute bottom-full right-0 mb-2 z-30 w-max max-w-[240px] rounded-lg bg-ink text-surface px-3 py-2 shadow-lg pointer-events-none"
               >
                 <div className="flex items-center gap-1.5">
-                  <span className={`shrink-0 ${visual.accentClass}`}>
-                    {visual.renderIcon('w-3.5 h-3.5')}
+                  <span className="shrink-0 text-surface/80">
+                    {visual.renderIcon('size-3.5')}
                   </span>
-                  <span className="text-xs font-semibold text-slate-100 leading-tight">
+                  <span className="text-xs font-medium text-surface leading-tight">
                     {method.label}
                   </span>
                 </div>
                 {method.detail && (
-                  <p className="mt-1 text-[11px] text-slate-400 leading-snug whitespace-normal">
+                  <p className="mt-1 text-xs text-surface/75 leading-snug whitespace-normal">
                     {method.detail}
                   </p>
                 )}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-full right-3 -mt-px block w-2 h-2 rotate-45 bg-slate-950 border-r border-b border-slate-700/90"
-                />
               </div>
             )}
           </div>
@@ -257,9 +244,9 @@ export function HowToObtain({
   return (
     <div
       ref={containerRef}
-      className={`flex items-center justify-between gap-3 rounded-xl bg-slate-900/60 border border-slate-800 px-4 py-2.5 ${className}`}
+      className={`flex items-center justify-between gap-3 rounded-lg bg-canvas border border-line px-4 py-2.5 ${className}`}
     >
-      <span className="text-xs font-medium text-slate-400 shrink-0">{label}</span>
+      <span className="text-xs text-ink-2 shrink-0">{label}</span>
       {iconsEl}
     </div>
   );

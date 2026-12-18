@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 interface StatBarProps {
   label: string;
   value: number;
@@ -11,20 +9,20 @@ interface StatBarProps {
 
 const ACCENT_MAP = {
   cyan: {
-    bar: 'bg-slate-400',
-    text: 'text-slate-100',
+    bar: 'bg-ink-2',
+    text: 'text-ink',
   },
   emerald: {
-    bar: 'bg-amber-500',
-    text: 'text-amber-400',
+    bar: 'bg-pos',
+    text: 'text-ink',
   },
   amber: {
-    bar: 'bg-amber-500',
-    text: 'text-amber-400',
+    bar: 'bg-cobalt-solid',
+    text: 'text-cobalt',
   },
   rose: {
-    bar: 'bg-rose-500',
-    text: 'text-rose-400',
+    bar: 'bg-neg',
+    text: 'text-neg',
   },
 };
 
@@ -36,23 +34,21 @@ export function StatBar({
   accent = 'amber',
   compact = false,
 }: StatBarProps) {
-  const pct = Math.min(100, Math.max(0, maxValue > 0 ? (value / maxValue) * 100 : 0));
+  const ratio = Math.min(1, Math.max(0, maxValue > 0 ? value / maxValue : 0));
   const theme = ACCENT_MAP[accent];
 
   return (
-    <div className={compact ? 'space-y-1' : 'space-y-1.5'}>
-      <div className="flex items-center justify-between text-[11px]">
-        <span className="uppercase tracking-wider text-slate-400 font-medium">{label}</span>
-        <span className={`font-mono-stat font-semibold ${theme.text}`}>
+    <div className={compact ? 'space-y-1.5' : 'space-y-2'}>
+      <div className="flex items-baseline justify-between gap-3 text-xs">
+        <span className="text-ink-2">{label}</span>
+        <span className={`font-mono-stat font-medium ${theme.text}`}>
           {displayValue ?? value.toLocaleString('en-US')}
         </span>
       </div>
-      <div className="h-1 w-full overflow-hidden rounded-sm bg-slate-800">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: `${pct}%` }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className={`h-full rounded-sm ${theme.bar}`}
+      <div className="h-1 w-full overflow-hidden rounded-full bg-raised">
+        <div
+          className={`h-full w-full origin-left rounded-full transition-transform duration-300 ease-out-soft ${theme.bar}`}
+          style={{ transform: `scaleX(${ratio})` }}
         />
       </div>
     </div>

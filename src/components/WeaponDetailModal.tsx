@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Crosshair, Lock, ShieldAlert, Sparkles, X } from 'lucide-react';
+import { GitCompareArrows, Lock, Navigation, ShieldAlert, X } from 'lucide-react';
 import type { SpecializationSelection, StatMode, Weapon } from '../types/mw';
 import { formatNumber } from '../utils/calculations';
 import {
@@ -80,45 +80,46 @@ export function WeaponDetailModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--c-backdrop)] backdrop-blur-[2px] p-4"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.18 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="hud-panel w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-md p-4 sm:p-5 space-y-4"
+            className="bridge-panel w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl p-5 sm:p-6 space-y-5 shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
               <div className="flex items-start gap-4 min-w-0">
                 {weapon.imageUrl && (
                   <img
                     src={weapon.imageUrl}
                     alt={weapon.name}
-                    className="w-16 h-16 rounded-xl object-cover bg-slate-900 border border-slate-800 shrink-0"
+                    className="size-16 rounded-lg object-cover bg-raised border border-line shrink-0"
                   />
                 )}
-                <div className="space-y-1.5 min-w-0">
+                <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <CategoryBadge category={weapon.category} />
                     <RarityBadge rarity={weapon.rarity} />
-                    <span className="font-mono-stat text-[11px] text-slate-300 bg-slate-800 border border-slate-700 px-1.5 py-0.5 rounded">
-                      T{weapon.tier}
-                    </span>
+                    <span className="font-mono-stat text-xs text-ink-3">T{weapon.tier}</span>
                     {weapon.isLockedExclusive && (
-                      <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25">
-                        <Lock className="w-2.5 h-2.5" />
-                        Ship Locked
+                      <span className="inline-flex items-center gap-1 text-xs text-ink-3">
+                        <Lock className="size-3" strokeWidth={1.5} />
+                        Ship locked
                       </span>
                     )}
                   </div>
-                  <h2 className="text-xl font-semibold text-slate-100">{weapon.name}</h2>
-                  <p className="text-xs text-slate-400">
+                  <h2 className="text-xl font-semibold tracking-[-0.01em] text-ink leading-snug">
+                    {weapon.name}
+                  </h2>
+                  <p className="text-xs text-ink-3">
                     {weapon.nation}
-                    {weapon.marketPriceAC ? ` • ${formatNumber(weapon.marketPriceAC)} AC` : ''}
+                    {weapon.marketPriceAC ? ` · ${formatNumber(weapon.marketPriceAC)} AC` : ''}
                   </p>
                 </div>
               </div>
@@ -127,14 +128,14 @@ export function WeaponDetailModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 p-2 text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
+                className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-canvas text-ink-3 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="size-4" strokeWidth={1.5} />
               </button>
             </div>
 
             {/* Description */}
-            <p className="text-xs text-slate-300 leading-relaxed">{weapon.description}</p>
+            <p className="text-sm text-ink-2 leading-relaxed">{weapon.description}</p>
 
             {/* How to obtain */}
             <HowToObtain
@@ -147,24 +148,21 @@ export function WeaponDetailModal({
             {/* Tactical Flags */}
             <div className="flex flex-wrap gap-2">
               {weapon.stats[statMode].guided !== undefined && (
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-900/80 border border-slate-800 px-2.5 py-1 text-xs text-slate-300">
-                  <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                  Guidance: <strong>{weapon.stats[statMode].guided ? 'Yes' : 'No'}</strong>
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-raised border border-line px-3 py-1 text-xs text-ink-2">
+                  <Navigation className="size-3.5 text-ink-3" strokeWidth={1.5} />
+                  Guidance:{' '}
+                  <span className="font-medium text-ink">
+                    {weapon.stats[statMode].guided ? 'Yes' : 'No'}
+                  </span>
                 </span>
               )}
               {weapon.stats[statMode].susceptibleToCountermeasures !== undefined && (
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-900/80 border border-slate-800 px-2.5 py-1 text-xs text-slate-300">
-                  <ShieldAlert
-                    className={`w-3.5 h-3.5 ${
-                      weapon.stats[statMode].susceptibleToCountermeasures
-                        ? 'text-amber-400'
-                        : 'text-emerald-400'
-                    }`}
-                  />
-                  Flare Bait:{' '}
-                  <strong>
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-raised border border-line px-3 py-1 text-xs text-ink-2">
+                  <ShieldAlert className="size-3.5 text-ink-3" strokeWidth={1.5} />
+                  Flare bait:{' '}
+                  <span className="font-medium text-ink">
                     {weapon.stats[statMode].susceptibleToCountermeasures ? 'Yes' : 'Immune'}
-                  </strong>
+                  </span>
                 </span>
               )}
             </div>
@@ -172,18 +170,16 @@ export function WeaponDetailModal({
             {/* Sub-weapon / Multi-mode selector (e.g. SY-400, hybrid AA) */}
             {hasSubWeapons && weapon.subWeapons && (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] uppercase tracking-wider text-slate-400 mr-1">
-                  Weapon Mode:
-                </span>
+                <span className="text-xs text-ink-3 mr-1">Weapon mode</span>
                 {weapon.subWeapons.map((sw, idx) => (
                   <button
                     key={sw.label}
                     type="button"
                     onClick={() => setSelectedSubIdx(idx)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3 py-1 text-xs border transition-colors duration-150 cursor-pointer ${
                       selectedSubIdx === idx
-                        ? 'bg-sky-500/15 text-sky-200 border border-sky-500/35'
-                        : 'bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-slate-200'
+                        ? 'bg-cobalt-solid text-white border-cobalt-solid font-medium'
+                        : 'bg-surface text-ink-2 border-line hover:bg-raised hover:text-ink'
                     }`}
                   >
                     {sw.label}
@@ -193,28 +189,28 @@ export function WeaponDetailModal({
             )}
 
             {/* Base vs Max Stats Table */}
-            <div className="rounded-xl bg-slate-900/60 border border-slate-800 overflow-hidden">
+            <div className="rounded-xl bg-canvas border border-line overflow-hidden">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-800 bg-slate-900/90 text-[11px] uppercase tracking-wider text-slate-400">
-                    <th className="py-2.5 px-4">Statistic</th>
+                  <tr className="border-b border-line bg-raised/70 text-xs text-ink-3">
+                    <th className="py-2.5 px-4 font-medium">Statistic</th>
                     <th
-                      className={`py-2.5 px-4 text-right ${
-                        statMode === 'base' ? 'text-sky-300' : ''
+                      className={`py-2.5 px-4 text-right font-medium ${
+                        statMode === 'base' ? 'text-cobalt' : ''
                       }`}
                     >
                       Base
                     </th>
                     <th
-                      className={`py-2.5 px-4 text-right ${
-                        statMode === 'max' ? 'text-emerald-300' : ''
+                      className={`py-2.5 px-4 text-right font-medium ${
+                        statMode === 'max' ? 'text-cobalt' : ''
                       }`}
                     >
-                      Max Upgrade
+                      Max upgrade
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70">
+                <tbody className="divide-y divide-line bg-surface">
                   <StatRow
                     label="Damage / Hit"
                     base={formatNumber(activeStats!.base.damage)}
@@ -480,9 +476,9 @@ export function WeaponDetailModal({
               </table>
             </div>
 
-            {/* Weapon Specializations // Roles & Skills */}
+            {/* Weapon Specializations */}
             {specDef && (
-              <div className="pt-2 border-t border-slate-800">
+              <div className="pt-2 border-t border-line">
                 <SpecializationPanel
                   kind="weapon"
                   definition={specDef}
@@ -501,10 +497,10 @@ export function WeaponDetailModal({
                     onCompare(weapon.id);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-3.5 py-1.5 text-xs font-mono-stat uppercase text-amber-300 transition-colors cursor-pointer"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg bg-cobalt-solid px-4 text-[13px] font-medium text-white hover:bg-cobalt-hover transition-colors duration-150 cursor-pointer"
                 >
-                  <Crosshair className="w-3.5 h-3.5" />
-                  Compare Weapon
+                  <GitCompareArrows className="size-4" strokeWidth={1.5} />
+                  Compare weapon
                 </button>
               </div>
             )}
@@ -527,18 +523,18 @@ function StatRow({
   statMode: StatMode;
 }) {
   return (
-    <tr className="hover:bg-slate-800/40 transition-colors">
-      <td className="py-2.5 px-4 text-slate-300 font-medium">{label}</td>
+    <tr className="hover:bg-canvas/70 transition-colors">
+      <td className="py-2.5 px-4 text-[13px] text-ink-2">{label}</td>
       <td
-        className={`py-2.5 px-4 text-right font-mono-stat ${
-          statMode === 'base' ? 'text-sky-300 font-semibold' : 'text-slate-400'
+        className={`py-2.5 px-4 text-right font-mono-stat text-[13px] ${
+          statMode === 'base' ? 'text-ink font-medium' : 'text-ink-3'
         }`}
       >
         {base}
       </td>
       <td
-        className={`py-2.5 px-4 text-right font-mono-stat ${
-          statMode === 'max' ? 'text-emerald-300 font-semibold' : 'text-slate-400'
+        className={`py-2.5 px-4 text-right font-mono-stat text-[13px] ${
+          statMode === 'max' ? 'text-ink font-medium' : 'text-ink-3'
         }`}
       >
         {max}

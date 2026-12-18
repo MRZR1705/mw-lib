@@ -194,35 +194,35 @@ export function getRarityStyles(rarity: Rarity): {
   switch (rarity) {
     case 'Legendary':
       return {
-        badge: 'bg-purple-500/10 text-purple-200/90 border-purple-500/25',
-        dot: 'bg-purple-400',
-        border: 'border-purple-500/20',
-        text: 'text-purple-300',
+        badge: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25',
+        dot: 'bg-purple-600 dark:bg-purple-400',
+        border: 'border-purple-500/25',
+        text: 'text-purple-700 dark:text-purple-300',
         glow: '',
       };
     case 'Epic':
       return {
-        badge: 'bg-amber-500/10 text-amber-200/90 border-amber-500/25',
-        dot: 'bg-amber-400',
-        border: 'border-amber-500/20',
-        text: 'text-amber-300',
+        badge: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25',
+        dot: 'bg-amber-600 dark:bg-amber-400',
+        border: 'border-amber-500/25',
+        text: 'text-amber-700 dark:text-amber-300',
         glow: '',
       };
     case 'Rare':
       return {
-        badge: 'bg-sky-500/10 text-sky-200/90 border-sky-500/25',
-        dot: 'bg-sky-400',
-        border: 'border-sky-500/20',
-        text: 'text-sky-300',
+        badge: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25',
+        dot: 'bg-sky-600 dark:bg-sky-400',
+        border: 'border-sky-500/25',
+        text: 'text-sky-700 dark:text-sky-300',
         glow: '',
       };
     case 'Common':
     default:
       return {
-        badge: 'bg-slate-700/40 text-slate-300 border-slate-600/40',
-        dot: 'bg-slate-400',
-        border: 'border-slate-700/50',
-        text: 'text-slate-300',
+        badge: 'bg-raised text-ink-2 border-line',
+        dot: 'bg-ink-3',
+        border: 'border-line',
+        text: 'text-ink-2',
         glow: '',
       };
   }

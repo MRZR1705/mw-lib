@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Calculator, Coins, Percent, TrendingUp } from 'lucide-react';
 import { formatNumber } from '../utils/calculations';
 
 const MARKET_TAX_RATE = 0.2;
@@ -39,19 +37,20 @@ export function MarketTaxView() {
   const targetNet = targetSellPrice - targetTax;
 
   return (
-    <div className="space-y-4">
-      {/* Compact Presets Bar (No decorative hero banner) */}
-      <div className="hud-panel rounded-md p-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-mono-stat uppercase text-slate-300">
-          <Coins className="w-4 h-4 text-amber-500" />
-          <span>Market Tax Rate:</span>
-          <strong className="text-amber-400">20.0%</strong>
+    <div className="space-y-6">
+      {/* Header + Presets */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-line pb-5">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">
+            Artcoin market tax
+          </h2>
+          <p className="mt-1 text-sm text-ink-2">
+            20% flat listing fee applied to all Artcoin market sales
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1">
-          <span className="text-[10px] font-mono-stat uppercase tracking-wider text-slate-500 mr-1">
-            Presets:
-          </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-xs text-ink-3 mr-1">Reference prices</span>
           {PRESETS.map((p) => (
             <button
               key={p.label}
@@ -60,40 +59,30 @@ export function MarketTaxView() {
                 setSellPrice(String(p.price));
                 setBuyPrice(String(p.price));
               }}
-              className="rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2 py-0.5 text-[11px] font-mono-stat text-slate-300 hover:text-amber-400 transition-colors cursor-pointer"
+              className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
             >
-              {p.label} ({formatNumber(p.price)})
+              {p.label}{' '}
+              <span className="font-mono-stat text-ink-3">{formatNumber(p.price)}</span>
             </button>
           ))}
         </div>
       </div>
 
       {/* Two Calculators Side-by-Side */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: Net Artcoin Received */}
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.16 }}
-          className="hud-panel rounded-md p-4 space-y-4"
-        >
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-            <div className="flex items-center gap-2">
-              <Percent className="w-3.5 h-3.5 text-amber-500" />
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-200">
-                Net Sale Proceeds (20% Tax)
-              </h3>
-            </div>
-            <span className="font-mono-stat text-[10px] text-slate-500">TAX: 20.0%</span>
+        <section className="bridge-panel rounded-xl p-6 space-y-5">
+          <div className="flex items-baseline justify-between border-b border-line pb-3">
+            <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
+              Net sale proceeds
+            </h3>
+            <span className="font-mono-stat text-xs text-ink-3">20% fee</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label
-                htmlFor="sell-price-input"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-400"
-              >
-                Listing / Sell Price (AC)
+              <label htmlFor="sell-price-input" className="block text-xs text-ink-2">
+                Listing price (AC)
               </label>
               <input
                 id="sell-price-input"
@@ -101,16 +90,13 @@ export function MarketTaxView() {
                 min={0}
                 value={sellPrice}
                 onChange={(e) => setSellPrice(e.target.value)}
-                className="w-full rounded-lg bg-slate-950/90 border border-slate-700 px-3.5 py-2.5 font-mono-stat text-base font-bold text-slate-100 focus:outline-none focus:border-cyan-400"
+                className="h-11 w-full rounded-lg border border-line bg-canvas px-3.5 font-mono-stat text-base font-medium text-ink focus:bg-surface focus:outline-none focus:border-cobalt transition-colors duration-150"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label
-                htmlFor="cost-basis-input"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-400"
-              >
-                Original Buy Price (Optional)
+              <label htmlFor="cost-basis-input" className="block text-xs text-ink-2">
+                Original buy price (optional)
               </label>
               <input
                 id="cost-basis-input"
@@ -118,44 +104,34 @@ export function MarketTaxView() {
                 min={0}
                 value={costBasis}
                 onChange={(e) => setCostBasis(e.target.value)}
-                className="w-full rounded-lg bg-slate-950/90 border border-slate-700 px-3.5 py-2.5 font-mono-stat text-base font-bold text-slate-100 focus:outline-none focus:border-cyan-400"
+                className="h-11 w-full rounded-lg border border-line bg-canvas px-3.5 font-mono-stat text-base font-medium text-ink focus:bg-surface focus:outline-none focus:border-cobalt transition-colors duration-150"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <div className="rounded-xl bg-slate-900/75 border border-slate-800 p-4">
-              <div className="text-[11px] text-slate-400">
-                Market Fee (20%)
-              </div>
-              <div className="mt-1 font-mono-stat text-xl font-bold text-rose-300">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-line pt-5">
+            <div>
+              <div className="text-xs text-ink-3">Market fee (20%)</div>
+              <div className="mt-1.5 font-mono-stat text-xl font-semibold text-neg">
                 −{formatNumber(taxAmount)} AC
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-900/75 border border-sky-500/25 p-4">
-              <div className="text-[11px] text-sky-300/80">
-                Net Received
-              </div>
-              <div className="mt-1 font-mono-stat text-xl font-bold text-sky-300">
+            <div>
+              <div className="text-xs text-ink-3">Net received</div>
+              <div className="mt-1.5 font-mono-stat text-xl font-semibold text-cobalt">
                 {formatNumber(netReceived)} AC
               </div>
             </div>
 
-            <div
-              className={`rounded-xl border p-4 bg-slate-900/75 ${
-                netProfit >= 0
-                  ? 'border-emerald-500/25'
-                  : 'border-rose-500/25'
-              }`}
-            >
-              <div className="text-[11px] text-slate-400">
-                Net Profit ({roiPct >= 0 ? '+' : ''}
+            <div>
+              <div className="text-xs text-ink-3">
+                Net profit ({roiPct >= 0 ? '+' : ''}
                 {roiPct.toFixed(1)}%)
               </div>
               <div
-                className={`mt-1 font-mono-stat text-xl font-bold ${
-                  netProfit >= 0 ? 'text-emerald-300' : 'text-rose-300'
+                className={`mt-1.5 font-mono-stat text-xl font-semibold ${
+                  netProfit >= 0 ? 'text-pos' : 'text-neg'
                 }`}
               >
                 {netProfit >= 0 ? '+' : ''}
@@ -163,32 +139,21 @@ export function MarketTaxView() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </section>
 
         {/* Right: Break-Even & Target Price */}
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.16, delay: 0.04 }}
-          className="hud-panel rounded-md p-4 space-y-4"
-        >
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-            <div className="flex items-center gap-2">
-              <Calculator className="w-3.5 h-3.5 text-amber-500" />
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-200">
-                Break-Even &amp; Target Sell Price
-              </h3>
-            </div>
-            <span className="font-mono-stat text-[10px] text-slate-500">÷ 0.80 FORMULA</span>
+        <section className="bridge-panel rounded-xl p-6 space-y-5">
+          <div className="flex items-baseline justify-between border-b border-line pb-3">
+            <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
+              Break-even &amp; target price
+            </h3>
+            <span className="font-mono-stat text-xs text-ink-3">÷ 0.80</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label
-                htmlFor="buy-price-input"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-400"
-              >
-                Buy Price / Capital (AC)
+              <label htmlFor="buy-price-input" className="block text-xs text-ink-2">
+                Buy price / capital (AC)
               </label>
               <input
                 id="buy-price-input"
@@ -196,16 +161,13 @@ export function MarketTaxView() {
                 min={0}
                 value={buyPrice}
                 onChange={(e) => setBuyPrice(e.target.value)}
-                className="w-full rounded-lg bg-slate-950/90 border border-slate-700 px-3.5 py-2.5 font-mono-stat text-base font-bold text-slate-100 focus:outline-none focus:border-emerald-400"
+                className="h-11 w-full rounded-lg border border-line bg-canvas px-3.5 font-mono-stat text-base font-medium text-ink focus:bg-surface focus:outline-none focus:border-cobalt transition-colors duration-150"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label
-                htmlFor="desired-profit-input"
-                className="block text-xs font-medium uppercase tracking-wider text-slate-400"
-              >
-                Desired Net Profit (AC)
+              <label htmlFor="desired-profit-input" className="block text-xs text-ink-2">
+                Desired net profit (AC)
               </label>
               <input
                 id="desired-profit-input"
@@ -213,38 +175,33 @@ export function MarketTaxView() {
                 min={0}
                 value={desiredProfit}
                 onChange={(e) => setDesiredProfit(e.target.value)}
-                className="w-full rounded-lg bg-slate-950/90 border border-slate-700 px-3.5 py-2.5 font-mono-stat text-base font-bold text-slate-100 focus:outline-none focus:border-emerald-400"
+                className="h-11 w-full rounded-lg border border-line bg-canvas px-3.5 font-mono-stat text-base font-medium text-ink focus:bg-surface focus:outline-none focus:border-cobalt transition-colors duration-150"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <div className="rounded-xl bg-amber-950/25 border border-amber-500/30 p-4">
-              <div className="text-[10px] uppercase tracking-wider text-amber-300/80">
-                Minimum Break-Even Price
-              </div>
-              <div className="mt-1 font-mono-stat text-2xl font-bold text-amber-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-line pt-5">
+            <div className="rounded-lg bg-canvas border border-line p-4">
+              <div className="text-xs text-ink-3">Minimum break-even</div>
+              <div className="mt-1.5 font-mono-stat text-2xl font-semibold text-ink">
                 {formatNumber(breakEvenPrice)} AC
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono-stat">
+              <div className="mt-1 text-xs font-mono-stat text-ink-3">
                 +25.0% markup over buy price
               </div>
             </div>
 
-            <div className="rounded-xl bg-emerald-950/25 border border-emerald-500/35 p-4">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-emerald-300/90">
-                <TrendingUp className="w-3.5 h-3.5" />
-                Target Listing Price
-              </div>
-              <div className="mt-1 font-mono-stat text-2xl font-bold text-emerald-300">
+            <div className="rounded-lg bg-canvas border border-cobalt-border p-4">
+              <div className="text-xs text-ink-3">Target listing price</div>
+              <div className="mt-1.5 font-mono-stat text-2xl font-semibold text-cobalt">
                 {formatNumber(targetSellPrice)} AC
               </div>
-              <div className="mt-1 text-[11px] text-slate-400 font-mono-stat">
-                Net: {formatNumber(targetNet)} AC (Tax: {formatNumber(targetTax)})
+              <div className="mt-1 text-xs font-mono-stat text-ink-3">
+                Net {formatNumber(targetNet)} AC · fee {formatNumber(targetTax)} AC
               </div>
             </div>
           </div>
-        </motion.div>
+        </section>
       </div>
     </div>
   );

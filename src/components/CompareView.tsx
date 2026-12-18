@@ -555,61 +555,70 @@ export function CompareView({
 
   return (
     <div className="space-y-6">
-      {/* Mode & Entity Selectors */}
-      <div className="hud-panel rounded-md p-3 space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="inline-flex rounded-md bg-slate-950 p-0.5 border border-slate-800 self-start">
-            <button
-              type="button"
-              onClick={() => setCompareType('ships')}
-              className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
-                compareType === 'ships'
-                  ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-            >
-              <Anchor className="w-3.5 h-3.5" />
-              Compare Ships
-            </button>
-            <button
-              type="button"
-              onClick={() => setCompareType('weapons')}
-              className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
-                compareType === 'weapons'
-                  ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-            >
-              <Crosshair className="w-3.5 h-3.5" />
-              Compare Weapons
-            </button>
+      {/* Header & Mode Controls */}
+      <div className="flex flex-col gap-5 border-b border-line pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">
+              Side-by-side comparison
+            </h2>
+            <p className="mt-1 text-sm text-ink-2">
+              Head-to-head telemetry in {statMode === 'max' ? 'max-level' : 'base'} configuration
+            </p>
           </div>
 
-          <button
-            type="button"
-            onClick={handleSwap}
-            className="inline-flex items-center gap-1.5 rounded-md bg-slate-950 hover:bg-slate-800 border border-slate-800 px-3 py-1.5 text-xs font-mono-stat uppercase text-slate-300 transition-colors self-start sm:self-auto cursor-pointer"
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-amber-400" />
-            Swap A / B
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex h-9 items-center rounded-lg border border-line bg-raised p-0.5">
+              <button
+                type="button"
+                onClick={() => setCompareType('ships')}
+                className={`flex h-full items-center gap-2 rounded-md px-3 text-[13px] transition-colors duration-150 cursor-pointer ${
+                  compareType === 'ships'
+                    ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
+                    : 'text-ink-3 hover:text-ink-2'
+                }`}
+              >
+                <Anchor className="size-4" strokeWidth={1.5} />
+                Ships
+              </button>
+              <button
+                type="button"
+                onClick={() => setCompareType('weapons')}
+                className={`flex h-full items-center gap-2 rounded-md px-3 text-[13px] transition-colors duration-150 cursor-pointer ${
+                  compareType === 'weapons'
+                    ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
+                    : 'text-ink-3 hover:text-ink-2'
+                }`}
+              >
+                <Crosshair className="size-4" strokeWidth={1.5} />
+                Weapons
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleSwap}
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
+            >
+              <ArrowLeftRight className="size-4" strokeWidth={1.5} />
+              Swap A / B
+            </button>
+          </div>
         </div>
 
-        {/* Same-Category Lock Bar for Weapons */}
+        {/* Same-Category Bar for Weapons */}
         {compareType === 'weapons' && (
-          <div className="flex flex-wrap items-center gap-1 pt-2 border-t border-slate-800">
-            <span className="text-[10px] font-mono-stat uppercase tracking-wider text-slate-500 mr-1">
-              Category:
-            </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-ink-3 mr-1">Category</span>
             {WEAPON_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => handleCategoryChange(cat)}
-                className={`rounded-sm px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                className={`rounded-lg px-2.5 py-1 text-xs border transition-colors duration-150 cursor-pointer ${
                   weaponCategory === cat
-                    ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
-                    : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200'
+                    ? 'bg-cobalt-solid text-white border-cobalt-solid font-medium'
+                    : 'bg-surface text-ink-2 border-line hover:bg-raised hover:text-ink'
                 }`}
               >
                 {cat}
@@ -618,18 +627,19 @@ export function CompareView({
           </div>
         )}
 
-        {/* Unit A & Unit B Searchable Selector Cards */}
+        {/* Unit A & Unit B Selector Plates */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Unit A */}
-          <div className="rounded-xl bg-slate-950/75 border border-sky-500/30 p-3.5 space-y-2.5">
+          <div className="bridge-panel rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
-                Unit Alpha (A)
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-ink">
+                <span aria-hidden="true" className="size-2 rounded-full bg-cobalt-solid" />
+                Unit A
               </span>
               {compareType === 'ships' ? (
                 <RarityBadge rarity={shipA.rarity} />
               ) : (
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <CategoryBadge category={weaponA.category} />
                   <RarityBadge rarity={weaponA.rarity} />
                 </div>
@@ -639,28 +649,30 @@ export function CompareView({
             <button
               type="button"
               onClick={() => openPicker(compareType === 'ships' ? 'shipA' : 'weaponA')}
-              className="w-full flex items-center justify-between gap-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-2 text-left transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between gap-3 rounded-lg bg-canvas hover:bg-raised border border-line px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
                 {(compareType === 'ships' ? shipA.imageUrl : weaponA.imageUrl) && (
                   <img
                     src={compareType === 'ships' ? shipA.imageUrl : weaponA.imageUrl}
                     alt={labelA}
-                    className="w-12 h-9 rounded object-cover bg-slate-950 border border-slate-800 shrink-0"
+                    className="w-14 h-10 rounded-md object-cover bg-surface border border-line shrink-0"
                   />
                 )}
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-slate-100 truncate">{labelA}</div>
-                  <div className="text-[11px] text-slate-400 truncate">
+                  <div className="text-base font-semibold tracking-[-0.01em] text-ink truncate leading-snug">
+                    {labelA}
+                  </div>
+                  <div className="font-mono-stat text-xs text-ink-3 truncate">
                     {compareType === 'ships'
-                      ? `T${shipA.tier} • ${shipA.shipClass} • ${shipA.nation}`
-                      : `T${weaponA.tier} • ${weaponA.category} • ${weaponA.nation}`}
+                      ? `T${shipA.tier} · ${shipA.shipClass} · ${shipA.nation}`
+                      : `T${weaponA.tier} · ${weaponA.category} · ${weaponA.nation}`}
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-1 text-xs text-sky-300 shrink-0">
-                <Search className="w-3.5 h-3.5" />
-                <span>Search</span>
+              <div className="flex items-center gap-1.5 text-xs text-ink-2 shrink-0">
+                <Search className="size-4 text-ink-3" strokeWidth={1.5} />
+                <span className="hidden sm:inline">Change</span>
               </div>
             </button>
 
@@ -668,29 +680,27 @@ export function CompareView({
               <button
                 type="button"
                 onClick={() => setShowSpecA((prev) => !prev)}
-                className={`w-full flex items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-xs font-mono-stat uppercase transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs transition-colors duration-150 cursor-pointer ${
                   showSpecA || weaponSpecA.skills.length > 0
-                    ? 'bg-sky-500/15 text-sky-300 border-sky-500/40'
-                    : 'bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-600'
+                    ? 'bg-cobalt-soft text-cobalt border-cobalt-border font-medium'
+                    : 'bg-canvas text-ink-2 border-line hover:bg-raised hover:text-ink'
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5" />
+                  <Award className="size-3.5" strokeWidth={1.5} />
                   Specialization
                   {isEliteActive(weaponSpecDefA, weaponSpecA) && (
-                    <span className="rounded-sm bg-amber-500/20 border border-amber-500/40 px-1 py-0.2 text-[10px] text-amber-300">
-                      ELITE
-                    </span>
+                    <span className="font-mono-stat text-[11px] text-cobalt">· Elite</span>
                   )}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px]">
+                <span className="inline-flex items-center gap-1.5 font-mono-stat text-xs">
                   <span>
                     {weaponSpecA.skills.length}/{getMaxActiveSkills(weaponSpecDefA)}
                   </span>
                   {showSpecA ? (
-                    <ChevronUp className="w-3.5 h-3.5" />
+                    <ChevronUp className="size-3.5" strokeWidth={1.5} />
                   ) : (
-                    <ChevronDown className="w-3.5 h-3.5" />
+                    <ChevronDown className="size-3.5" strokeWidth={1.5} />
                   )}
                 </span>
               </button>
@@ -698,15 +708,16 @@ export function CompareView({
           </div>
 
           {/* Unit B */}
-          <div className="rounded-xl bg-slate-950/75 border border-amber-500/30 p-3.5 space-y-2.5">
+          <div className="bridge-panel rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                Unit Bravo (B)
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-ink">
+                <span aria-hidden="true" className="size-2 rounded-full bg-ink-2" />
+                Unit B
               </span>
               {compareType === 'ships' ? (
                 <RarityBadge rarity={shipB.rarity} />
               ) : (
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <CategoryBadge category={weaponB.category} />
                   <RarityBadge rarity={weaponB.rarity} />
                 </div>
@@ -716,28 +727,30 @@ export function CompareView({
             <button
               type="button"
               onClick={() => openPicker(compareType === 'ships' ? 'shipB' : 'weaponB')}
-              className="w-full flex items-center justify-between gap-3 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-2 text-left transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between gap-3 rounded-lg bg-canvas hover:bg-raised border border-line px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
                 {(compareType === 'ships' ? shipB.imageUrl : weaponB.imageUrl) && (
                   <img
                     src={compareType === 'ships' ? shipB.imageUrl : weaponB.imageUrl}
                     alt={labelB}
-                    className="w-12 h-9 rounded object-cover bg-slate-950 border border-slate-800 shrink-0"
+                    className="w-14 h-10 rounded-md object-cover bg-surface border border-line shrink-0"
                   />
                 )}
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-slate-100 truncate">{labelB}</div>
-                  <div className="text-[11px] text-slate-400 truncate">
+                  <div className="text-base font-semibold tracking-[-0.01em] text-ink truncate leading-snug">
+                    {labelB}
+                  </div>
+                  <div className="font-mono-stat text-xs text-ink-3 truncate">
                     {compareType === 'ships'
-                      ? `T${shipB.tier} • ${shipB.shipClass} • ${shipB.nation}`
-                      : `T${weaponB.tier} • ${weaponB.category} • ${weaponB.nation}`}
+                      ? `T${shipB.tier} · ${shipB.shipClass} · ${shipB.nation}`
+                      : `T${weaponB.tier} · ${weaponB.category} · ${weaponB.nation}`}
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-1 text-xs text-amber-300 shrink-0">
-                <Search className="w-3.5 h-3.5" />
-                <span>Search</span>
+              <div className="flex items-center gap-1.5 text-xs text-ink-2 shrink-0">
+                <Search className="size-4 text-ink-3" strokeWidth={1.5} />
+                <span className="hidden sm:inline">Change</span>
               </div>
             </button>
 
@@ -745,29 +758,27 @@ export function CompareView({
               <button
                 type="button"
                 onClick={() => setShowSpecB((prev) => !prev)}
-                className={`w-full flex items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-xs font-mono-stat uppercase transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs transition-colors duration-150 cursor-pointer ${
                   showSpecB || weaponSpecB.skills.length > 0
-                    ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-                    : 'bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-600'
+                    ? 'bg-raised text-ink border-line-strong font-medium'
+                    : 'bg-canvas text-ink-2 border-line hover:bg-raised hover:text-ink'
                 }`}
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5" />
+                  <Award className="size-3.5" strokeWidth={1.5} />
                   Specialization
                   {isEliteActive(weaponSpecDefB, weaponSpecB) && (
-                    <span className="rounded-sm bg-amber-500/20 border border-amber-500/40 px-1 py-0.2 text-[10px] text-amber-300">
-                      ELITE
-                    </span>
+                    <span className="font-mono-stat text-[11px] text-cobalt">· Elite</span>
                   )}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px]">
+                <span className="inline-flex items-center gap-1.5 font-mono-stat text-xs">
                   <span>
                     {weaponSpecB.skills.length}/{getMaxActiveSkills(weaponSpecDefB)}
                   </span>
                   {showSpecB ? (
-                    <ChevronUp className="w-3.5 h-3.5" />
+                    <ChevronUp className="size-3.5" strokeWidth={1.5} />
                   ) : (
-                    <ChevronDown className="w-3.5 h-3.5" />
+                    <ChevronDown className="size-3.5" strokeWidth={1.5} />
                   )}
                 </span>
               </button>
@@ -777,17 +788,18 @@ export function CompareView({
 
         {/* Collapsible Missile Specialization Panels (A & B) */}
         {isMissileCompare && (showSpecA || showSpecB) && (
-          <div className="space-y-3 pt-2 border-t border-slate-800">
+          <div className="space-y-4 pt-2">
             {showSpecA && weaponSpecDefA && (
-              <div className="rounded-xl bg-slate-950/75 border border-sky-500/30 p-3.5 space-y-2">
+              <div className="bridge-panel rounded-xl p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
-                    Unit Alpha (A) — {weaponA.name}
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-ink">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-cobalt-solid" />
+                    Unit A — {weaponA.name}
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowSpecA(false)}
-                    className="text-[11px] font-mono-stat uppercase text-slate-400 hover:text-slate-200 cursor-pointer"
+                    className="text-xs text-ink-3 hover:text-ink cursor-pointer"
                   >
                     Hide
                   </button>
@@ -803,15 +815,16 @@ export function CompareView({
             )}
 
             {showSpecB && weaponSpecDefB && (
-              <div className="rounded-xl bg-slate-950/75 border border-amber-500/30 p-3.5 space-y-2">
+              <div className="bridge-panel rounded-xl p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                    Unit Bravo (B) — {weaponB.name}
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-ink">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-ink-2" />
+                    Unit B — {weaponB.name}
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowSpecB(false)}
-                    className="text-[11px] font-mono-stat uppercase text-slate-400 hover:text-slate-200 cursor-pointer"
+                    className="text-xs text-ink-3 hover:text-ink cursor-pointer"
                   >
                     Hide
                   </button>
@@ -829,27 +842,26 @@ export function CompareView({
         )}
       </div>
 
-      {/* Radar Chart + Complete Side-by-Side Stat Table */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Radar Chart */}
-        <div className="lg:col-span-5 hud-panel rounded-md p-4 flex flex-col justify-between">
+      {/* Radar Chart (Sticky Left) + Complete Side-by-Side Stat Table (Right) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-5 lg:sticky lg:top-20 bridge-panel rounded-xl p-5 flex flex-col justify-between">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              Tactical Radar Profile
+            <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
+              Performance profile
             </h3>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-ink-3 mt-0.5">
               Normalized 0–100 index relative to{' '}
-              {compareType === 'ships' ? 'all ships' : `${weaponCategory} peers`} ({statMode.toUpperCase()})
+              {compareType === 'ships' ? 'all ships' : `${weaponCategory} peers`} ({statMode})
             </p>
           </div>
 
-          <div className="h-72 w-full mt-2">
+          <div className="h-72 w-full mt-3">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart cx="50%" cy="50%" outerRadius="72%" data={activeRadar}>
-                <PolarGrid stroke="#1e293b" />
+                <PolarGrid stroke="var(--c-line)" />
                 <PolarAngleAxis
                   dataKey="metric"
-                  tick={{ fill: '#94a3b8', fontSize: 11, fontWeight: 600 }}
+                  tick={{ fill: 'var(--c-ink-2)', fontSize: 12, fontWeight: 500 }}
                 />
                 <PolarRadiusAxis
                   angle={30}
@@ -860,63 +872,64 @@ export function CompareView({
                 <Radar
                   name={labelA}
                   dataKey="A"
-                  stroke="#F59E0B"
-                  fill="#F59E0B"
-                  fillOpacity={0.22}
+                  stroke="var(--c-cobalt)"
+                  fill="var(--c-cobalt-solid)"
+                  fillOpacity={0.2}
                   strokeWidth={2}
                 />
                 <Radar
                   name={labelB}
                   dataKey="B"
-                  stroke="#94a3b8"
-                  fill="#94a3b8"
-                  fillOpacity={0.18}
+                  stroke="var(--c-ink-2)"
+                  fill="var(--c-ink-3)"
+                  fillOpacity={0.16}
                   strokeWidth={2}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#090D16',
-                    borderColor: '#1e293b',
-                    borderRadius: '6px',
+                    backgroundColor: 'var(--c-surface)',
+                    borderColor: 'var(--c-line-strong)',
+                    borderRadius: '8px',
                     fontSize: '12px',
+                    color: 'var(--c-ink)',
+                    boxShadow: 'var(--c-shadow-overlay)',
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
+                <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }} />
               </RadarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        {/* Complete Side-by-Side Stat Table */}
-        <div className="lg:col-span-7 hud-panel rounded-md p-4 overflow-x-auto">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-4">
-            Complete Head-to-Head Telemetry (A vs B)
+        <div className="lg:col-span-7 bridge-panel rounded-xl p-5 overflow-x-auto">
+          <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink mb-4">
+            Head-to-head specifications
           </h3>
 
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
-                <th className="py-2.5 pr-3">Metric</th>
-                <th className="py-2.5 px-3 text-right text-sky-300">
+              <tr className="border-b border-line text-xs text-ink-3">
+                <th className="py-2.5 pr-3 font-medium">Metric</th>
+                <th className="py-2.5 px-3 text-right font-medium text-cobalt">
                   <span>{labelA}</span>
                   {isMissileCompare && weaponSpecA.skills.length > 0 && (
-                    <span className="ml-1.5 inline-flex items-center rounded-sm bg-sky-500/15 border border-sky-500/35 px-1 py-0.5 text-[9px] font-mono-stat text-sky-300 align-middle">
-                      SPEC {weaponSpecA.skills.length}
+                    <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
+                      ({weaponSpecA.skills.length} skills)
                     </span>
                   )}
                 </th>
-                <th className="py-2.5 px-3 text-right text-amber-300">
+                <th className="py-2.5 px-3 text-right font-medium text-ink">
                   <span>{labelB}</span>
                   {isMissileCompare && weaponSpecB.skills.length > 0 && (
-                    <span className="ml-1.5 inline-flex items-center rounded-sm bg-amber-500/15 border border-amber-500/35 px-1 py-0.5 text-[9px] font-mono-stat text-amber-300 align-middle">
-                      SPEC {weaponSpecB.skills.length}
+                    <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
+                      ({weaponSpecB.skills.length} skills)
                     </span>
                   )}
                 </th>
-                <th className="py-2.5 pl-3 text-right">Delta (A − B)</th>
+                <th className="py-2.5 pl-3 text-right font-medium">Delta (A − B)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70 text-sm">
+            <tbody className="divide-y divide-line text-sm">
               {activeRows.map((row) => {
                 const diff = row.a - row.b;
                 const decimals = row.decimals ?? 0;
@@ -928,29 +941,21 @@ export function CompareView({
                 const sign = diff > 0 ? '+' : '';
 
                 return (
-                  <tr key={row.label} className="hover:bg-slate-900/50 transition-colors">
-                    <td className="py-2.5 pr-3 text-xs font-medium text-slate-300">
-                      {row.label}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono-stat text-xs sm:text-sm font-semibold text-slate-100">
+                  <tr key={row.label} className="hover:bg-canvas/70 transition-colors">
+                    <td className="py-2.5 pr-3 text-[13px] text-ink-2">{row.label}</td>
+                    <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] font-medium text-ink">
                       {fmtVal(row.a)}
                       {row.unit}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono-stat text-xs sm:text-sm font-semibold text-slate-300">
+                    <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] text-ink-2">
                       {fmtVal(row.b)}
                       {row.unit}
                     </td>
-                    <td className="py-2.5 pl-3 text-right font-mono-stat text-xs font-bold">
+                    <td className="py-2.5 pl-3 text-right font-mono-stat text-xs font-medium">
                       {isZero ? (
-                        <span className="text-slate-500">0{row.unit}</span>
+                        <span className="text-ink-3">0{row.unit}</span>
                       ) : (
-                        <span
-                          className={`inline-flex items-center rounded px-2 py-0.5 ${
-                            isABetter
-                              ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                              : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
-                          }`}
-                        >
+                        <span className={isABetter ? 'text-pos' : 'text-neg'}>
                           {sign}
                           {fmtVal(diff)}
                           {row.unit}
@@ -962,15 +967,15 @@ export function CompareView({
               })}
 
               {activeTextRows.map((tr) => (
-                <tr key={tr.label} className="hover:bg-slate-900/50 transition-colors">
-                  <td className="py-2.5 pr-3 text-xs font-medium text-slate-300">{tr.label}</td>
-                  <td className="py-2.5 px-3 text-right font-mono-stat text-xs font-semibold text-slate-100">
+                <tr key={tr.label} className="hover:bg-canvas/70 transition-colors">
+                  <td className="py-2.5 pr-3 text-[13px] text-ink-2">{tr.label}</td>
+                  <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] font-medium text-ink">
                     {tr.a}
                   </td>
-                  <td className="py-2.5 px-3 text-right font-mono-stat text-xs font-semibold text-slate-300">
+                  <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] text-ink-2">
                     {tr.b}
                   </td>
-                  <td className="py-2.5 pl-3 text-right text-xs text-slate-500">—</td>
+                  <td className="py-2.5 pl-3 text-right text-xs text-ink-3">—</td>
                 </tr>
               ))}
             </tbody>
@@ -981,7 +986,7 @@ export function CompareView({
       {/* Ship Picker Modal for Compare A / B */}
       <ShipPickerModal
         isOpen={pickerTarget === 'shipA' || pickerTarget === 'shipB'}
-        title={pickerTarget === 'shipA' ? 'Select Unit Alpha (Ship A)' : 'Select Unit Bravo (Ship B)'}
+        title={pickerTarget === 'shipA' ? 'Select ship A' : 'Select ship B'}
         currentShipId={pickerTarget === 'shipA' ? shipA.id : shipB.id}
         ships={SHIPS}
         statMode={statMode}

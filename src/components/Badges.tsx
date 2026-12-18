@@ -4,10 +4,8 @@ import { getRarityStyles } from '../utils/calculations';
 export function RarityBadge({ rarity }: { rarity: Rarity }) {
   const styles = getRarityStyles(rarity);
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[10px] font-mono-stat font-semibold uppercase tracking-wider border ${styles.badge}`}
-    >
-      <span className={`h-1.5 w-1.5 rounded-full ${styles.dot}`} />
+    <span className="inline-flex items-center gap-1.5 text-xs text-ink-2 whitespace-nowrap">
+      <span aria-hidden="true" className={`size-1.5 rounded-full ${styles.dot}`} />
       {rarity}
     </span>
   );
@@ -15,7 +13,7 @@ export function RarityBadge({ rarity }: { rarity: Rarity }) {
 
 export function CategoryBadge({ category }: { category: WeaponCategory }) {
   return (
-    <span className="inline-flex items-center rounded-sm px-1.5 py-0.5 text-[10px] font-mono-stat font-medium uppercase tracking-wider bg-slate-950 text-slate-300 border border-slate-800">
+    <span className="inline-flex items-center rounded border border-line bg-raised px-2 py-0.5 text-xs text-ink-2">
       {category}
     </span>
   );

@@ -1,38 +1,96 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* Night-watch CIC ramp: ink neutrals, one amber lamp for what matters */
-@theme {
-  --color-ink-0: #07080d;
-  --color-ink-1: #0b0d14;
-  --color-ink-2: #11141c;
-  --color-ink-3: #1a1e28;
-  --color-ink-4: #232836;
-  --color-fg: #eef0f5;
-  --color-fg-2: #a3a9b8;
-  --color-fg-3: #7a8296;
+/*
+ * Bridge Daylight (default light) & Night Watch Navy (dark)
+ * Maritime Cobalt accent, crisp hairlines, DM Sans + JetBrains Mono
+ */
+:root {
+  color-scheme: light;
+  --c-canvas: #f0f4f8;
+  --c-surface: #ffffff;
+  --c-raised: #e6edf5;
+  --c-raised-hover: #dbe5f0;
+  --c-ink: #0f172a;
+  --c-ink-2: #475569;
+  --c-ink-3: #64748b;
+  --c-line: rgba(15, 23, 42, 0.1);
+  --c-line-strong: rgba(15, 23, 42, 0.2);
+  --c-cobalt: #1d4ed8;
+  --c-cobalt-solid: #1d4ed8;
+  --c-cobalt-hover: #1e40af;
+  --c-cobalt-soft: rgba(29, 78, 216, 0.08);
+  --c-cobalt-border: rgba(29, 78, 216, 0.32);
+  --c-pos: #15803d;
+  --c-neg: #b91c1c;
+  --c-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --c-shadow-hover: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --c-shadow-overlay: 0 16px 40px rgba(15, 23, 42, 0.16);
+  --c-backdrop: rgba(15, 23, 42, 0.42);
+}
+
+.dark {
+  color-scheme: dark;
+  --c-canvas: #0b0f19;
+  --c-surface: #151c2e;
+  --c-raised: #1d263d;
+  --c-raised-hover: #25314d;
+  --c-ink: #edf2f7;
+  --c-ink-2: #9aa8bf;
+  --c-ink-3: #7183a0;
+  --c-line: rgba(237, 242, 247, 0.09);
+  --c-line-strong: rgba(237, 242, 247, 0.18);
+  --c-cobalt: #60a5fa;
+  --c-cobalt-solid: #2563eb;
+  --c-cobalt-hover: #1d4ed8;
+  --c-cobalt-soft: rgba(59, 130, 246, 0.14);
+  --c-cobalt-border: rgba(96, 165, 250, 0.36);
+  --c-pos: #4ade80;
+  --c-neg: #f87171;
+  --c-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --c-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --c-shadow-overlay: 0 20px 48px rgba(0, 0, 0, 0.55);
+  --c-backdrop: rgba(4, 7, 14, 0.72);
+}
+
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-raised-hover: var(--c-raised-hover);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-cobalt: var(--c-cobalt);
+  --color-cobalt-solid: var(--c-cobalt-solid);
+  --color-cobalt-hover: var(--c-cobalt-hover);
+  --color-cobalt-soft: var(--c-cobalt-soft);
+  --color-cobalt-border: var(--c-cobalt-border);
+  --color-pos: var(--c-pos);
+  --color-neg: var(--c-neg);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-feature-settings: 'cv11', 'ss01';
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
   }
 
   body {
-    background-color: var(--color-ink-1);
-    color: var(--color-fg);
+    background-color: var(--c-canvas);
+    color: var(--c-ink);
     min-height: 100vh;
   }
 
   ::selection {
-    background-color: rgb(245 158 11 / 0.3);
-    color: var(--color-fg);
+    background-color: var(--c-cobalt-soft);
+    color: var(--c-ink);
   }
 
   :focus-visible {
-    outline: 2px solid rgb(245 158 11 / 0.7);
+    outline: 2px solid var(--c-cobalt);
     outline-offset: 2px;
   }
 
@@ -42,19 +100,24 @@
   }
 }
 
-/* Matte CIC Tactical Panels — sharp 1px border, zero glow/gradients */
+/* Bridge Panel — crisp card surface with hairline border */
+.bridge-panel,
 .hud-panel {
-  background-color: rgba(15, 23, 42, 0.9);
-  border: 1px solid #1e293b;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-line);
+  box-shadow: var(--c-shadow-card);
 }
 
+.bridge-panel-hover,
 .hud-panel-hover {
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.bridge-panel-hover:hover,
 .hud-panel-hover:hover {
-  border-color: rgba(245, 158, 11, 0.45);
-  background-color: rgba(15, 23, 42, 0.98);
+  border-color: var(--c-line-strong);
+  box-shadow: var(--c-shadow-hover);
 }
 
 /* Minimal scrollbar */
@@ -64,14 +127,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-ink-1);
+  background: var(--c-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-ink-3);
+  background: var(--c-raised-hover);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-4);
+  background: var(--c-ink-3);
 }

@@ -10,8 +10,9 @@ import {
   GitCompareArrows,
   ListFilter,
   Lock,
+  PanelLeftClose,
+  PanelLeftOpen,
   RotateCcw,
-  Search,
   Wrench,
   X,
 } from 'lucide-react';
@@ -32,6 +33,8 @@ import { WeaponDetailModal } from './WeaponDetailModal';
 
 interface CatalogViewProps {
   statMode: StatMode;
+  externalSearch?: string;
+  onExternalSearchChange?: (value: string) => void;
   onOpenInBuilder: (shipId: string) => void;
   onCompareShip: (shipId: string) => void;
   onCompareWeapon: (weaponId: string) => void;
@@ -61,12 +64,16 @@ const RARITIES: Array<'All' | Rarity> = ['All', 'Common', 'Rare', 'Epic', 'Legen
 
 export function CatalogView({
   statMode,
+  externalSearch,
+  onExternalSearchChange,
   onOpenInBuilder,
   onCompareShip,
   onCompareWeapon,
 }: CatalogViewProps) {
   const [subTab, setSubTab] = useState<CatalogSubTab>('ships');
-  const [search, setSearch] = useState('');
+  const [internalSearch, setInternalSearch] = useState('');
+  const search = externalSearch !== undefined ? externalSearch : internalSearch;
+  const setSearch = onExternalSearchChange ?? setInternalSearch;
   const [rarityFilter, setRarityFilter] = useState<'All' | Rarity>('All');
   const [tierFilter, setTierFilter] = useState<'All' | Tier>(3);
   const [shipClassFilter, setShipClassFilter] = useState<'All' | ShipClass>('All');
@@ -225,9 +232,9 @@ export function CatalogView({
       {/* Sidebar header + reset */}
       <div className="flex h-8 items-center justify-between">
         <div className="flex items-baseline gap-2">
-          <span className="text-sm font-medium text-fg">Filters</span>
+          <span className="text-sm font-semibold text-ink">Filters</span>
           {activeFilterCount > 0 && (
-            <span className="font-mono-stat text-xs text-fg-3">{activeFilterCount} active</span>
+            <span className="font-mono-stat text-xs text-cobalt">{activeFilterCount} active</span>
           )}
         </div>
         <div className="flex items-center gap-1">
@@ -235,7 +242,7 @@ export function CatalogView({
             type="button"
             disabled={activeFilterCount === 0}
             onClick={handleResetFilters}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13px] text-fg-2 hover:bg-ink-3 hover:text-fg disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs text-ink-2 hover:bg-raised hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
           >
             <RotateCcw className="size-3.5" strokeWidth={1.5} />
             Reset
@@ -245,7 +252,7 @@ export function CatalogView({
               type="button"
               onClick={() => setMobileDrawerOpen(false)}
               aria-label="Close filters"
-              className="inline-flex size-8 items-center justify-center rounded-lg text-fg-3 hover:bg-ink-3 hover:text-fg transition-colors duration-150 cursor-pointer"
+              className="inline-flex size-8 items-center justify-center rounded-lg text-ink-3 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
             >
               <X className="size-4" strokeWidth={1.5} />
             </button>
@@ -259,7 +266,7 @@ export function CatalogView({
         open={openAccordions.tier}
         onToggle={() => toggleAccordion('tier')}
       >
-        <div className="grid grid-cols-4 gap-1 rounded-lg bg-ink-1 p-1">
+        <div className="grid grid-cols-4 gap-1 rounded-lg bg-canvas p-1 border border-line">
           {TIERS.map((t) => {
             const active = tierFilter === t;
             return (
@@ -271,10 +278,10 @@ export function CatalogView({
                   setTierFilter(t);
                   setVisibleLimit(24);
                 }}
-                className={`h-7 rounded text-[13px] font-mono-stat transition-colors duration-150 cursor-pointer ${
+                className={`h-7 rounded-md text-xs font-mono-stat transition-colors duration-150 cursor-pointer ${
                   active
-                    ? 'bg-ink-4 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                    : 'text-fg-3 hover:text-fg'
+                    ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
+                    : 'text-ink-3 hover:text-ink'
                 }`}
               >
                 {t === 'All' ? 'All' : `T${t}`}
@@ -304,7 +311,7 @@ export function CatalogView({
                 <span
                   aria-hidden="true"
                   className={`size-1.5 rounded-full ${
-                    r === 'All' ? 'bg-fg-3/40' : getRarityStyles(r).dot
+                    r === 'All' ? 'bg-ink-3/40' : getRarityStyles(r).dot
                   }`}
                 />
                 {r}
@@ -314,7 +321,7 @@ export function CatalogView({
         </div>
       </FilterSection>
 
-      {/* Class / category */}
+      {/* Class / Category */}
       <FilterSection
         label={subTab === 'ships' ? 'Class' : 'Category'}
         open={openAccordions.classCat}
@@ -351,141 +358,137 @@ export function CatalogView({
     </div>
   );
 
-  const toolbarButton =
-    'inline-flex h-9 items-center gap-2 rounded-lg border border-fg/8 px-3 text-[13px] transition-colors duration-150 cursor-pointer';
+  const activeCount = subTab === 'ships' ? filteredShips.length : filteredWeapons.length;
+  const controlClass =
+    'inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink shadow-[var(--c-shadow-card)] transition-colors duration-150 hover:border-line-strong cursor-pointer';
 
   return (
-    <div className="space-y-4">
-      {/* Toolbar: sub-tabs | search | sort | filters */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div
-          role="tablist"
-          aria-label="Catalog"
-          className="inline-flex h-9 items-center self-start shrink-0 rounded-lg border border-fg/8 bg-ink-2 p-0.5"
-        >
-          {(
-            [
-              { id: 'ships', label: 'Ships', count: SHIPS.length, Icon: Anchor },
-              { id: 'weapons', label: 'Weapons', count: WEAPONS.length, Icon: Crosshair },
-            ] as const
-          ).map(({ id, label, count, Icon }) => {
-            const active = subTab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setSubTab(id);
-                  setVisibleLimit(24);
-                }}
-                className={`flex h-full items-center gap-2 rounded-md px-3 text-[13px] transition-colors duration-150 cursor-pointer ${
-                  active
-                    ? 'bg-ink-4 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                    : 'text-fg-3 hover:text-fg-2'
-                }`}
-              >
-                <Icon className="size-4" strokeWidth={1.5} />
-                {label}
-                <span className="font-mono-stat text-xs text-fg-3">{count}</span>
-              </button>
-            );
-          })}
+    <div className="space-y-5">
+      {/* Compact Toolbar: Sub-tabs | Count | Sort | Collapsible Filter Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Desktop Collapsible Filter Toggle */}
+          <button
+            type="button"
+            onClick={() => setDesktopSidebarOpen((prev) => !prev)}
+            aria-pressed={desktopSidebarOpen}
+            className={`hidden lg:inline-flex ${controlClass}`}
+          >
+            {desktopSidebarOpen ? (
+              <PanelLeftClose className="size-4 text-ink-2" strokeWidth={1.5} />
+            ) : (
+              <PanelLeftOpen className="size-4 text-ink-2" strokeWidth={1.5} />
+            )}
+            <span>{desktopSidebarOpen ? 'Hide filters' : 'Filters'}</span>
+            {activeFilterCount > 0 && (
+              <span className="font-mono-stat text-xs font-medium text-cobalt">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+
+          {/* Mobile Drawer Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileDrawerOpen(true)}
+            className={`lg:hidden ${controlClass}`}
+          >
+            <ListFilter className="size-4 text-ink-2" strokeWidth={1.5} />
+            <span>Filters</span>
+            {activeFilterCount > 0 && (
+              <span className="font-mono-stat text-xs font-medium text-cobalt">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+
+          {/* Ships / Weapons Sub-tab */}
+          <div
+            role="tablist"
+            aria-label="Catalog"
+            className="inline-flex h-9 items-center rounded-lg border border-line bg-raised p-0.5"
+          >
+            {(
+              [
+                { id: 'ships', label: 'Ships', count: SHIPS.length, Icon: Anchor },
+                { id: 'weapons', label: 'Weapons', count: WEAPONS.length, Icon: Crosshair },
+              ] as const
+            ).map(({ id, label, count, Icon }) => {
+              const active = subTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setSubTab(id);
+                    setVisibleLimit(24);
+                  }}
+                  className={`flex h-full items-center gap-2 rounded-md px-3 text-[13px] transition-colors duration-150 cursor-pointer ${
+                    active
+                      ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
+                      : 'text-ink-3 hover:text-ink-2'
+                  }`}
+                >
+                  <Icon className="size-4" strokeWidth={1.5} />
+                  {label}
+                  <span className="font-mono-stat text-xs text-ink-3">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="hidden sm:inline text-xs text-ink-3 font-mono-stat">
+            {formatNumber(activeCount)} results
+          </span>
         </div>
 
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 justify-end">
-          <div className="relative flex-1 min-w-[180px] lg:max-w-sm">
-            <Search
-              className="size-4 text-fg-3 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              strokeWidth={1.5}
-            />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={subTab === 'ships' ? 'Search ships or hull codes' : 'Search weapons'}
-              aria-label={subTab === 'ships' ? 'Search ships' : 'Search weapons'}
-              className="h-9 w-full rounded-lg border border-fg/8 bg-ink-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-3 transition-colors duration-150 hover:border-fg/16 focus:outline-none focus:border-amber-500/60"
-            />
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <label className={`${toolbarButton} bg-ink-2 text-fg-3 hover:border-fg/16`}>
-              <span>Sort</span>
-              <select
-                value={sortKey}
-                onChange={(e) => setSortKey(e.target.value as SortKey)}
-                aria-label="Sort by"
-                className="bg-transparent text-[13px] text-fg focus:outline-none cursor-pointer"
-              >
-                <option value="dpm" className="bg-ink-2">
-                  DPM
-                </option>
-                <option value="burst" className="bg-ink-2">
-                  Burst
-                </option>
-                <option value="hp" className="bg-ink-2">
-                  {subTab === 'ships' ? 'HP' : 'Range'}
-                </option>
-                <option value="speed" className="bg-ink-2">
-                  {subTab === 'ships' ? 'Speed' : 'Velocity'}
-                </option>
-              </select>
-            </label>
-
-            <button
-              type="button"
-              onClick={() => setSortAsc((prev) => !prev)}
-              title={sortAsc ? 'Ascending' : 'Descending'}
-              aria-label={sortAsc ? 'Sorted ascending' : 'Sorted descending'}
-              className="inline-flex size-9 items-center justify-center rounded-lg border border-fg/8 bg-ink-2 text-fg-2 hover:border-fg/16 hover:text-fg transition-colors duration-150 cursor-pointer"
+        {/* Sort Controls */}
+        <div className="flex items-center gap-2">
+          <label className={controlClass}>
+            <span className="text-ink-3">Sort</span>
+            <select
+              value={sortKey}
+              onChange={(e) => setSortKey(e.target.value as SortKey)}
+              aria-label="Sort by"
+              className="bg-transparent text-[13px] font-medium text-ink focus:outline-none cursor-pointer"
             >
-              {sortAsc ? (
-                <ArrowUpNarrowWide className="size-4" strokeWidth={1.5} />
-              ) : (
-                <ArrowDownWideNarrow className="size-4" strokeWidth={1.5} />
-              )}
-            </button>
+              <option value="dpm" className="bg-surface text-ink">
+                DPM
+              </option>
+              <option value="burst" className="bg-surface text-ink">
+                Burst
+              </option>
+              <option value="hp" className="bg-surface text-ink">
+                {subTab === 'ships' ? 'HP' : 'Range'}
+              </option>
+              <option value="speed" className="bg-surface text-ink">
+                {subTab === 'ships' ? 'Speed' : 'Velocity'}
+              </option>
+            </select>
+          </label>
 
-            {/* Desktop sidebar toggle */}
-            <button
-              type="button"
-              onClick={() => setDesktopSidebarOpen((prev) => !prev)}
-              aria-pressed={desktopSidebarOpen}
-              className={`hidden lg:inline-flex ${toolbarButton} ${
-                desktopSidebarOpen
-                  ? 'bg-ink-3 text-fg border-fg/16'
-                  : 'bg-ink-2 text-fg-2 hover:border-fg/16 hover:text-fg'
-              }`}
-            >
-              <ListFilter className="size-4" strokeWidth={1.5} />
-              <span>Filters</span>
-              {activeFilterCount > 0 && (
-                <span className="font-mono-stat text-xs text-amber-400">{activeFilterCount}</span>
-              )}
-            </button>
-
-            {/* Mobile drawer trigger */}
-            <button
-              type="button"
-              onClick={() => setMobileDrawerOpen(true)}
-              className={`lg:hidden ${toolbarButton} bg-ink-2 text-fg-2 hover:border-fg/16 hover:text-fg`}
-            >
-              <ListFilter className="size-4" strokeWidth={1.5} />
-              <span>Filters</span>
-              {activeFilterCount > 0 && (
-                <span className="font-mono-stat text-xs text-amber-400">{activeFilterCount}</span>
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setSortAsc((prev) => !prev)}
+            title={sortAsc ? 'Ascending' : 'Descending'}
+            aria-label={sortAsc ? 'Sorted ascending' : 'Sorted descending'}
+            className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-surface text-ink-2 shadow-[var(--c-shadow-card)] hover:border-line-strong hover:text-ink transition-colors duration-150 cursor-pointer"
+          >
+            {sortAsc ? (
+              <ArrowUpNarrowWide className="size-4" strokeWidth={1.5} />
+            ) : (
+              <ArrowDownWideNarrow className="size-4" strokeWidth={1.5} />
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Sidebar (desktop) + results grid */}
+      {/* Main Layout: Collapsible Left Sidebar + Auto-Expanding Spacious Card Grid */}
       <div className="flex items-start gap-6">
         {desktopSidebarOpen && (
-          <aside className="hidden lg:block w-64 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-fg/8 bg-ink-2 p-4">
+          <aside className="hidden lg:block w-64 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto bridge-panel rounded-xl p-4">
             {renderFilterSidebarContent(false)}
           </aside>
         )}
@@ -498,10 +501,10 @@ export function CatalogView({
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className={`grid grid-cols-1 md:grid-cols-2 ${
-                  desktopSidebarOpen ? 'xl:grid-cols-3' : 'xl:grid-cols-4'
-                } gap-4`}
+                  desktopSidebarOpen ? 'xl:grid-cols-3' : 'lg:grid-cols-3 xl:grid-cols-4'
+                } gap-5`}
               >
                 {filteredShips.slice(0, visibleLimit).map(({ ship, stats, burst, dpm, antiAirDpm }) => (
                   <ShipCard
@@ -528,8 +531,11 @@ export function CatalogView({
                 {filteredShips.length === 0 && (
                   <EmptyResults
                     label="No ships match these filters"
-                    canReset={activeFilterCount > 0}
-                    onReset={handleResetFilters}
+                    canReset={activeFilterCount > 0 || search.length > 0}
+                    onReset={() => {
+                      handleResetFilters();
+                      setSearch('');
+                    }}
                   />
                 )}
               </motion.div>
@@ -539,10 +545,10 @@ export function CatalogView({
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className={`grid grid-cols-1 md:grid-cols-2 ${
-                  desktopSidebarOpen ? 'xl:grid-cols-3' : 'xl:grid-cols-4'
-                } gap-4`}
+                  desktopSidebarOpen ? 'xl:grid-cols-3' : 'lg:grid-cols-3 xl:grid-cols-4'
+                } gap-5`}
               >
                 {filteredWeapons.slice(0, visibleLimit).map((weapon) => (
                   <WeaponCard
@@ -564,8 +570,11 @@ export function CatalogView({
                 {filteredWeapons.length === 0 && (
                   <EmptyResults
                     label="No weapons match these filters"
-                    canReset={activeFilterCount > 0}
-                    onReset={handleResetFilters}
+                    canReset={activeFilterCount > 0 || search.length > 0}
+                    onReset={() => {
+                      handleResetFilters();
+                      setSearch('');
+                    }}
                   />
                 )}
               </motion.div>
@@ -581,17 +590,17 @@ export function CatalogView({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => setMobileDrawerOpen(false)}
-            className="fixed inset-0 z-50 lg:hidden bg-black/60 flex"
+            className="fixed inset-0 z-50 lg:hidden bg-[var(--c-backdrop)] backdrop-blur-[2px] flex"
           >
             <motion.aside
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-[280px] max-w-[85vw] h-full bg-ink-1 border-r border-fg/8 p-4 overflow-y-auto"
+              className="w-[280px] max-w-[85vw] h-full bg-surface border-r border-line p-4 overflow-y-auto shadow-2xl"
             >
               {renderFilterSidebarContent(true)}
             </motion.aside>
@@ -642,16 +651,16 @@ function FilterSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mt-4 border-t border-fg/8 pt-4">
+    <div className="mt-4 border-t border-line pt-4">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex h-8 w-full items-center justify-between rounded-lg text-[13px] font-medium text-fg-2 hover:text-fg transition-colors duration-150 cursor-pointer"
+        className="flex h-8 w-full items-center justify-between rounded-lg text-[13px] font-medium text-ink-2 hover:text-ink transition-colors duration-150 cursor-pointer"
       >
         <span>{label}</span>
         <ChevronDown
-          className={`size-4 text-fg-3 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+          className={`size-4 text-ink-3 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
           strokeWidth={1.5}
         />
       </button>
@@ -674,14 +683,14 @@ function FilterRow({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`flex h-8 w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-[13px] transition-colors duration-150 cursor-pointer ${
+      className={`flex h-8 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-[13px] transition-colors duration-150 cursor-pointer ${
         active
-          ? 'bg-ink-3 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-          : 'text-fg-2 hover:bg-ink-3/60 hover:text-fg'
+          ? 'bg-cobalt-soft text-cobalt font-medium'
+          : 'text-ink-2 hover:bg-raised hover:text-ink'
       }`}
     >
       {children}
-      {active && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-amber-500" />}
+      {active && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-cobalt-solid" />}
     </button>
   );
 }
@@ -694,10 +703,10 @@ function ShowMoreButton({ remaining, onClick }: { remaining: number; onClick: ()
       <button
         type="button"
         onClick={onClick}
-        className="inline-flex h-9 items-center gap-2 rounded-lg border border-fg/8 bg-ink-2 px-4 text-[13px] text-fg hover:border-fg/16 hover:bg-ink-3 transition-colors duration-150 cursor-pointer"
+        className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-5 text-sm text-ink shadow-[var(--c-shadow-card)] hover:border-line-strong hover:bg-raised transition-colors duration-150 cursor-pointer"
       >
         Show more
-        <span className="font-mono-stat text-xs text-fg-3">{formatNumber(remaining)} left</span>
+        <span className="font-mono-stat text-xs text-ink-3">{formatNumber(remaining)} left</span>
       </button>
     </div>
   );
@@ -713,13 +722,13 @@ function EmptyResults({
   onReset: () => void;
 }) {
   return (
-    <div className="col-span-full flex flex-col items-center gap-3 rounded-xl border border-dashed border-fg/12 px-6 py-16 text-center">
-      <p className="text-sm text-fg-2">{label}</p>
+    <div className="col-span-full flex flex-col items-center gap-3 rounded-xl border border-dashed border-line-strong bg-surface/60 px-6 py-16 text-center">
+      <p className="text-sm text-ink-2">{label}</p>
       {canReset && (
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-fg/8 bg-ink-2 px-3 text-[13px] text-fg hover:bg-ink-3 transition-colors duration-150 cursor-pointer"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 text-[13px] text-ink hover:bg-raised transition-colors duration-150 cursor-pointer"
         >
           <RotateCcw className="size-3.5" strokeWidth={1.5} />
           Reset filters
@@ -729,14 +738,13 @@ function EmptyResults({
   );
 }
 
-/** Thin relative meter. Animates with transform, never width. */
 function Meter({ value, max, accent = false }: { value: number; max: number; accent?: boolean }) {
   const ratio = Math.min(1, Math.max(0, max > 0 ? value / max : 0));
   return (
-    <div className="h-1 w-full overflow-hidden rounded-full bg-ink-3">
+    <div className="h-1 w-full overflow-hidden rounded-full bg-raised">
       <div
         className={`h-full w-full origin-left rounded-full transition-transform duration-300 ease-out-soft ${
-          accent ? 'bg-amber-500' : 'bg-fg-3'
+          accent ? 'bg-cobalt-solid' : 'bg-ink-2'
         }`}
         style={{ transform: `scaleX(${ratio})` }}
       />
@@ -756,10 +764,10 @@ function MeterRow({
   display: string;
 }) {
   return (
-    <div className="grid grid-cols-[88px_1fr_auto] items-center gap-3">
-      <span className="text-xs text-fg-3">{label}</span>
+    <div className="grid grid-cols-[80px_1fr_auto] items-center gap-3">
+      <span className="text-xs text-ink-3">{label}</span>
       <Meter value={value} max={max} />
-      <span className="font-mono-stat text-[13px] text-fg text-right min-w-[72px]">{display}</span>
+      <span className="font-mono-stat text-[13px] text-ink text-right min-w-[72px]">{display}</span>
     </div>
   );
 }
@@ -767,15 +775,15 @@ function MeterRow({
 function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <div className="text-xs text-fg-3">{label}</div>
-      <div className="mt-1 font-mono-stat text-[13px] text-fg">{value}</div>
+      <div className="text-xs text-ink-3">{label}</div>
+      <div className="mt-0.5 font-mono-stat text-[13px] font-medium text-ink">{value}</div>
     </div>
   );
 }
 
 function RarityLabel({ rarity }: { rarity: Rarity }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-fg-2 whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 text-xs text-ink-2 whitespace-nowrap">
       <span aria-hidden="true" className={`size-1.5 rounded-full ${getRarityStyles(rarity).dot}`} />
       {rarity}
     </span>
@@ -785,14 +793,14 @@ function RarityLabel({ rarity }: { rarity: Rarity }) {
 function CardImage({ src, alt }: { src?: string; alt: string }) {
   if (!src) return null;
   return (
-    <div className="h-36 overflow-hidden border-b border-fg/8 bg-ink-1">
+    <div className="h-44 overflow-hidden border-b border-line bg-raised">
       <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
     </div>
   );
 }
 
 const cardButton =
-  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-fg/8 bg-ink-3 px-2 text-[13px] text-fg-2 hover:bg-ink-4 hover:text-fg transition-colors duration-150 cursor-pointer';
+  'inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-canvas px-2.5 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer';
 
 function ShipCard({
   ship,
@@ -820,29 +828,32 @@ function ShipCard({
   onCompareShip: () => void;
 }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-fg/8 bg-ink-2 transition-colors duration-150 hover:border-fg/16">
+    <article className="bridge-panel bridge-panel-hover flex flex-col overflow-hidden rounded-xl">
       <CardImage src={ship.imageUrl} alt={ship.name} />
 
-      <div className="flex flex-1 flex-col p-4">
-        {/* Identity */}
+      <div className="flex flex-1 flex-col p-5">
+        {/* Hull code & rarity */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="font-mono-stat text-xs text-fg-2 whitespace-nowrap">
+            <span className="font-mono-stat text-xs text-ink-2 whitespace-nowrap">
               T{ship.tier} · {ship.hullCode}
             </span>
-            <span className="truncate text-xs text-fg-3">{ship.nation}</span>
+            <span className="truncate text-xs text-ink-3">{ship.nation}</span>
           </div>
           <RarityLabel rarity={ship.rarity} />
         </div>
 
+        {/* Title & source */}
         <div className="mt-2 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="truncate text-base font-medium text-fg">{ship.name}</h3>
-            <p className="mt-0.5 text-[13px] text-fg-3">{ship.shipClass}</p>
+            <h3 className="truncate text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+              {ship.name}
+            </h3>
+            <p className="mt-0.5 text-[13px] text-ink-3">{ship.shipClass}</p>
           </div>
           <div className="shrink-0 pt-0.5">
             {ship.marketPriceAC ? (
-              <span className="font-mono-stat text-xs text-fg-2 whitespace-nowrap">
+              <span className="font-mono-stat text-xs text-ink-2 whitespace-nowrap">
                 {formatNumber(ship.marketPriceAC)} AC
               </span>
             ) : (
@@ -856,12 +867,12 @@ function ShipCard({
           </div>
         </div>
 
-        <p className="mt-3 text-[13px] leading-5 text-fg-2 line-clamp-2">{ship.description}</p>
+        <p className="mt-2.5 text-[13px] leading-5 text-ink-2 line-clamp-2">{ship.description}</p>
 
-        {/* Key figure */}
-        <div className="mt-4">
-          <div className="text-xs text-fg-3">Stock DPM</div>
-          <div className="mt-1 font-mono-stat text-2xl leading-none font-medium text-amber-400">
+        {/* Focal Figure: Stock DPM */}
+        <div className="mt-4 border-t border-line pt-4">
+          <div className="text-xs text-ink-3">Stock DPM</div>
+          <div className="mt-1 font-mono-stat text-2xl leading-none font-semibold text-cobalt">
             {formatNumber(dpm)}
           </div>
           <div className="mt-3">
@@ -869,7 +880,7 @@ function ShipCard({
           </div>
         </div>
 
-        {/* Secondary stats */}
+        {/* Secondary Metrics */}
         <div className="mt-4 space-y-2">
           <MeterRow label="HP" value={stats.hp} max={maxHp} display={formatNumber(stats.hp)} />
           <MeterRow
@@ -880,31 +891,33 @@ function ShipCard({
           />
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-3.5">
           <Figure label="Stock burst" value={formatNumber(burst)} />
           <Figure label="AA DPM" value={formatNumber(antiAirDpm)} />
         </div>
 
-        {/* Hardpoints */}
-        <div className="mt-4">
-          <div className="text-xs text-fg-3">Hardpoints</div>
-          <div className="mt-2 flex flex-wrap gap-1">
+        {/* Calm Technical Hardpoints List (no busy pill badges) */}
+        <div className="mt-4 border-t border-line pt-3.5">
+          <div className="text-xs text-ink-3">Hardpoints</div>
+          <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
             {ship.slots.map((slot) => (
-              <span
+              <li
                 key={slot.id}
-                className="inline-flex h-6 items-center gap-1.5 rounded border border-fg/8 bg-ink-3 px-2 text-xs text-fg-2"
+                className="flex items-center gap-1.5 min-w-0 text-ink-2"
                 title={slot.locked ? 'Locked built-in weapon' : 'Customizable slot'}
               >
-                {slot.locked && <Lock className="size-3 text-fg-3" strokeWidth={1.5} />}
-                <span className="font-mono-stat text-fg">{slot.count}×</span>
-                <span>{slot.category}</span>
-              </span>
+                <span className="font-mono-stat font-medium text-ink shrink-0">{slot.count}×</span>
+                <span className="truncate">{slot.category}</span>
+                {slot.locked && (
+                  <Lock className="size-3 text-ink-3 shrink-0" strokeWidth={1.5} aria-label="Locked" />
+                )}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         {/* Actions */}
-        <div className="mt-auto grid grid-cols-3 gap-2 pt-4">
+        <div className="mt-auto grid grid-cols-3 gap-2 pt-5">
           <button type="button" onClick={onViewStats} className={cardButton}>
             <Eye className="size-3.5" strokeWidth={1.5} />
             Stats
@@ -941,26 +954,27 @@ function WeaponCard({
   const stats = weapon.stats[statMode];
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-fg/8 bg-ink-2 transition-colors duration-150 hover:border-fg/16">
+    <article className="bridge-panel bridge-panel-hover flex flex-col overflow-hidden rounded-xl">
       <CardImage src={weapon.imageUrl} alt={weapon.name} />
 
-      <div className="flex flex-1 flex-col p-4">
-        {/* Identity */}
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="font-mono-stat text-xs text-fg-2 whitespace-nowrap">
+            <span className="font-mono-stat text-xs text-ink-2 whitespace-nowrap">
               {weapon.category}
             </span>
-            <span className="truncate text-xs text-fg-3">{weapon.nation}</span>
+            <span className="truncate text-xs text-ink-3">{weapon.nation}</span>
           </div>
           <RarityLabel rarity={weapon.rarity} />
         </div>
 
         <div className="mt-2 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="truncate text-base font-medium text-fg">{weapon.name}</h3>
+            <h3 className="truncate text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+              {weapon.name}
+            </h3>
             {weapon.isLockedExclusive && (
-              <p className="mt-0.5 inline-flex items-center gap-1.5 text-[13px] text-fg-3">
+              <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-ink-3">
                 <Lock className="size-3" strokeWidth={1.5} />
                 Ship locked
               </p>
@@ -968,7 +982,7 @@ function WeaponCard({
           </div>
           <div className="shrink-0 pt-0.5">
             {weapon.marketPriceAC ? (
-              <span className="font-mono-stat text-xs text-fg-2 whitespace-nowrap">
+              <span className="font-mono-stat text-xs text-ink-2 whitespace-nowrap">
                 {formatNumber(weapon.marketPriceAC)} AC
               </span>
             ) : (
@@ -983,12 +997,12 @@ function WeaponCard({
           </div>
         </div>
 
-        <p className="mt-3 text-[13px] leading-5 text-fg-2 line-clamp-2">{weapon.description}</p>
+        <p className="mt-2.5 text-[13px] leading-5 text-ink-2 line-clamp-2">{weapon.description}</p>
 
-        {/* Key figure */}
-        <div className="mt-4">
-          <div className="text-xs text-fg-3">Sustained DPM</div>
-          <div className="mt-1 font-mono-stat text-2xl leading-none font-medium text-amber-400">
+        {/* Focal Figure: Sustained DPM */}
+        <div className="mt-4 border-t border-line pt-4">
+          <div className="text-xs text-ink-3">Sustained DPM</div>
+          <div className="mt-1 font-mono-stat text-2xl leading-none font-semibold text-cobalt">
             {formatNumber(stats.dpm)}
           </div>
           <div className="mt-3">
@@ -996,7 +1010,6 @@ function WeaponCard({
           </div>
         </div>
 
-        {/* Secondary stats */}
         <div className="mt-4">
           <MeterRow
             label={`Burst (${stats.projectilesPerSalvo}×)`}
@@ -1006,14 +1019,13 @@ function WeaponCard({
           />
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-3.5">
           <Figure label="Reload" value={`${stats.reload.toFixed(2)} s`} />
           <Figure label="Range" value={`${stats.range.toFixed(1)} km`} />
           <Figure label="Velocity" value={`${stats.projectileSpeed} kts`} />
         </div>
 
-        {/* Actions */}
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
           <button type="button" onClick={onViewStats} className={cardButton}>
             <Eye className="size-3.5" strokeWidth={1.5} />
             Stats
