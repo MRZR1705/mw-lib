@@ -5,7 +5,6 @@ import {
   Database,
   GitCompareArrows,
   Radar,
-  Sliders,
   Wrench,
 } from 'lucide-react';
 import { CatalogView } from './components/CatalogView';
@@ -46,10 +45,10 @@ function buildHashUrl(
 }
 
 const TABS: Array<{ id: MainTab; label: string; icon: React.ReactNode }> = [
-  { id: 'catalog', label: 'Database', icon: <Database className="w-3.5 h-3.5" /> },
-  { id: 'builder', label: 'Loadout & DPM', icon: <Wrench className="w-3.5 h-3.5" /> },
-  { id: 'compare', label: 'Compare', icon: <GitCompareArrows className="w-3.5 h-3.5" /> },
-  { id: 'market', label: 'Market Tax', icon: <Coins className="w-3.5 h-3.5" /> },
+  { id: 'catalog', label: 'Database', icon: <Database className="size-4" strokeWidth={1.5} /> },
+  { id: 'builder', label: 'Loadout & DPM', icon: <Wrench className="size-4" strokeWidth={1.5} /> },
+  { id: 'compare', label: 'Compare', icon: <GitCompareArrows className="size-4" strokeWidth={1.5} /> },
+  { id: 'market', label: 'Market tax', icon: <Coins className="size-4" strokeWidth={1.5} /> },
 ];
 
 export function App() {
@@ -231,73 +230,62 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090D16] text-slate-100">
-      {/* Compact CIC Command Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#090D16]/95">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-5 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-900 border border-slate-800 text-amber-500">
-                <Radar className="w-4 h-4" />
-              </div>
-              <div className="flex items-baseline gap-2">
-                <h1 className="text-sm font-bold tracking-wider uppercase text-slate-100">
-                  MW // CIC
-                </h1>
-                <span className="hidden sm:inline-block font-mono-stat text-[10px] text-slate-500 uppercase">
-                  NAVAL TELEMETRY DB
-                </span>
-              </div>
-            </div>
-
-            <div className="md:hidden">
-              <StatModeToggle statMode={statMode} onChange={setStatMode} />
-            </div>
+    <div className="min-h-screen flex flex-col bg-ink-1 text-fg">
+      <header className="sticky top-0 z-30 border-b border-fg/8 bg-ink-0">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-x-8">
+          <div className="order-1 flex h-14 items-center gap-3">
+            <Radar className="size-[18px] text-amber-500" strokeWidth={1.5} aria-hidden="true" />
+            <h1 className="text-[15px] font-medium leading-none text-fg">MW Command Hub</h1>
+            <span className="hidden xl:inline text-[13px] leading-none text-fg-3">
+              Ship & weapon database
+            </span>
           </div>
 
-          <div className="flex items-center justify-between md:justify-end gap-2.5 overflow-x-auto">
-            <nav
-              aria-label="Primary Navigation"
-              className="inline-flex items-center gap-1 rounded-md bg-slate-900 p-0.5 border border-slate-800"
-            >
-              {TABS.map((tab) => {
-                const isActive = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      if (tab.id !== activeTab) navigateToTab(tab.id);
-                    }}
-                    className={`relative flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
-                      isActive
-                        ? 'text-amber-400 bg-slate-950 border border-amber-500/40'
-                        : 'text-slate-400 hover:text-slate-200 border border-transparent'
-                    }`}
-                  >
-                    {tab.icon}
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="hidden md:block">
-              <StatModeToggle statMode={statMode} onChange={setStatMode} />
-            </div>
+          <div className="order-2 lg:order-3 ml-auto">
+            <StatModeToggle statMode={statMode} onChange={setStatMode} />
           </div>
+
+          <nav
+            aria-label="Primary Navigation"
+            className="order-3 lg:order-2 -ml-3 lg:ml-0 flex w-[calc(100%+0.75rem)] lg:w-auto overflow-x-auto"
+          >
+            {TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => {
+                    if (tab.id !== activeTab) navigateToTab(tab.id);
+                  }}
+                  className={`relative flex h-11 lg:h-14 items-center gap-2 px-3 text-sm whitespace-nowrap transition-colors duration-150 cursor-pointer ${
+                    isActive ? 'text-fg' : 'text-fg-3 hover:text-fg-2'
+                  }`}
+                >
+                  {tab.icon}
+                  <span>{tab.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-amber-500"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 max-w-[1400px] w-full mx-auto px-3 sm:px-5 py-4">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 4 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.14 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             {activeTab === 'catalog' && (
               <CatalogView
@@ -338,13 +326,10 @@ export function App() {
         </AnimatePresence>
       </main>
 
-      {/* Compact Status Footer */}
-      <footer className="border-t border-slate-800 bg-[#090D16] py-2.5 px-3 sm:px-5">
-        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] font-mono-stat text-slate-500">
-          <span>MW // COMMAND INFORMATION CENTER</span>
-          <span>
-            MODE: <strong className="text-amber-500 uppercase">{statMode}</strong>
-          </span>
+      <footer className="border-t border-fg/8 bg-ink-0">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex h-12 items-center justify-between text-xs text-fg-3">
+          <span>MW Command Hub</span>
+          <span>{statMode === 'max' ? 'Showing max-level stats' : 'Showing base stats'}</span>
         </div>
       </footer>
     </div>
@@ -358,31 +343,37 @@ function StatModeToggle({
   statMode: StatMode;
   onChange: (mode: StatMode) => void;
 }) {
+  const options: Array<{ id: StatMode; label: string }> = [
+    { id: 'base', label: 'Base' },
+    { id: 'max', label: 'Max' },
+  ];
   return (
-    <div className="inline-flex items-center gap-0.5 rounded-md bg-slate-900 p-0.5 border border-slate-800">
-      <Sliders className="w-3 h-3 text-slate-500 ml-1.5 mr-0.5 hidden sm:block" />
-      <button
-        type="button"
-        onClick={() => onChange('base')}
-        className={`rounded-sm px-2 py-1 text-[11px] font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
-          statMode === 'base'
-            ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
-            : 'text-slate-400 hover:text-slate-200 border border-transparent'
-        }`}
+    <div className="flex items-center gap-2">
+      <span className="hidden sm:inline text-[13px] text-fg-3">Stats</span>
+      <div
+        role="group"
+        aria-label="Stat level"
+        className="inline-flex h-8 items-center rounded-lg border border-fg/8 bg-ink-2 p-0.5"
       >
-        Base
-      </button>
-      <button
-        type="button"
-        onClick={() => onChange('max')}
-        className={`rounded-sm px-2 py-1 text-[11px] font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
-          statMode === 'max'
-            ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
-            : 'text-slate-400 hover:text-slate-200 border border-transparent'
-        }`}
-      >
-        Max
-      </button>
+        {options.map((opt) => {
+          const active = statMode === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChange(opt.id)}
+              className={`h-full rounded-md px-3 text-[13px] transition-colors duration-150 cursor-pointer ${
+                active
+                  ? 'bg-ink-4 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                  : 'text-fg-3 hover:text-fg-2'
+              }`}
+            >
+              {opt.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

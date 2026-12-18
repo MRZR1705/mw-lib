@@ -2,18 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Anchor,
-  ArrowUpDown,
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
   ChevronDown,
   Crosshair,
   Eye,
-  Filter,
+  GitCompareArrows,
+  ListFilter,
   Lock,
   RotateCcw,
   Search,
-  Shield,
-  SlidersHorizontal,
-  Sparkles,
-  Unlock,
   Wrench,
   X,
 } from 'lucide-react';
@@ -22,15 +20,13 @@ import { WEAPONS } from '../data/weapons';
 import type { Rarity, Ship, ShipClass, StatMode, Tier, Weapon, WeaponCategory } from '../types/mw';
 import {
   calculateLoadoutSummary,
-  formatCompact,
   formatNumber,
   getDefaultLoadout,
+  getRarityStyles,
   matchesSearch,
   WEAPON_CATEGORIES,
 } from '../utils/calculations';
-import { CategoryBadge, RarityBadge } from './Badges';
 import { HowToObtain } from './HowToObtain';
-import { StatBar } from './StatBar';
 import { ShipDetailModal } from './ShipDetailModal';
 import { WeaponDetailModal } from './WeaponDetailModal';
 
@@ -225,28 +221,23 @@ export function CatalogView({
   }, [search, tierFilter, rarityFilter, weaponCatFilter, sortKey, sortAsc, statMode]);
 
   const renderFilterSidebarContent = (isMobile = false) => (
-    <div className="space-y-3">
-      {/* Sidebar Header + Reset */}
-      <div className="flex items-center justify-between pb-2.5 border-b border-slate-800">
-        <div className="flex items-center gap-1.5">
-          <Filter className="w-3.5 h-3.5 text-amber-500" />
-          <span className="text-xs font-bold uppercase tracking-widest text-slate-200">
-            Filters
-          </span>
+    <div>
+      {/* Sidebar header + reset */}
+      <div className="flex h-8 items-center justify-between">
+        <div className="flex items-baseline gap-2">
+          <span className="text-sm font-medium text-fg">Filters</span>
           {activeFilterCount > 0 && (
-            <span className="font-mono-stat text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-amber-500/15 text-amber-400 border border-amber-500/40">
-              {activeFilterCount}
-            </span>
+            <span className="font-mono-stat text-xs text-fg-3">{activeFilterCount} active</span>
           )}
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             disabled={activeFilterCount === 0}
             onClick={handleResetFilters}
-            className="inline-flex items-center gap-1 rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2 py-1 text-[10px] font-mono-stat uppercase text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13px] text-fg-2 hover:bg-ink-3 hover:text-fg disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
           >
-            <RotateCcw className="w-3 h-3" />
+            <RotateCcw className="size-3.5" strokeWidth={1.5} />
             Reset
           </button>
           {isMobile && (
@@ -254,296 +245,263 @@ export function CatalogView({
               type="button"
               onClick={() => setMobileDrawerOpen(false)}
               aria-label="Close filters"
-              className="rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 p-1 text-slate-400 hover:text-slate-100 cursor-pointer"
+              className="inline-flex size-8 items-center justify-center rounded-lg text-fg-3 hover:bg-ink-3 hover:text-fg transition-colors duration-150 cursor-pointer"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="size-4" strokeWidth={1.5} />
             </button>
           )}
         </div>
       </div>
 
-      {/* Accordion 1: TIER (4-col compact grid) */}
-      <div className="border-b border-slate-800/80 pb-3">
-        <button
-          type="button"
-          onClick={() => toggleAccordion('tier')}
-          className="w-full flex items-center justify-between text-[11px] font-mono-stat font-semibold uppercase tracking-widest text-slate-400 hover:text-slate-200 py-1 cursor-pointer"
-        >
-          <span>Tier</span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 transition-transform ${openAccordions.tier ? 'rotate-180' : ''}`}
-          />
-        </button>
-        {openAccordions.tier && (
-          <div className="grid grid-cols-4 gap-1 mt-2">
-            {TIERS.map((t) => (
+      {/* Tier */}
+      <FilterSection
+        label="Tier"
+        open={openAccordions.tier}
+        onToggle={() => toggleAccordion('tier')}
+      >
+        <div className="grid grid-cols-4 gap-1 rounded-lg bg-ink-1 p-1">
+          {TIERS.map((t) => {
+            const active = tierFilter === t;
+            return (
               <button
                 key={String(t)}
                 type="button"
+                aria-pressed={active}
                 onClick={() => {
                   setTierFilter(t);
                   setVisibleLimit(24);
                 }}
-                className={`rounded-sm py-1 text-[11px] font-mono-stat font-semibold text-center transition-colors cursor-pointer ${
-                  tierFilter === t
-                    ? 'bg-amber-500/15 text-amber-400 border border-amber-500/50'
-                    : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200'
+                className={`h-7 rounded text-[13px] font-mono-stat transition-colors duration-150 cursor-pointer ${
+                  active
+                    ? 'bg-ink-4 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'text-fg-3 hover:text-fg'
                 }`}
               >
-                {t === 'All' ? 'ALL' : `T${t}`}
+                {t === 'All' ? 'All' : `T${t}`}
               </button>
-            ))}
-          </div>
-        )}
-      </div>
+            );
+          })}
+        </div>
+      </FilterSection>
 
-      {/* Accordion 2: RARITY (2-col compact grid) */}
-      <div className="border-b border-slate-800/80 pb-3">
-        <button
-          type="button"
-          onClick={() => toggleAccordion('rarity')}
-          className="w-full flex items-center justify-between text-[11px] font-mono-stat font-semibold uppercase tracking-widest text-slate-400 hover:text-slate-200 py-1 cursor-pointer"
-        >
-          <span>Rarity</span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 transition-transform ${openAccordions.rarity ? 'rotate-180' : ''}`}
-          />
-        </button>
-        {openAccordions.rarity && (
-          <div className="grid grid-cols-2 gap-1 mt-2">
-            {RARITIES.map((r, idx) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => {
-                  setRarityFilter(r);
-                  setVisibleLimit(24);
-                }}
-                className={`rounded-sm px-2 py-1 text-[11px] font-medium text-center transition-colors cursor-pointer ${
-                  idx === 0 ? 'col-span-2' : ''
-                } ${
-                  rarityFilter === r
-                    ? 'bg-amber-500/15 text-amber-400 border border-amber-500/50'
-                    : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200'
-                }`}
-              >
+      {/* Rarity */}
+      <FilterSection
+        label="Rarity"
+        open={openAccordions.rarity}
+        onToggle={() => toggleAccordion('rarity')}
+      >
+        <div className="flex flex-col gap-0.5">
+          {RARITIES.map((r) => (
+            <FilterRow
+              key={r}
+              active={rarityFilter === r}
+              onClick={() => {
+                setRarityFilter(r);
+                setVisibleLimit(24);
+              }}
+            >
+              <span className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className={`size-1.5 rounded-full ${
+                    r === 'All' ? 'bg-fg-3/40' : getRarityStyles(r).dot
+                  }`}
+                />
                 {r}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+              </span>
+            </FilterRow>
+          ))}
+        </div>
+      </FilterSection>
 
-      {/* Accordion 3: CLASS / CATEGORY (1-col vertical scannable list) */}
-      <div>
-        <button
-          type="button"
-          onClick={() => toggleAccordion('classCat')}
-          className="w-full flex items-center justify-between text-[11px] font-mono-stat font-semibold uppercase tracking-widest text-slate-400 hover:text-slate-200 py-1 cursor-pointer"
-        >
-          <span>{subTab === 'ships' ? 'Class' : 'Category'}</span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 transition-transform ${openAccordions.classCat ? 'rotate-180' : ''}`}
-          />
-        </button>
-        {openAccordions.classCat && (
-          <div className="flex flex-col gap-1 mt-2">
-            {subTab === 'ships'
-              ? SHIP_CLASSES.map((cls) => {
-                  const active = shipClassFilter === cls;
-                  return (
-                    <button
-                      key={cls}
-                      type="button"
-                      onClick={() => {
-                        setShipClassFilter(cls);
-                        setVisibleLimit(24);
-                      }}
-                      className={`w-full flex items-center justify-between rounded-sm px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-amber-500/15 text-amber-400 border border-amber-500/50 font-semibold'
-                          : 'bg-slate-950/70 text-slate-400 border border-slate-800/80 hover:text-slate-200 hover:border-slate-700'
-                      }`}
-                    >
-                      <span className="truncate">{cls}</span>
-                      {active && <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />}
-                    </button>
-                  );
-                })
-              : (['All', ...WEAPON_CATEGORIES] as const).map((cat) => {
-                  const active = weaponCatFilter === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => {
-                        setWeaponCatFilter(cat);
-                        setVisibleLimit(24);
-                      }}
-                      className={`w-full flex items-center justify-between rounded-sm px-2.5 py-1.5 text-xs text-left transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-amber-500/15 text-amber-400 border border-amber-500/50 font-semibold'
-                          : 'bg-slate-950/70 text-slate-400 border border-slate-800/80 hover:text-slate-200 hover:border-slate-700'
-                      }`}
-                    >
-                      <span className="truncate">{cat}</span>
-                      {active && <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" />}
-                    </button>
-                  );
-                })}
-          </div>
-        )}
-      </div>
+      {/* Class / category */}
+      <FilterSection
+        label={subTab === 'ships' ? 'Class' : 'Category'}
+        open={openAccordions.classCat}
+        onToggle={() => toggleAccordion('classCat')}
+      >
+        <div className="flex flex-col gap-0.5">
+          {subTab === 'ships'
+            ? SHIP_CLASSES.map((cls) => (
+                <FilterRow
+                  key={cls}
+                  active={shipClassFilter === cls}
+                  onClick={() => {
+                    setShipClassFilter(cls);
+                    setVisibleLimit(24);
+                  }}
+                >
+                  <span className="truncate">{cls}</span>
+                </FilterRow>
+              ))
+            : (['All', ...WEAPON_CATEGORIES] as const).map((cat) => (
+                <FilterRow
+                  key={cat}
+                  active={weaponCatFilter === cat}
+                  onClick={() => {
+                    setWeaponCatFilter(cat);
+                    setVisibleLimit(24);
+                  }}
+                >
+                  <span className="truncate">{cat}</span>
+                </FilterRow>
+              ))}
+        </div>
+      </FilterSection>
     </div>
   );
 
+  const toolbarButton =
+    'inline-flex h-9 items-center gap-2 rounded-lg border border-fg/8 px-3 text-[13px] transition-colors duration-150 cursor-pointer';
+
   return (
     <div className="space-y-4">
-      {/* Clean 1-Row Top Bar: Tabs | Search | Sort | Filters Toggle */}
-      <div className="hud-panel rounded-md p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-        {/* Sub-tab switch */}
-        <div className="inline-flex rounded-md bg-slate-950 p-0.5 border border-slate-800 self-start shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              setSubTab('ships');
-              setVisibleLimit(24);
-            }}
-            className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
-              subTab === 'ships'
-                ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <Anchor className="w-3.5 h-3.5" />
-            Ships ({SHIPS.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setSubTab('weapons');
-              setVisibleLimit(24);
-            }}
-            className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-mono-stat font-semibold uppercase transition-colors cursor-pointer ${
-              subTab === 'weapons'
-                ? 'bg-amber-500/15 text-amber-400 border border-amber-500/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <Crosshair className="w-3.5 h-3.5" />
-            Weapons ({WEAPONS.length})
-          </button>
+      {/* Toolbar: sub-tabs | search | sort | filters */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="Catalog"
+          className="inline-flex h-9 items-center self-start shrink-0 rounded-lg border border-fg/8 bg-ink-2 p-0.5"
+        >
+          {(
+            [
+              { id: 'ships', label: 'Ships', count: SHIPS.length, Icon: Anchor },
+              { id: 'weapons', label: 'Weapons', count: WEAPONS.length, Icon: Crosshair },
+            ] as const
+          ).map(({ id, label, count, Icon }) => {
+            const active = subTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setSubTab(id);
+                  setVisibleLimit(24);
+                }}
+                className={`flex h-full items-center gap-2 rounded-md px-3 text-[13px] transition-colors duration-150 cursor-pointer ${
+                  active
+                    ? 'bg-ink-4 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                    : 'text-fg-3 hover:text-fg-2'
+                }`}
+              >
+                <Icon className="size-4" strokeWidth={1.5} />
+                {label}
+                <span className="font-mono-stat text-xs text-fg-3">{count}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Search, Sort & Filters Toggle */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 justify-end">
-          <div className="relative flex-1 min-w-[180px]">
-            <Search className="w-3.5 h-3.5 text-amber-500/80 absolute left-3 top-1/2 -translate-y-1/2" />
+          <div className="relative flex-1 min-w-[180px] lg:max-w-sm">
+            <Search
+              className="size-4 text-fg-3 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              strokeWidth={1.5}
+            />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={
-                subTab === 'ships'
-                  ? 'Search ship name, hull code, nation...'
-                  : 'Search weapon name, category, nation...'
-              }
-              className="w-full rounded-md bg-slate-950 border border-slate-800 pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/60"
+              placeholder={subTab === 'ships' ? 'Search ships or hull codes' : 'Search weapons'}
+              aria-label={subTab === 'ships' ? 'Search ships' : 'Search weapons'}
+              className="h-9 w-full rounded-lg border border-fg/8 bg-ink-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-3 transition-colors duration-150 hover:border-fg/16 focus:outline-none focus:border-amber-500/60"
             />
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <div className="flex items-center gap-1.5 rounded-md bg-slate-950 border border-slate-800 px-2 py-1.5">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" />
+          <div className="flex items-center gap-2 shrink-0">
+            <label className={`${toolbarButton} bg-ink-2 text-fg-3 hover:border-fg/16`}>
+              <span>Sort</span>
               <select
                 value={sortKey}
                 onChange={(e) => setSortKey(e.target.value as SortKey)}
                 aria-label="Sort by"
-                className="bg-transparent text-xs font-mono-stat text-slate-200 focus:outline-none cursor-pointer"
+                className="bg-transparent text-[13px] text-fg focus:outline-none cursor-pointer"
               >
-                <option value="dpm" className="bg-slate-900">
-                  Sort: DPM
+                <option value="dpm" className="bg-ink-2">
+                  DPM
                 </option>
-                <option value="burst" className="bg-slate-900">
-                  Sort: Burst
+                <option value="burst" className="bg-ink-2">
+                  Burst
                 </option>
-                <option value="hp" className="bg-slate-900">
-                  {subTab === 'ships' ? 'Sort: HP' : 'Sort: Range'}
+                <option value="hp" className="bg-ink-2">
+                  {subTab === 'ships' ? 'HP' : 'Range'}
                 </option>
-                <option value="speed" className="bg-slate-900">
-                  {subTab === 'ships' ? 'Sort: Speed' : 'Sort: Velocity'}
+                <option value="speed" className="bg-ink-2">
+                  {subTab === 'ships' ? 'Speed' : 'Velocity'}
                 </option>
               </select>
-            </div>
+            </label>
 
             <button
               type="button"
               onClick={() => setSortAsc((prev) => !prev)}
               title={sortAsc ? 'Ascending' : 'Descending'}
-              className="rounded-md bg-slate-950 border border-slate-800 p-1.5 text-slate-400 hover:text-amber-400 hover:border-amber-500/40 transition-colors cursor-pointer"
+              aria-label={sortAsc ? 'Sorted ascending' : 'Sorted descending'}
+              className="inline-flex size-9 items-center justify-center rounded-lg border border-fg/8 bg-ink-2 text-fg-2 hover:border-fg/16 hover:text-fg transition-colors duration-150 cursor-pointer"
             >
-              <ArrowUpDown className="w-3.5 h-3.5" />
-            </button>
-
-            {/* Desktop Sidebar Toggle */}
-            <button
-              type="button"
-              onClick={() => setDesktopSidebarOpen((prev) => !prev)}
-              className={`hidden lg:inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-mono-stat font-semibold uppercase border transition-colors cursor-pointer ${
-                desktopSidebarOpen
-                  ? 'bg-amber-500/15 text-amber-400 border-amber-500/40'
-                  : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600'
-              }`}
-            >
-              <Filter className="w-3.5 h-3.5" />
-              <span>Filters</span>
-              {activeFilterCount > 0 && (
-                <span className="rounded-sm bg-amber-500 text-slate-950 px-1 text-[10px] font-bold">
-                  {activeFilterCount}
-                </span>
+              {sortAsc ? (
+                <ArrowUpNarrowWide className="size-4" strokeWidth={1.5} />
+              ) : (
+                <ArrowDownWideNarrow className="size-4" strokeWidth={1.5} />
               )}
             </button>
 
-            {/* Mobile Drawer Trigger */}
+            {/* Desktop sidebar toggle */}
+            <button
+              type="button"
+              onClick={() => setDesktopSidebarOpen((prev) => !prev)}
+              aria-pressed={desktopSidebarOpen}
+              className={`hidden lg:inline-flex ${toolbarButton} ${
+                desktopSidebarOpen
+                  ? 'bg-ink-3 text-fg border-fg/16'
+                  : 'bg-ink-2 text-fg-2 hover:border-fg/16 hover:text-fg'
+              }`}
+            >
+              <ListFilter className="size-4" strokeWidth={1.5} />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="font-mono-stat text-xs text-amber-400">{activeFilterCount}</span>
+              )}
+            </button>
+
+            {/* Mobile drawer trigger */}
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden inline-flex items-center gap-1.5 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/40 px-2.5 py-1.5 text-xs font-mono-stat font-semibold uppercase transition-colors cursor-pointer"
+              className={`lg:hidden ${toolbarButton} bg-ink-2 text-fg-2 hover:border-fg/16 hover:text-fg`}
             >
-              <Filter className="w-3.5 h-3.5" />
+              <ListFilter className="size-4" strokeWidth={1.5} />
               <span>Filters</span>
               {activeFilterCount > 0 && (
-                <span className="rounded-sm bg-amber-500 text-slate-950 px-1 text-[10px] font-bold">
-                  {activeFilterCount}
-                </span>
+                <span className="font-mono-stat text-xs text-amber-400">{activeFilterCount}</span>
               )}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Content Layout: Sticky Left Sidebar (Desktop) + Results Grid */}
-      <div className="flex items-start gap-4">
-        {/* Desktop Sticky Left Sidebar */}
+      {/* Sidebar (desktop) + results grid */}
+      <div className="flex items-start gap-6">
         {desktopSidebarOpen && (
-          <aside className="hidden lg:block w-[250px] shrink-0 sticky top-16 max-h-[calc(100vh-5rem)] overflow-y-auto hud-panel rounded-md p-3">
+          <aside className="hidden lg:block w-64 shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-fg/8 bg-ink-2 p-4">
             {renderFilterSidebarContent(false)}
           </aside>
         )}
 
-        {/* Results Grid */}
         <div className="flex-1 min-w-0">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             {subTab === 'ships' ? (
               <motion.div
                 key="ships-grid"
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.16 }}
+                exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className={`grid grid-cols-1 md:grid-cols-2 ${
                   desktopSidebarOpen ? 'xl:grid-cols-3' : 'xl:grid-cols-4'
-                } gap-3`}
+                } gap-4`}
               >
                 {filteredShips.slice(0, visibleLimit).map(({ ship, stats, burst, dpm, antiAirDpm }) => (
                   <ShipCard
@@ -556,39 +514,35 @@ export function CatalogView({
                     maxHp={maxShipHp}
                     maxSpeed={maxShipSpeed}
                     maxDpm={maxShipDpm}
-                    statMode={statMode}
                     onViewStats={() => openShipStats(ship)}
                     onOpenInBuilder={() => onOpenInBuilder(ship.id)}
                     onCompareShip={() => onCompareShip(ship.id)}
                   />
                 ))}
                 {filteredShips.length > visibleLimit && (
-                  <div className="col-span-full flex justify-center pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setVisibleLimit((prev) => prev + 24)}
-                      className="rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 px-4 py-2 text-xs font-mono-stat uppercase text-amber-400 transition-colors cursor-pointer"
-                    >
-                      Show More ({filteredShips.length - visibleLimit} remaining)
-                    </button>
-                  </div>
+                  <ShowMoreButton
+                    remaining={filteredShips.length - visibleLimit}
+                    onClick={() => setVisibleLimit((prev) => prev + 24)}
+                  />
                 )}
                 {filteredShips.length === 0 && (
-                  <div className="col-span-full hud-panel rounded-md p-10 text-center text-xs text-slate-400">
-                    No warships match the active filters.
-                  </div>
+                  <EmptyResults
+                    label="No ships match these filters"
+                    canReset={activeFilterCount > 0}
+                    onReset={handleResetFilters}
+                  />
                 )}
               </motion.div>
             ) : (
               <motion.div
                 key="weapons-grid"
-                initial={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.16 }}
+                exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className={`grid grid-cols-1 md:grid-cols-2 ${
                   desktopSidebarOpen ? 'xl:grid-cols-3' : 'xl:grid-cols-4'
-                } gap-3`}
+                } gap-4`}
               >
                 {filteredWeapons.slice(0, visibleLimit).map((weapon) => (
                   <WeaponCard
@@ -602,20 +556,17 @@ export function CatalogView({
                   />
                 ))}
                 {filteredWeapons.length > visibleLimit && (
-                  <div className="col-span-full flex justify-center pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setVisibleLimit((prev) => prev + 24)}
-                      className="rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-800 px-4 py-2 text-xs font-mono-stat uppercase text-amber-400 transition-colors cursor-pointer"
-                    >
-                      Show More ({filteredWeapons.length - visibleLimit} remaining)
-                    </button>
-                  </div>
+                  <ShowMoreButton
+                    remaining={filteredWeapons.length - visibleLimit}
+                    onClick={() => setVisibleLimit((prev) => prev + 24)}
+                  />
                 )}
                 {filteredWeapons.length === 0 && (
-                  <div className="col-span-full hud-panel rounded-md p-10 text-center text-xs text-slate-400">
-                    No weapons match the active filters.
-                  </div>
+                  <EmptyResults
+                    label="No weapons match these filters"
+                    canReset={activeFilterCount > 0}
+                    onReset={handleResetFilters}
+                  />
                 )}
               </motion.div>
             )}
@@ -623,23 +574,24 @@ export function CatalogView({
         </div>
       </div>
 
-      {/* Mobile Slide-Over Filter Drawer (< lg) */}
+      {/* Mobile filter drawer (< lg) */}
       <AnimatePresence>
         {mobileDrawerOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => setMobileDrawerOpen(false)}
-            className="fixed inset-0 z-50 lg:hidden bg-black/70 backdrop-blur-xs flex"
+            className="fixed inset-0 z-50 lg:hidden bg-black/60 flex"
           >
             <motion.aside
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-[280px] max-w-[85vw] h-full bg-[#090D16] border-r border-slate-800 p-4 overflow-y-auto"
+              className="w-[280px] max-w-[85vw] h-full bg-ink-1 border-r border-fg/8 p-4 overflow-y-auto"
             >
               {renderFilterSidebarContent(true)}
             </motion.aside>
@@ -676,6 +628,172 @@ export function CatalogView({
   );
 }
 
+/* ---------- Sidebar pieces ---------- */
+
+function FilterSection({
+  label,
+  open,
+  onToggle,
+  children,
+}: {
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="mt-4 border-t border-fg/8 pt-4">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="flex h-8 w-full items-center justify-between rounded-lg text-[13px] font-medium text-fg-2 hover:text-fg transition-colors duration-150 cursor-pointer"
+      >
+        <span>{label}</span>
+        <ChevronDown
+          className={`size-4 text-fg-3 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+          strokeWidth={1.5}
+        />
+      </button>
+      {open && <div className="mt-2">{children}</div>}
+    </div>
+  );
+}
+
+function FilterRow({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`flex h-8 w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-[13px] transition-colors duration-150 cursor-pointer ${
+        active
+          ? 'bg-ink-3 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+          : 'text-fg-2 hover:bg-ink-3/60 hover:text-fg'
+      }`}
+    >
+      {children}
+      {active && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-amber-500" />}
+    </button>
+  );
+}
+
+/* ---------- Results pieces ---------- */
+
+function ShowMoreButton({ remaining, onClick }: { remaining: number; onClick: () => void }) {
+  return (
+    <div className="col-span-full flex justify-center pt-4">
+      <button
+        type="button"
+        onClick={onClick}
+        className="inline-flex h-9 items-center gap-2 rounded-lg border border-fg/8 bg-ink-2 px-4 text-[13px] text-fg hover:border-fg/16 hover:bg-ink-3 transition-colors duration-150 cursor-pointer"
+      >
+        Show more
+        <span className="font-mono-stat text-xs text-fg-3">{formatNumber(remaining)} left</span>
+      </button>
+    </div>
+  );
+}
+
+function EmptyResults({
+  label,
+  canReset,
+  onReset,
+}: {
+  label: string;
+  canReset: boolean;
+  onReset: () => void;
+}) {
+  return (
+    <div className="col-span-full flex flex-col items-center gap-3 rounded-xl border border-dashed border-fg/12 px-6 py-16 text-center">
+      <p className="text-sm text-fg-2">{label}</p>
+      {canReset && (
+        <button
+          type="button"
+          onClick={onReset}
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-fg/8 bg-ink-2 px-3 text-[13px] text-fg hover:bg-ink-3 transition-colors duration-150 cursor-pointer"
+        >
+          <RotateCcw className="size-3.5" strokeWidth={1.5} />
+          Reset filters
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Thin relative meter. Animates with transform, never width. */
+function Meter({ value, max, accent = false }: { value: number; max: number; accent?: boolean }) {
+  const ratio = Math.min(1, Math.max(0, max > 0 ? value / max : 0));
+  return (
+    <div className="h-1 w-full overflow-hidden rounded-full bg-ink-3">
+      <div
+        className={`h-full w-full origin-left rounded-full transition-transform duration-300 ease-out-soft ${
+          accent ? 'bg-amber-500' : 'bg-fg-3'
+        }`}
+        style={{ transform: `scaleX(${ratio})` }}
+      />
+    </div>
+  );
+}
+
+function MeterRow({
+  label,
+  value,
+  max,
+  display,
+}: {
+  label: string;
+  value: number;
+  max: number;
+  display: string;
+}) {
+  return (
+    <div className="grid grid-cols-[88px_1fr_auto] items-center gap-3">
+      <span className="text-xs text-fg-3">{label}</span>
+      <Meter value={value} max={max} />
+      <span className="font-mono-stat text-[13px] text-fg text-right min-w-[72px]">{display}</span>
+    </div>
+  );
+}
+
+function Figure({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="min-w-0">
+      <div className="text-xs text-fg-3">{label}</div>
+      <div className="mt-1 font-mono-stat text-[13px] text-fg">{value}</div>
+    </div>
+  );
+}
+
+function RarityLabel({ rarity }: { rarity: Rarity }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 text-xs text-fg-2 whitespace-nowrap">
+      <span aria-hidden="true" className={`size-1.5 rounded-full ${getRarityStyles(rarity).dot}`} />
+      {rarity}
+    </span>
+  );
+}
+
+function CardImage({ src, alt }: { src?: string; alt: string }) {
+  if (!src) return null;
+  return (
+    <div className="h-36 overflow-hidden border-b border-fg/8 bg-ink-1">
+      <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+    </div>
+  );
+}
+
+const cardButton =
+  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-fg/8 bg-ink-3 px-2 text-[13px] text-fg-2 hover:bg-ink-4 hover:text-fg transition-colors duration-150 cursor-pointer';
+
 function ShipCard({
   ship,
   stats,
@@ -685,7 +803,6 @@ function ShipCard({
   maxHp,
   maxSpeed,
   maxDpm,
-  statMode,
   onViewStats,
   onOpenInBuilder,
   onCompareShip,
@@ -698,49 +815,34 @@ function ShipCard({
   maxHp: number;
   maxSpeed: number;
   maxDpm: number;
-  statMode: StatMode;
   onViewStats: () => void;
   onOpenInBuilder: () => void;
   onCompareShip: () => void;
 }) {
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.2 }}
-      className="hud-panel hud-panel-hover rounded-md p-3.5 flex flex-col justify-between gap-3"
-    >
-      <div className="space-y-3">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3 min-w-0">
-            {ship.imageUrl && (
-              <img
-                src={ship.imageUrl}
-                alt={ship.name}
-                loading="lazy"
-                className="w-16 h-12 rounded-lg object-cover bg-slate-900 border border-slate-800 shrink-0"
-              />
-            )}
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono-stat text-[11px] font-medium text-slate-300 bg-slate-800/90 border border-slate-700/80 px-1.5 py-0.5 rounded">
-                  T{ship.tier} • {ship.hullCode}
-                </span>
-                <span className="text-xs text-slate-400 truncate">{ship.nation}</span>
-              </div>
-              <h3 className="mt-1.5 text-base font-semibold tracking-tight text-slate-100 truncate">
-                {ship.name}
-              </h3>
-              <p className="text-xs text-slate-400">{ship.shipClass}</p>
-            </div>
+    <article className="flex flex-col overflow-hidden rounded-xl border border-fg/8 bg-ink-2 transition-colors duration-150 hover:border-fg/16">
+      <CardImage src={ship.imageUrl} alt={ship.name} />
+
+      <div className="flex flex-1 flex-col p-4">
+        {/* Identity */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="font-mono-stat text-xs text-fg-2 whitespace-nowrap">
+              T{ship.tier} · {ship.hullCode}
+            </span>
+            <span className="truncate text-xs text-fg-3">{ship.nation}</span>
           </div>
-          <div className="flex flex-col items-end gap-1.5">
-            <RarityBadge rarity={ship.rarity} />
+          <RarityLabel rarity={ship.rarity} />
+        </div>
+
+        <div className="mt-2 flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="truncate text-base font-medium text-fg">{ship.name}</h3>
+            <p className="mt-0.5 text-[13px] text-fg-3">{ship.shipClass}</p>
+          </div>
+          <div className="shrink-0 pt-0.5">
             {ship.marketPriceAC ? (
-              <span className="font-mono-stat text-[11px] text-amber-300 flex items-center gap-1">
-                <Sparkles className="w-3 h-3" />
+              <span className="font-mono-stat text-xs text-fg-2 whitespace-nowrap">
                 {formatNumber(ship.marketPriceAC)} AC
               </span>
             ) : (
@@ -754,109 +856,70 @@ function ShipCard({
           </div>
         </div>
 
-        <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">{ship.description}</p>
+        <p className="mt-3 text-[13px] leading-5 text-fg-2 line-clamp-2">{ship.description}</p>
 
-        {/* Key Stats */}
-        <div className="space-y-2.5 pt-1">
-          <StatBar
-            label={`HP (${statMode.toUpperCase()})`}
-            value={stats.hp}
-            maxValue={maxHp}
-            displayValue={formatNumber(stats.hp)}
-            accent="emerald"
-            compact
-          />
-          <StatBar
-            label="Top Speed"
+        {/* Key figure */}
+        <div className="mt-4">
+          <div className="text-xs text-fg-3">Stock DPM</div>
+          <div className="mt-1 font-mono-stat text-2xl leading-none font-medium text-amber-400">
+            {formatNumber(dpm)}
+          </div>
+          <div className="mt-3">
+            <Meter value={dpm} max={maxDpm} accent />
+          </div>
+        </div>
+
+        {/* Secondary stats */}
+        <div className="mt-4 space-y-2">
+          <MeterRow label="HP" value={stats.hp} max={maxHp} display={formatNumber(stats.hp)} />
+          <MeterRow
+            label="Top speed"
             value={stats.speed}
-            maxValue={maxSpeed}
-            displayValue={`${stats.speed.toFixed(1)} kts`}
-            accent="cyan"
-            compact
-          />
-          <StatBar
-            label="Default Stock DPM"
-            value={dpm}
-            maxValue={maxDpm}
-            displayValue={formatCompact(dpm)}
-            accent="amber"
-            compact
+            max={maxSpeed}
+            display={`${stats.speed.toFixed(1)} kts`}
           />
         </div>
 
-        {/* Burst & AA summary */}
-        <div className="grid grid-cols-2 gap-2.5 pt-1">
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">Stock Burst</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-100">
-              {formatNumber(burst)}
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-3 py-2">
-            <div className="text-[11px] text-slate-400">AA DPM</div>
-            <div className="font-mono-stat text-sm font-semibold text-slate-100">
-              {formatNumber(antiAirDpm)}
-            </div>
-          </div>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <Figure label="Stock burst" value={formatNumber(burst)} />
+          <Figure label="AA DPM" value={formatNumber(antiAirDpm)} />
         </div>
 
-        {/* Weapon Slots */}
-        <div className="space-y-1.5">
-          <div className="text-[11px] text-slate-400 font-medium">
-            Hardpoints & Slots
-          </div>
-          <div className="flex flex-wrap gap-1.5">
+        {/* Hardpoints */}
+        <div className="mt-4">
+          <div className="text-xs text-fg-3">Hardpoints</div>
+          <div className="mt-2 flex flex-wrap gap-1">
             {ship.slots.map((slot) => (
               <span
                 key={slot.id}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium border ${
-                  slot.locked
-                    ? 'bg-amber-500/10 text-amber-200/90 border-amber-500/25'
-                    : 'bg-slate-800/70 text-slate-300 border-slate-700/70'
-                }`}
+                className="inline-flex h-6 items-center gap-1.5 rounded border border-fg/8 bg-ink-3 px-2 text-xs text-fg-2"
                 title={slot.locked ? 'Locked built-in weapon' : 'Customizable slot'}
               >
-                {slot.locked ? (
-                  <Lock className="w-2.5 h-2.5 text-amber-400" />
-                ) : (
-                  <Unlock className="w-2.5 h-2.5 text-slate-400" />
-                )}
-                <span className="font-mono-stat font-semibold text-slate-100">{slot.count}x</span>
+                {slot.locked && <Lock className="size-3 text-fg-3" strokeWidth={1.5} />}
+                <span className="font-mono-stat text-fg">{slot.count}×</span>
                 <span>{slot.category}</span>
               </span>
             ))}
           </div>
         </div>
-      </div>
 
-      {/* Actions */}
-      <div className="grid grid-cols-3 gap-1.5 pt-2.5 border-t border-slate-800">
-        <button
-          type="button"
-          onClick={onViewStats}
-          className="flex items-center justify-center gap-1 rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2 py-1.5 text-[11px] font-mono-stat uppercase text-slate-300 transition-colors cursor-pointer"
-        >
-          <Eye className="w-3 h-3 text-amber-400" />
-          Stats
-        </button>
-        <button
-          type="button"
-          onClick={onOpenInBuilder}
-          className="flex items-center justify-center gap-1 rounded-sm bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-2 py-1.5 text-[11px] font-mono-stat uppercase text-amber-300 transition-colors cursor-pointer"
-        >
-          <Wrench className="w-3 h-3" />
-          Builder
-        </button>
-        <button
-          type="button"
-          onClick={onCompareShip}
-          className="flex items-center justify-center gap-1 rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2 py-1.5 text-[11px] font-mono-stat uppercase text-slate-300 transition-colors cursor-pointer"
-        >
-          <Shield className="w-3 h-3 text-slate-500" />
-          Compare
-        </button>
+        {/* Actions */}
+        <div className="mt-auto grid grid-cols-3 gap-2 pt-4">
+          <button type="button" onClick={onViewStats} className={cardButton}>
+            <Eye className="size-3.5" strokeWidth={1.5} />
+            Stats
+          </button>
+          <button type="button" onClick={onOpenInBuilder} className={cardButton}>
+            <Wrench className="size-3.5" strokeWidth={1.5} />
+            Builder
+          </button>
+          <button type="button" onClick={onCompareShip} className={cardButton}>
+            <GitCompareArrows className="size-3.5" strokeWidth={1.5} />
+            Compare
+          </button>
+        </div>
       </div>
-    </motion.div>
+    </article>
   );
 }
 
@@ -878,44 +941,34 @@ function WeaponCard({
   const stats = weapon.stats[statMode];
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.98 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.2 }}
-      className="hud-panel hud-panel-hover rounded-md p-3.5 flex flex-col justify-between gap-3"
-    >
-      <div className="space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3 min-w-0">
-            {weapon.imageUrl && (
-              <img
-                src={weapon.imageUrl}
-                alt={weapon.name}
-                loading="lazy"
-                className="w-12 h-12 rounded-lg object-cover bg-slate-900 border border-slate-800 shrink-0"
-              />
-            )}
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <CategoryBadge category={weapon.category} />
-                <span className="text-xs text-slate-400">{weapon.nation}</span>
-                {weapon.isLockedExclusive && (
-                  <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25">
-                    <Lock className="w-2.5 h-2.5" />
-                    Ship Locked
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-1.5 text-base font-semibold tracking-tight text-slate-100 truncate">
-                {weapon.name}
-              </h3>
-            </div>
+    <article className="flex flex-col overflow-hidden rounded-xl border border-fg/8 bg-ink-2 transition-colors duration-150 hover:border-fg/16">
+      <CardImage src={weapon.imageUrl} alt={weapon.name} />
+
+      <div className="flex flex-1 flex-col p-4">
+        {/* Identity */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="font-mono-stat text-xs text-fg-2 whitespace-nowrap">
+              {weapon.category}
+            </span>
+            <span className="truncate text-xs text-fg-3">{weapon.nation}</span>
           </div>
-          <div className="flex flex-col items-end gap-1.5">
-            <RarityBadge rarity={weapon.rarity} />
+          <RarityLabel rarity={weapon.rarity} />
+        </div>
+
+        <div className="mt-2 flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="truncate text-base font-medium text-fg">{weapon.name}</h3>
+            {weapon.isLockedExclusive && (
+              <p className="mt-0.5 inline-flex items-center gap-1.5 text-[13px] text-fg-3">
+                <Lock className="size-3" strokeWidth={1.5} />
+                Ship locked
+              </p>
+            )}
+          </div>
+          <div className="shrink-0 pt-0.5">
             {weapon.marketPriceAC ? (
-              <span className="font-mono-stat text-[11px] text-amber-300">
+              <span className="font-mono-stat text-xs text-fg-2 whitespace-nowrap">
                 {formatNumber(weapon.marketPriceAC)} AC
               </span>
             ) : (
@@ -930,67 +983,47 @@ function WeaponCard({
           </div>
         </div>
 
-        <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">{weapon.description}</p>
+        <p className="mt-3 text-[13px] leading-5 text-fg-2 line-clamp-2">{weapon.description}</p>
 
-        <div className="space-y-2.5 pt-1">
-          <StatBar
-            label={`Burst Damage (${stats.projectilesPerSalvo}x)`}
+        {/* Key figure */}
+        <div className="mt-4">
+          <div className="text-xs text-fg-3">Sustained DPM</div>
+          <div className="mt-1 font-mono-stat text-2xl leading-none font-medium text-amber-400">
+            {formatNumber(stats.dpm)}
+          </div>
+          <div className="mt-3">
+            <Meter value={stats.dpm} max={maxDpm} accent />
+          </div>
+        </div>
+
+        {/* Secondary stats */}
+        <div className="mt-4">
+          <MeterRow
+            label={`Burst (${stats.projectilesPerSalvo}×)`}
             value={stats.burstDamage}
-            maxValue={maxBurst}
-            displayValue={formatNumber(stats.burstDamage)}
-            accent="amber"
-            compact
-          />
-          <StatBar
-            label="Sustained DPM"
-            value={stats.dpm}
-            maxValue={maxDpm}
-            displayValue={formatNumber(stats.dpm)}
-            accent="emerald"
-            compact
+            max={maxBurst}
+            display={formatNumber(stats.burstDamage)}
           />
         </div>
 
-        <div className="grid grid-cols-3 gap-2 pt-1">
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-2.5 py-2">
-            <div className="text-[11px] text-slate-400">Reload</div>
-            <div className="font-mono-stat text-xs font-semibold text-slate-100">
-              {stats.reload.toFixed(2)}s
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-2.5 py-2">
-            <div className="text-[11px] text-slate-400">Range</div>
-            <div className="font-mono-stat text-xs font-semibold text-slate-100">
-              {stats.range.toFixed(1)} km
-            </div>
-          </div>
-          <div className="rounded-lg bg-slate-900/70 border border-slate-800/90 px-2.5 py-2">
-            <div className="text-[11px] text-slate-400">Velocity</div>
-            <div className="font-mono-stat text-xs font-semibold text-slate-100">
-              {stats.projectileSpeed} kts
-            </div>
-          </div>
+        <div className="mt-4 grid grid-cols-3 gap-3">
+          <Figure label="Reload" value={`${stats.reload.toFixed(2)} s`} />
+          <Figure label="Range" value={`${stats.range.toFixed(1)} km`} />
+          <Figure label="Velocity" value={`${stats.projectileSpeed} kts`} />
+        </div>
+
+        {/* Actions */}
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+          <button type="button" onClick={onViewStats} className={cardButton}>
+            <Eye className="size-3.5" strokeWidth={1.5} />
+            Stats
+          </button>
+          <button type="button" onClick={onCompareWeapon} className={cardButton}>
+            <GitCompareArrows className="size-3.5" strokeWidth={1.5} />
+            Compare
+          </button>
         </div>
       </div>
-
-      <div className="grid grid-cols-2 gap-1.5 pt-2.5 border-t border-slate-800">
-        <button
-          type="button"
-          onClick={onViewStats}
-          className="flex items-center justify-center gap-1 rounded-sm bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-2.5 py-1.5 text-[11px] font-mono-stat uppercase text-amber-300 transition-colors cursor-pointer"
-        >
-          <Eye className="w-3 h-3" />
-          Stats
-        </button>
-        <button
-          type="button"
-          onClick={onCompareWeapon}
-          className="flex items-center justify-center gap-1 rounded-sm bg-slate-950 hover:bg-slate-800 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono-stat uppercase text-slate-300 transition-colors cursor-pointer"
-        >
-          <Crosshair className="w-3 h-3 text-slate-500" />
-          Compare
-        </button>
-      </div>
-    </motion.div>
+    </article>
   );
 }

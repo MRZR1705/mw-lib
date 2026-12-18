@@ -1,19 +1,39 @@
 @import "tailwindcss";
 
+/* Night-watch CIC ramp: ink neutrals, one amber lamp for what matters */
+@theme {
+  --color-ink-0: #07080d;
+  --color-ink-1: #0b0d14;
+  --color-ink-2: #11141c;
+  --color-ink-3: #1a1e28;
+  --color-ink-4: #232836;
+  --color-fg: #eef0f5;
+  --color-fg-2: #a3a9b8;
+  --color-fg-3: #7a8296;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   :root {
     color-scheme: dark;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
   }
 
   body {
-    background-color: #090D16;
-    color: #e2e8f0;
+    background-color: var(--color-ink-1);
+    color: var(--color-fg);
     min-height: 100vh;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  ::selection {
+    background-color: rgb(245 158 11 / 0.3);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(245 158 11 / 0.7);
+    outline-offset: 2px;
   }
 
   .font-mono-stat {
@@ -39,19 +59,19 @@
 
 /* Minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090D16;
+  background: var(--color-ink-1);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
+  background: var(--color-ink-3);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--color-ink-4);
 }
