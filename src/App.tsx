@@ -33,7 +33,8 @@ function parseHashState() {
   const a = params.get('a') || '';
   const b = params.get('b') || '';
   const cat = (params.get('cat') as WeaponCategory | null) || undefined;
-  return { tab, stat, ship, mode, a, b, cat };
+  const view: 'stats' | 'loadout' = params.get('view') === 'loadout' ? 'loadout' : 'stats';
+  return { tab, stat, ship, mode, a, b, cat, view };
 }
 
 function buildHashUrl(
@@ -87,6 +88,7 @@ export function App() {
   const [compareWeaponCat, setCompareWeaponCat] = useState<WeaponCategory | undefined>(
     initial.cat
   );
+  const [compareView, setCompareView] = useState<'stats' | 'loadout'>(initial.view);
   const lastHashRef = useRef<string>(window.location.hash);
   const [hashSyncTick, setHashSyncTick] = useState(0);
   const [catalogSearch, setCatalogSearch] = useState('');
@@ -122,6 +124,7 @@ export function App() {
         setBuilderShipId(parsed.ship);
       }
       setCompareMode(parsed.mode);
+      setCompareView(parsed.view);
       if (parsed.mode === 'ships') {
         if (parsed.a && SHIPS.some((s) => s.id === parsed.a)) setCompareShipAId(parsed.a);
         if (parsed.b && SHIPS.some((s) => s.id === parsed.b)) setCompareShipBId(parsed.b);
@@ -149,6 +152,7 @@ export function App() {
               mode: 'ships',
               a: compareShipAId,
               b: compareShipBId,
+              view: compareView === 'loadout' ? 'loadout' : undefined,
               stat: statMode,
             })
           : buildHashUrl('compare', {
@@ -175,6 +179,7 @@ export function App() {
     compareWeaponAId,
     compareWeaponBId,
     compareWeaponCat,
+    compareView,
     hashSyncTick,
   ]);
 
@@ -213,6 +218,7 @@ export function App() {
                 mode: 'ships',
                 a: nextCompareShipA,
                 b: compareShipBId,
+                view: compareView === 'loadout' ? 'loadout' : undefined,
                 stat: statMode,
               })
             : buildHashUrl('compare', {
@@ -234,6 +240,7 @@ export function App() {
       compareShipBId,
       compareWeaponAId,
       compareWeaponBId,
+      compareView,
       statMode,
     ]
   );
@@ -382,6 +389,7 @@ export function App() {
                 initialWeaponId={compareWeaponAId}
                 initialWeaponBId={compareWeaponBId}
                 initialWeaponCategory={compareWeaponCat}
+                initialView={compareView}
                 onSyncState={(next) => {
                   setCompareMode(next.mode);
                   setCompareShipAId(next.shipAId);
@@ -389,6 +397,7 @@ export function App() {
                   setCompareWeaponAId(next.weaponAId);
                   setCompareWeaponBId(next.weaponBId);
                   setCompareWeaponCat(next.weaponCategory);
+                  setCompareView(next.view);
                 }}
               />
             )}
