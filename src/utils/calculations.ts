@@ -102,7 +102,7 @@ export function calculateLoadoutSummary(
       const specDef = findWeaponSpecialization(weapon.id, weapon.name, weapon.category);
       if (specDef) {
         const bonuses = computeSpecBonuses(specDef, slotSpecSel);
-        stats = applyWeaponSpecialization(stats, bonuses);
+        stats = applyWeaponSpecialization(stats, bonuses, weapon.stats.base);
       }
     }
 

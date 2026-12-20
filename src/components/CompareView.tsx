@@ -397,10 +397,10 @@ export function CompareView({
   // Compute Weapon Comparison Data (Same-Category Peers + Full in-game specs)
   const weaponComparison = useMemo(() => {
     const stA = isMissileCompare
-      ? applyWeaponSpecialization(weaponA.stats[statMode], weaponSpecBonusesA)
+      ? applyWeaponSpecialization(weaponA.stats[statMode], weaponSpecBonusesA, weaponA.stats.base)
       : weaponA.stats[statMode];
     const stB = isMissileCompare
-      ? applyWeaponSpecialization(weaponB.stats[statMode], weaponSpecBonusesB)
+      ? applyWeaponSpecialization(weaponB.stats[statMode], weaponSpecBonusesB, weaponB.stats.base)
       : weaponB.stats[statMode];
     const peers = sameCategoryWeapons.length > 0 ? sameCategoryWeapons : WEAPONS;
 

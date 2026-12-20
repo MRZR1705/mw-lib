@@ -137,6 +137,8 @@ export function computeSpecBonuses(
     }
   };
 
+  const appliedRoles = new Set<number>();
+
   for (const skillKey of selection.skills) {
     const [bIdxStr, tier] = skillKey.split('-');
     const bIdx = Number(bIdxStr);
@@ -144,14 +146,19 @@ export function computeSpecBonuses(
     if (!branch) continue;
     if (tier === 't1' || tier === 't2' || tier === 't3') {
       addBonusMap(branch[tier]);
-      if (branch.role) addBonusMap(branch.role);
+      if (branch.role && !appliedRoles.has(bIdx)) {
+        addBonusMap(branch.role);
+        appliedRoles.add(bIdx);
+      }
     }
   }
 
   for (const roleIdx of selection.roles) {
+    if (appliedRoles.has(roleIdx)) continue;
     const branch = def.branches[roleIdx];
     if (branch?.role) {
       addBonusMap(branch.role);
+      appliedRoles.add(roleIdx);
     }
   }
 
@@ -162,13 +169,17 @@ export function computeSpecBonuses(
   return totals;
 }
 
-const pctMult = (pct: number | undefined): number => 1 + (pct || 0) / 100;
+const addPct = (current: number, baseVal: number, pct: number | undefined): number =>
+  current + baseVal * ((pct || 0) / 100);
 
 export function applyShipSpecialization(
   stats: ShipStats,
-  bonuses: Record<string, number>
+  bonuses: Record<string, number>,
+  baseStats?: ShipStats
 ): ShipStats {
   if (Object.keys(bonuses).length === 0) return stats;
+
+  const base = baseStats ?? stats;
 
   const nextConsumables = stats.consumables
     ? {
@@ -186,30 +197,64 @@ export function applyShipSpecialization(
 
   return {
     ...stats,
-    hp: Math.round(stats.hp * pctMult(bonuses.hp)),
-    speed: Number((stats.speed * pctMult(bonuses.speed)).toFixed(2)),
-    maneuverability: Number((stats.maneuverability * pctMult(bonuses.maneuver)).toFixed(1)),
-    radarRange: Number((stats.radarRange * pctMult(bonuses.viewRange)).toFixed(2)),
+    hp: Math.round(addPct(stats.hp, base.hp, bonuses.hp)),
+    speed: Number(addPct(stats.speed, base.speed, bonuses.speed).toFixed(2)),
+    maneuverability: Number(
+      addPct(stats.maneuverability, base.maneuverability, bonuses.maneuver).toFixed(1)
+    ),
+    radarRange: Number(addPct(stats.radarRange, base.radarRange, bonuses.viewRange).toFixed(2)),
     surfaceVisibility:
       stats.surfaceVisibility !== undefined
-        ? Number((stats.surfaceVisibility * pctMult(bonuses.surfaceVisibility)).toFixed(2))
+        ? Number(
+            addPct(
+              stats.surfaceVisibility,
+              base.surfaceVisibility ?? stats.surfaceVisibility,
+              bonuses.surfaceVisibility
+            ).toFixed(2)
+          )
         : undefined,
     aerialVisibility:
       stats.aerialVisibility !== undefined
-        ? Number((stats.aerialVisibility * pctMult(bonuses.aerialVisibility)).toFixed(2))
+        ? Number(
+            addPct(
+              stats.aerialVisibility,
+              base.aerialVisibility ?? stats.aerialVisibility,
+              bonuses.aerialVisibility
+            ).toFixed(2)
+          )
         : undefined,
     underwaterVisibility:
       stats.underwaterVisibility !== undefined
-        ? Number((stats.underwaterVisibility * pctMult(bonuses.underwaterVisibility)).toFixed(2))
+        ? Number(
+            addPct(
+              stats.underwaterVisibility,
+              base.underwaterVisibility ?? stats.underwaterVisibility,
+              bonuses.underwaterVisibility
+            ).toFixed(2)
+          )
         : undefined,
-    sonarRange: Number((stats.sonarRange * pctMult(bonuses.underwaterVisibility)).toFixed(2)),
+    sonarRange: Number(
+      addPct(stats.sonarRange, base.sonarRange, bonuses.underwaterVisibility).toFixed(2)
+    ),
     reconData:
       stats.reconData !== undefined
-        ? Number((stats.reconData * pctMult(bonuses.reconData)).toFixed(1))
+        ? Number(
+            addPct(
+              stats.reconData,
+              base.reconData ?? stats.reconData,
+              bonuses.reconData
+            ).toFixed(1)
+          )
         : undefined,
     movementPenalty:
       stats.movementPenalty !== undefined
-        ? Number((stats.movementPenalty * pctMult(bonuses.movementPenalty)).toFixed(1))
+        ? Number(
+            addPct(
+              stats.movementPenalty,
+              base.movementPenalty ?? stats.movementPenalty,
+              bonuses.movementPenalty
+            ).toFixed(1)
+          )
         : undefined,
     ...(nextConsumables ? { consumables: nextConsumables } : {}),
   };
@@ -217,40 +262,72 @@ export function applyShipSpecialization(
 
 export function applyWeaponSpecialization(
   stats: WeaponStats,
-  bonuses: Record<string, number>
+  bonuses: Record<string, number>,
+  baseStats?: WeaponStats
 ): WeaponStats {
   if (Object.keys(bonuses).length === 0) return stats;
 
-  const dmgMult = pctMult(bonuses.dmg);
-  const reloadMult = Math.max(0.1, pctMult(bonuses.reload));
+  const base = baseStats ?? stats;
+
+  const nextDamage = Math.round(addPct(stats.damage, base.damage, bonuses.dmg));
+  const nextBurstDamage = Math.round(addPct(stats.burstDamage, base.burstDamage, bonuses.dmg));
+  const nextReload = Number(Math.max(0.1, addPct(stats.reload, base.reload, bonuses.reload)).toFixed(2));
+  const burstRatio = stats.burstDamage > 0 ? nextBurstDamage / stats.burstDamage : 1;
+  const reloadRatio = stats.reload > 0 ? stats.reload / nextReload : 1;
+  const nextDpm = Math.round(stats.dpm * burstRatio * reloadRatio);
+
+  const nextAmmoCount =
+    stats.ammoCount !== undefined
+      ? Math.round(addPct(stats.ammoCount, base.ammoCount ?? stats.ammoCount, bonuses.ammo))
+      : undefined;
+
+  const ammoRatio =
+    stats.ammoCount && nextAmmoCount !== undefined ? nextAmmoCount / stats.ammoCount : 1;
+  const nextTotalDamage =
+    stats.totalDamage !== undefined
+      ? Math.round(stats.totalDamage * burstRatio * ammoRatio)
+      : undefined;
 
   return {
     ...stats,
-    damage: Math.round(stats.damage * dmgMult),
-    burstDamage: Math.round(stats.burstDamage * dmgMult),
-    dpm: Math.round((stats.dpm * dmgMult) / reloadMult),
-    reload: Number((stats.reload * reloadMult).toFixed(2)),
-    range: Number((stats.range * pctMult(bonuses.range)).toFixed(2)),
-    projectileSpeed: Math.round(stats.projectileSpeed * pctMult(bonuses.maxSpeed)),
+    damage: nextDamage,
+    burstDamage: nextBurstDamage,
+    dpm: nextDpm,
+    reload: nextReload,
+    range: Number(addPct(stats.range, base.range, bonuses.range).toFixed(2)),
+    projectileSpeed: Math.round(
+      addPct(stats.projectileSpeed, base.projectileSpeed, bonuses.maxSpeed)
+    ),
     projectileStartSpeed:
       stats.projectileStartSpeed !== undefined
-        ? Math.round(stats.projectileStartSpeed * pctMult(bonuses.initialSpeed))
+        ? Math.round(
+            addPct(
+              stats.projectileStartSpeed,
+              base.projectileStartSpeed ?? stats.projectileStartSpeed,
+              bonuses.initialSpeed
+            )
+          )
         : undefined,
     projectileHealth:
       stats.projectileHealth !== undefined
-        ? Math.round(stats.projectileHealth * pctMult(bonuses.hp))
+        ? Math.round(
+            addPct(
+              stats.projectileHealth,
+              base.projectileHealth ?? stats.projectileHealth,
+              bonuses.hp
+            )
+          )
         : undefined,
-    ammoCount:
-      stats.ammoCount !== undefined
-        ? Math.round(stats.ammoCount * pctMult(bonuses.ammo))
-        : undefined,
+    ammoCount: nextAmmoCount,
     lockTime:
       stats.lockTime !== undefined
-        ? Number((stats.lockTime * pctMult(bonuses.targetAcquisition)).toFixed(2))
+        ? Number(
+            Math.max(
+              0,
+              addPct(stats.lockTime, base.lockTime ?? stats.lockTime, bonuses.targetAcquisition)
+            ).toFixed(2)
+          )
         : undefined,
-    totalDamage:
-      stats.totalDamage !== undefined
-        ? Math.round(stats.totalDamage * dmgMult * pctMult(bonuses.ammo))
-        : undefined,
+    totalDamage: nextTotalDamage,
   };
 }

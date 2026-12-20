@@ -35,6 +35,7 @@ const STAT_LABEL_MAP: Record<string, string> = {
   oxygenFlat: 'Oxygen reserve',
   smokeFlat: 'Smoke bomb',
   repairRecovery: 'Durability recovery',
+  repairRecoveryTime: 'Recovery time',
   dmg: 'Damage',
   reload: 'Reload time',
   range: 'Range',

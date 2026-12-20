@@ -68,8 +68,8 @@ export function WeaponDetailModal({
 
   const activeStats = rawActiveStats
     ? {
-        base: applyWeaponSpecialization(rawActiveStats.base, specBonuses),
-        max: applyWeaponSpecialization(rawActiveStats.max, specBonuses),
+        base: applyWeaponSpecialization(rawActiveStats.base, specBonuses, rawActiveStats.base),
+        max: applyWeaponSpecialization(rawActiveStats.max, specBonuses, rawActiveStats.base),
       }
     : undefined;
 

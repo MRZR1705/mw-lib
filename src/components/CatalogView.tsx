@@ -360,7 +360,7 @@ export function CatalogView({
 
   const activeCount = subTab === 'ships' ? filteredShips.length : filteredWeapons.length;
   const controlClass =
-    'inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink shadow-[var(--c-shadow-card)] transition-colors duration-150 hover:border-line-strong cursor-pointer';
+    'h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink shadow-[var(--c-shadow-card)] transition-colors duration-150 hover:border-line-strong cursor-pointer';
 
   return (
     <div className="space-y-5">
@@ -391,7 +391,7 @@ export function CatalogView({
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(true)}
-            className={`lg:hidden ${controlClass}`}
+            className={`inline-flex lg:hidden ${controlClass}`}
           >
             <ListFilter className="size-4 text-ink-2" strokeWidth={1.5} />
             <span>Filters</span>
@@ -446,7 +446,7 @@ export function CatalogView({
 
         {/* Sort Controls */}
         <div className="flex items-center gap-2">
-          <label className={controlClass}>
+          <label className={`inline-flex ${controlClass}`}>
             <span className="text-ink-3">Sort</span>
             <select
               value={sortKey}

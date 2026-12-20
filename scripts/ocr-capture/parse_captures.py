@@ -188,6 +188,10 @@ def map_stat_key(label: str, is_pct: bool, is_weapon: bool) -> str | None:
             return "reload"
         if "range" in low:
             return "range"
+        if "durability recovery time" in low:
+            return "repairRecoveryTime"
+        if "durability recovery" in low:
+            return "repairRecovery"
         if "durability" in low or "health" in low:
             return "hp"
         if "ammo" in low:
@@ -199,6 +203,10 @@ def map_stat_key(label: str, is_pct: bool, is_weapon: bool) -> str | None:
             return "maneuver"
         if "view range" in low or "radar" in low:
             return "viewRange"
+        if "durability recovery time" in low:
+            return "repairRecoveryTime"
+        if "durability recovery" in low:
+            return "repairRecovery"
         if "durability" in low or "health" in low:
             return "hp"
         if "speed" in low:

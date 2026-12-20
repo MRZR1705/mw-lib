@@ -56,8 +56,8 @@ export function ShipDetailModal({
   const boostedStats = useMemo(() => {
     if (!ship) return null;
     return {
-      base: applyShipSpecialization(ship.stats.base, specBonuses),
-      max: applyShipSpecialization(ship.stats.max, specBonuses),
+      base: applyShipSpecialization(ship.stats.base, specBonuses, ship.stats.base),
+      max: applyShipSpecialization(ship.stats.max, specBonuses, ship.stats.base),
     };
   }, [ship, specBonuses]);
 

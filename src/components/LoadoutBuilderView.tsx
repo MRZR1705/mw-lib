@@ -132,7 +132,7 @@ export function LoadoutBuilderView({
   const aaDelta = currentSummary.antiAirDpm - stockSummary.antiAirDpm;
 
   const shipStats = useMemo(
-    () => applyShipSpecialization(ship.stats[statMode], shipSpecBonuses),
+    () => applyShipSpecialization(ship.stats[statMode], shipSpecBonuses, ship.stats.base),
     [ship.stats, statMode, shipSpecBonuses]
   );
 
@@ -453,7 +453,11 @@ export function LoadoutBuilderView({
                     ? computeSpecBonuses(weaponSpecDef, slotSpecSel)
                     : {};
                 const wStats = weapon
-                  ? applyWeaponSpecialization(weapon.stats[statMode], weaponSpecBonuses)
+                  ? applyWeaponSpecialization(
+                      weapon.stats[statMode],
+                      weaponSpecBonuses,
+                      weapon.stats.base
+                    )
                   : undefined;
                 const hasActiveWeaponSpec = Boolean(
                   slotSpecSel && (slotSpecSel.skills.length > 0 || slotSpecSel.roles.length > 0)
