@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Search, X } from 'lucide-react';
-import type { Rarity, StatMode, Weapon, WeaponCategory } from '../types/mw';
-import { formatNumber, matchesSearch } from '../utils/calculations';
-import { CategoryBadge, RarityBadge } from './Badges';
+import type { Rarity, StatMode, Weapon, WeaponCategory } from '../../types/mw';
+import { formatNumber, matchesSearch } from '../../utils/calculations';
+import { CategoryBadge, RarityBadge } from '../Badges';
 
 interface WeaponPickerModalProps {
   isOpen: boolean;

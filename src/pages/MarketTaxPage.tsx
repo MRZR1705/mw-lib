@@ -12,7 +12,7 @@ const PRESETS = [
   { label: 'USS Iowa', price: 9500 },
 ];
 
-export function MarketTaxView() {
+export function MarketTaxPage() {
   // Section 1: Selling Net Calculator
   const [sellPrice, setSellPrice] = useState<string>('1350');
   const [costBasis, setCostBasis] = useState<string>('1000');
@@ -206,3 +206,5 @@ export function MarketTaxView() {
     </div>
   );
 }
+
+export default MarketTaxPage;

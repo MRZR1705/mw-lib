@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { GitCompareArrows, Lock, Navigation, ShieldAlert, X } from 'lucide-react';
-import type { SpecializationSelection, StatMode, Weapon } from '../types/mw';
-import { formatNumber } from '../utils/calculations';
+import type { SpecializationSelection, StatMode, Weapon } from '../../types/mw';
+import { formatNumber } from '../../utils/calculations';
 import {
   applyWeaponSpecialization,
   computeSpecBonuses,
   emptySpecializationSelection,
   findWeaponSpecialization,
-} from '../utils/specializations';
-import { CategoryBadge, RarityBadge } from './Badges';
-import { HowToObtain } from './HowToObtain';
-import { SpecializationPanel } from './SpecializationPanel';
+} from '../../utils/specializations';
+import { CategoryBadge, RarityBadge } from '../Badges';
+import { HowToObtain } from '../HowToObtain';
+import { SpecializationPanel } from '../SpecializationPanel';
 
 interface WeaponDetailModalProps {
   weapon: Weapon | null;

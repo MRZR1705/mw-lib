@@ -1,15 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import {
-  Legend,
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-  Tooltip,
-} from 'recharts';
 import {
   Anchor,
   ArrowLeftRight,
@@ -17,11 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   Crosshair,
-  Lock,
-  RotateCcw,
   Search,
-  Sliders,
-  X,
 } from 'lucide-react';
 import { SHIPS } from '../data/ships';
 import { WEAPONS } from '../data/weapons';
@@ -35,9 +20,7 @@ import type {
 } from '../types/mw';
 import {
   calculateLoadoutSummary,
-  formatNumber,
   getDefaultLoadout,
-  getWeaponById,
   WEAPON_CATEGORIES,
 } from '../utils/calculations';
 import {
@@ -50,12 +33,19 @@ import {
   getMaxActiveSkills,
   isEliteActive,
 } from '../utils/specializations';
-import { CategoryBadge, RarityBadge } from './Badges';
-import { ShipPickerModal } from './ShipPickerModal';
-import { SpecializationPanel } from './SpecializationPanel';
-import { WeaponPickerModal } from './WeaponPickerModal';
+import { CategoryBadge, RarityBadge } from '../components/Badges';
+import { CompareLoadoutColumn } from '../components/compare/CompareLoadoutColumn';
+import {
+  CompareResultsSection,
+  type CompareRow,
+  type CompareTextRow,
+} from '../components/compare/CompareResultsSection';
+import { CompareSlotSpecModal } from '../components/compare/CompareSlotSpecModal';
+import { ShipPickerModal } from '../components/modals/ShipPickerModal';
+import { WeaponPickerModal } from '../components/modals/WeaponPickerModal';
+import { SpecializationPanel } from '../components/SpecializationPanel';
 
-interface CompareViewProps {
+interface ComparePageProps {
   statMode: StatMode;
   initialMode?: 'ships' | 'weapons';
   initialShipId?: string;
@@ -75,22 +65,7 @@ interface CompareViewProps {
   }) => void;
 }
 
-interface CompareRow {
-  label: string;
-  a: number;
-  b: number;
-  unit: string;
-  decimals?: number;
-  lowerIsBetter: boolean;
-}
-
-interface CompareTextRow {
-  label: string;
-  a: string;
-  b: string;
-}
-
-export function CompareView({
+export function ComparePage({
   statMode,
   initialMode = 'ships',
   initialShipId,
@@ -100,7 +75,7 @@ export function CompareView({
   initialWeaponCategory,
   initialView = 'stats',
   onSyncState,
-}: CompareViewProps) {
+}: ComparePageProps) {
   const [compareType, setCompareType] = useState<'ships' | 'weapons'>(initialMode);
   const [shipViewMode, setShipViewMode] = useState<'stats' | 'loadout'>(initialView);
   const [shipAId, setShipAId] = useState(initialShipId || SHIPS[0].id);
@@ -145,7 +120,10 @@ export function CompareView({
     return getDefaultLoadout(s);
   });
   const [loadoutB, setLoadoutB] = useState<LoadoutSelection>(() => {
-    const s = SHIPS.find((x) => x.id === (initialShipBId || SHIPS[1]?.id || SHIPS[0].id)) ?? SHIPS[1] ?? SHIPS[0];
+    const s =
+      SHIPS.find((x) => x.id === (initialShipBId || SHIPS[1]?.id || SHIPS[0].id)) ??
+      SHIPS[1] ??
+      SHIPS[0];
     return getDefaultLoadout(s);
   });
   const [slotSpecsA, setSlotSpecsA] = useState<Record<string, SpecializationSelection>>({});
@@ -396,7 +374,7 @@ export function CompareView({
     setWeaponSpecMapB((prev) => ({ ...prev, [weaponB.id]: next }));
   };
 
-  // Single Source of Truth: reuse calculateLoadoutSummary (identical to LoadoutBuilderView)
+  // Single Source of Truth: reuse calculateLoadoutSummary (identical to LoadoutBuilderPage)
   const shipLoadoutSumA = useMemo(
     () => calculateLoadoutSummary(shipA, loadoutA, statMode, false, slotSpecsA),
     [shipA, loadoutA, statMode, slotSpecsA]
@@ -852,152 +830,6 @@ export function CompareView({
     }
   };
 
-  const renderShipLoadoutColumn = (side: 'A' | 'B') => {
-    const ship = side === 'A' ? shipA : shipB;
-    const loadout = side === 'A' ? loadoutA : loadoutB;
-    const slotSpecs = side === 'A' ? slotSpecsA : slotSpecsB;
-    const summary = side === 'A' ? shipLoadoutSumA : shipLoadoutSumB;
-    const dotClass = side === 'A' ? 'bg-cobalt-solid' : 'bg-ink-2';
-
-    return (
-      <div className="bridge-panel rounded-xl p-4 space-y-3 min-w-0">
-        <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <span aria-hidden="true" className={`size-2 rounded-full shrink-0 ${dotClass}`} />
-            <span className="text-sm font-semibold text-ink truncate">
-              {ship.name}
-            </span>
-            <span className="font-mono-stat text-xs text-ink-3 shrink-0">
-              {ship.slots.length} slots
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => handleResetLoadout(side)}
-            className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-line bg-canvas px-2.5 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer shrink-0"
-          >
-            <RotateCcw className="size-3" strokeWidth={1.5} />
-            Reset Loadout
-          </button>
-        </div>
-
-        {/* Slot Rows */}
-        <div className="divide-y divide-line">
-          {ship.slots.map((slot) => {
-            const activeWeaponId = slot.locked
-              ? slot.defaultWeaponId
-              : loadout[slot.id] || slot.defaultWeaponId;
-            const weapon = getWeaponById(activeWeaponId);
-            const specDef = weapon
-              ? findWeaponSpecialization(weapon.id, weapon.name, weapon.category)
-              : null;
-            const specSel = slotSpecs[slot.id] ?? emptySpecializationSelection();
-            const specCount = specSel.skills.length;
-            const maxSkills = specDef ? getMaxActiveSkills(specDef) : 4;
-            const specBonuses = specDef ? computeSpecBonuses(specDef, specSel) : {};
-            const wStats = weapon
-              ? applyWeaponSpecialization(weapon.stats[statMode], specBonuses, weapon.stats.base)
-              : undefined;
-
-            return (
-              <div key={slot.id} className="py-2.5 first:pt-0 last:pb-0 space-y-1.5">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-mono-stat text-xs font-semibold text-ink w-7 shrink-0">
-                    {slot.count}×
-                  </span>
-                  <span className="hidden sm:inline text-xs text-ink-3 w-[98px] truncate shrink-0">
-                    {slot.category}
-                  </span>
-
-                  {slot.locked ? (
-                    <div className="flex-1 min-w-0 flex items-center gap-1.5 rounded-lg bg-raised/70 border border-line px-2.5 py-1.5 text-xs text-ink-2">
-                      <Lock className="size-3 text-ink-3 shrink-0" strokeWidth={1.5} />
-                      <span className="truncate font-medium text-ink">
-                        {weapon?.name ?? slot.defaultWeaponId}
-                      </span>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => openSlotPicker(side, slot)}
-                      className="flex-1 min-w-0 flex items-center justify-between gap-2 rounded-lg bg-canvas hover:bg-raised border border-line px-2.5 py-1.5 text-left text-xs transition-colors duration-150 cursor-pointer"
-                    >
-                      <span className="truncate font-medium text-ink">
-                        {weapon?.name ?? activeWeaponId}
-                      </span>
-                      <ChevronDown className="size-3.5 text-ink-3 shrink-0" strokeWidth={1.5} />
-                    </button>
-                  )}
-
-                  {weapon && specDef ? (
-                    <button
-                      type="button"
-                      onClick={() => setSlotSpecModal({ side, slot, weapon })}
-                      title={`Weapon specialization (${specCount}/${maxSkills})`}
-                      className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2 font-mono-stat text-[11px] transition-colors duration-150 cursor-pointer shrink-0 ${
-                        specCount > 0
-                          ? 'bg-cobalt-soft border-cobalt-border text-cobalt font-medium'
-                          : 'bg-surface border-line text-ink-3 hover:bg-raised hover:text-ink'
-                      }`}
-                    >
-                      <Sliders className="size-3" strokeWidth={1.5} />
-                      <span>
-                        {specCount}/{maxSkills}
-                      </span>
-                    </button>
-                  ) : (
-                    <span
-                      title="No specialization data"
-                      className="inline-flex h-7 items-center rounded-lg border border-line/60 px-2 font-mono-stat text-[11px] text-ink-3/50 shrink-0"
-                    >
-                      —
-                    </span>
-                  )}
-                </div>
-
-                {/* Compact single-line per-slot stats (identical formulas to LoadoutBuilderView) */}
-                {wStats && (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 pl-9 font-mono-stat text-[11px] text-ink-3">
-                    <span>
-                      Burst <strong className="font-medium text-ink-2">{formatNumber(wStats.burstDamage * slot.count)}</strong>
-                    </span>
-                    <span>
-                      DPM <strong className="font-medium text-cobalt">{formatNumber(wStats.dpm * slot.count)}</strong>
-                    </span>
-                    <span>{wStats.reload.toFixed(2)}s</span>
-                    <span>{wStats.range.toFixed(1)} km</span>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Column Footer Summary */}
-        <div className="grid grid-cols-3 gap-2 border-t border-line pt-3 text-xs">
-          <div>
-            <div className="text-[11px] text-ink-3">Total Burst</div>
-            <div className="font-mono-stat font-semibold text-ink">
-              {formatNumber(summary.totalBurstDamage)}
-            </div>
-          </div>
-          <div>
-            <div className="text-[11px] text-ink-3">Sustained DPM</div>
-            <div className="font-mono-stat font-semibold text-cobalt">
-              {formatNumber(summary.totalDpm)}
-            </div>
-          </div>
-          <div>
-            <div className="text-[11px] text-ink-3">Air Defense</div>
-            <div className="font-mono-stat font-semibold text-ink">
-              {formatNumber(summary.antiAirDpm)}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <div className="space-y-6">
       {/* Header & Mode Controls */}
@@ -1040,7 +872,6 @@ export function CompareView({
               </button>
             </div>
 
-            {/* Stats Only vs + Loadout segmented switch (ships mode only) */}
             {compareType === 'ships' && (
               <div
                 role="group"
@@ -1325,7 +1156,7 @@ export function CompareView({
           </div>
         </div>
 
-        {/* Full-width Accordion Ship Specialization Panel (only 1 open at a time) */}
+        {/* Full-width Accordion Ship Specialization Panel */}
         {compareType === 'ships' && openShipSpecPanel && (
           <div className="pt-2">
             {openShipSpecPanel === 'A' && shipSpecDefA && (
@@ -1439,161 +1270,56 @@ export function CompareView({
       {/* 2-Column Side-by-Side Loadout Area (mode=ships & + Loadout active) */}
       {compareType === 'ships' && shipViewMode === 'loadout' && (
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-          {renderShipLoadoutColumn('A')}
-          {renderShipLoadoutColumn('B')}
+          <CompareLoadoutColumn
+            side="A"
+            ship={shipA}
+            loadout={loadoutA}
+            slotSpecs={slotSpecsA}
+            summary={shipLoadoutSumA}
+            statMode={statMode}
+            onResetLoadout={handleResetLoadout}
+            onOpenSlotPicker={openSlotPicker}
+            onOpenSlotSpecModal={setSlotSpecModal}
+          />
+          <CompareLoadoutColumn
+            side="B"
+            ship={shipB}
+            loadout={loadoutB}
+            slotSpecs={slotSpecsB}
+            summary={shipLoadoutSumB}
+            statMode={statMode}
+            onResetLoadout={handleResetLoadout}
+            onOpenSlotPicker={openSlotPicker}
+            onOpenSlotSpecModal={setSlotSpecModal}
+          />
         </section>
       )}
 
-      {/* Radar Chart (Sticky Left) + Complete Side-by-Side Stat Table (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 lg:sticky lg:top-20 bridge-panel rounded-xl p-5 flex flex-col justify-between">
-          <div>
-            <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
-              Performance profile
-            </h3>
-            <p className="text-xs text-ink-3 mt-0.5">
-              Normalized 0–100 index relative to{' '}
-              {compareType === 'ships' ? 'all ships' : `${weaponCategory} peers`} ({statMode})
-            </p>
-          </div>
-
-          <div className="h-72 w-full mt-3">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="72%" data={activeRadar}>
-                <PolarGrid stroke="var(--c-line)" />
-                <PolarAngleAxis
-                  dataKey="metric"
-                  tick={{ fill: 'var(--c-ink-2)', fontSize: 12, fontWeight: 500 }}
-                />
-                <PolarRadiusAxis
-                  angle={30}
-                  domain={[0, 100]}
-                  tick={false}
-                  axisLine={false}
-                />
-                <Radar
-                  name={labelA}
-                  dataKey="A"
-                  stroke="var(--c-cobalt)"
-                  fill="var(--c-cobalt-solid)"
-                  fillOpacity={0.2}
-                  strokeWidth={2}
-                />
-                <Radar
-                  name={labelB}
-                  dataKey="B"
-                  stroke="var(--c-ink-2)"
-                  fill="var(--c-ink-3)"
-                  fillOpacity={0.16}
-                  strokeWidth={2}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'var(--c-surface)',
-                    borderColor: 'var(--c-line-strong)',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                    color: 'var(--c-ink)',
-                    boxShadow: 'var(--c-shadow-overlay)',
-                  }}
-                />
-                <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }} />
-              </RadarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 bridge-panel rounded-xl p-5 overflow-x-auto">
-          <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink mb-4">
-            Head-to-head specifications
-          </h3>
-
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-line text-xs text-ink-3">
-                <th className="py-2.5 pr-3 font-medium">Metric</th>
-                <th className="py-2.5 px-3 text-right font-medium text-cobalt">
-                  <span>{labelA}</span>
-                  {compareType === 'ships' && shipSpecA.skills.length > 0 && (
-                    <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
-                      ({shipSpecA.skills.length} skills)
-                    </span>
-                  )}
-                  {isMissileCompare && weaponSpecA.skills.length > 0 && (
-                    <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
-                      ({weaponSpecA.skills.length} skills)
-                    </span>
-                  )}
-                </th>
-                <th className="py-2.5 px-3 text-right font-medium text-ink">
-                  <span>{labelB}</span>
-                  {compareType === 'ships' && shipSpecB.skills.length > 0 && (
-                    <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
-                      ({shipSpecB.skills.length} skills)
-                    </span>
-                  )}
-                  {isMissileCompare && weaponSpecB.skills.length > 0 && (
-                    <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
-                      ({weaponSpecB.skills.length} skills)
-                    </span>
-                  )}
-                </th>
-                <th className="py-2.5 pl-3 text-right font-medium">Delta (A − B)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line text-sm">
-              {activeRows.map((row) => {
-                const diff = row.a - row.b;
-                const decimals = row.decimals ?? 0;
-                const fmtVal = (v: number) =>
-                  decimals > 0 ? v.toFixed(decimals) : formatNumber(v);
-
-                const isZero = Math.abs(diff) < 0.001;
-                const isABetter = row.lowerIsBetter ? diff < 0 : diff > 0;
-                const sign = diff > 0 ? '+' : '';
-
-                return (
-                  <tr key={row.label} className="hover:bg-canvas/70 transition-colors">
-                    <td className="py-2.5 pr-3 text-[13px] text-ink-2">{row.label}</td>
-                    <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] font-medium text-ink">
-                      {fmtVal(row.a)}
-                      {row.unit}
-                    </td>
-                    <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] text-ink-2">
-                      {fmtVal(row.b)}
-                      {row.unit}
-                    </td>
-                    <td className="py-2.5 pl-3 text-right font-mono-stat text-xs font-medium">
-                      {isZero ? (
-                        <span className="text-ink-3">0{row.unit}</span>
-                      ) : (
-                        <span className={isABetter ? 'text-pos' : 'text-neg'}>
-                          {sign}
-                          {fmtVal(diff)}
-                          {row.unit}
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-
-              {activeTextRows.map((tr) => (
-                <tr key={tr.label} className="hover:bg-canvas/70 transition-colors">
-                  <td className="py-2.5 pr-3 text-[13px] text-ink-2">{tr.label}</td>
-                  <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] font-medium text-ink">
-                    {tr.a}
-                  </td>
-                  <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] text-ink-2">
-                    {tr.b}
-                  </td>
-                  <td className="py-2.5 pl-3 text-right text-xs text-ink-3">—</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      {/* Radar Chart + Complete Head-to-Head Specifications Table */}
+      <CompareResultsSection
+        compareType={compareType}
+        weaponCategory={weaponCategory}
+        statMode={statMode}
+        labelA={labelA}
+        labelB={labelB}
+        skillsCountA={
+          compareType === 'ships'
+            ? shipSpecA.skills.length
+            : isMissileCompare
+              ? weaponSpecA.skills.length
+              : 0
+        }
+        skillsCountB={
+          compareType === 'ships'
+            ? shipSpecB.skills.length
+            : isMissileCompare
+              ? weaponSpecB.skills.length
+              : 0
+        }
+        radarData={activeRadar}
+        rows={activeRows}
+        textRows={activeTextRows}
+      />
 
       {/* Ship Picker Modal for Compare A / B */}
       <ShipPickerModal
@@ -1651,74 +1377,15 @@ export function CompareView({
       />
 
       {/* Weapon Specialization Modal per Slot */}
-      <AnimatePresence>
-        {slotSpecModal && modalWeaponSpecDef && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => setSlotSpecModal(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--c-backdrop)] backdrop-blur-[2px] p-4"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="bridge-panel w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl"
-            >
-              <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  {slotSpecModal.weapon.imageUrl && (
-                    <img
-                      src={slotSpecModal.weapon.imageUrl}
-                      alt={slotSpecModal.weapon.name}
-                      className="size-11 rounded-lg object-cover bg-raised border border-line shrink-0"
-                    />
-                  )}
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap text-xs text-ink-3">
-                      <span className="font-mono-stat font-medium text-ink">
-                        Unit {slotSpecModal.side}
-                      </span>
-                      <span>·</span>
-                      <span className="font-mono-stat">{slotSpecModal.slot.count}×</span>
-                      <span>{slotSpecModal.slot.category}</span>
-                      {slotSpecModal.slot.locked && (
-                        <span className="inline-flex items-center gap-1">
-                          <Lock className="size-3" strokeWidth={1.5} />
-                          Locked
-                        </span>
-                      )}
-                    </div>
-                    <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink truncate">
-                      {slotSpecModal.weapon.name}
-                    </h2>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setSlotSpecModal(null)}
-                  aria-label="Close weapon specialization modal"
-                  className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-canvas text-ink-3 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer shrink-0"
-                >
-                  <X className="size-4" strokeWidth={1.5} />
-                </button>
-              </div>
-
-              <SpecializationPanel
-                kind="weapon"
-                definition={modalWeaponSpecDef}
-                selection={modalWeaponSpecSel}
-                onChange={updateModalWeaponSpec}
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <CompareSlotSpecModal
+        target={slotSpecModal}
+        definition={modalWeaponSpecDef}
+        selection={modalWeaponSpecSel}
+        onChange={updateModalWeaponSpec}
+        onClose={() => setSlotSpecModal(null)}
+      />
     </div>
   );
 }
+
+export default ComparePage;

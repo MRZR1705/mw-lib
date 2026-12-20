@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Coins,
@@ -11,10 +11,11 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { CatalogView } from './components/CatalogView';
-import { CompareView } from './components/CompareView';
-import { LoadoutBuilderView } from './components/LoadoutBuilderView';
-import { MarketTaxView } from './components/MarketTaxView';
+const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const ComparePage = lazy(() => import('./pages/ComparePage'));
+const LoadoutBuilderPage = lazy(() => import('./pages/LoadoutBuilderPage'));
+const MarketTaxPage = lazy(() => import('./pages/MarketTaxPage'));
+import { PageSkeleton } from './components/PageSkeleton';
 import { SHIPS } from './data/ships';
 import { WEAPONS } from './data/weapons';
 import type { StatMode, WeaponCategory } from './types/mw';
@@ -263,12 +264,21 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-xs">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-x-5 gap-y-2 py-2 lg:py-0 lg:h-14">
           {/* Logo */}
-          <div className="order-1 flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            aria-label="Go to Database home"
+            onClick={() => {
+              setCatalogSearch('');
+              if (activeTab !== 'catalog') navigateToTab('catalog');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="order-1 flex items-center gap-2.5 shrink-0 rounded-lg px-1.5 py-1 -ml-1.5 text-left transition-opacity duration-150 hover:opacity-80 cursor-pointer"
+          >
             <Radar className="size-[18px] text-cobalt" strokeWidth={1.5} aria-hidden="true" />
             <h1 className="text-[15px] font-semibold leading-none tracking-[-0.01em] text-ink">
               MW Command Hub
             </h1>
-          </div>
+          </button>
 
           {/* Primary Nav */}
           <nav
@@ -363,45 +373,47 @@ export function App() {
             exit={{ opacity: 0, transition: { duration: 0.12 } }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            {activeTab === 'catalog' && (
-              <CatalogView
-                statMode={statMode}
-                externalSearch={catalogSearch}
-                onExternalSearchChange={setCatalogSearch}
-                onOpenInBuilder={handleOpenInBuilder}
-                onCompareShip={handleCompareShip}
-                onCompareWeapon={handleCompareWeapon}
-              />
-            )}
-            {activeTab === 'builder' && (
-              <LoadoutBuilderView
-                statMode={statMode}
-                selectedShipId={builderShipId}
-                onSelectShip={setBuilderShipId}
-              />
-            )}
-            {activeTab === 'compare' && (
-              <CompareView
-                statMode={statMode}
-                initialMode={compareMode}
-                initialShipId={compareShipAId}
-                initialShipBId={compareShipBId}
-                initialWeaponId={compareWeaponAId}
-                initialWeaponBId={compareWeaponBId}
-                initialWeaponCategory={compareWeaponCat}
-                initialView={compareView}
-                onSyncState={(next) => {
-                  setCompareMode(next.mode);
-                  setCompareShipAId(next.shipAId);
-                  setCompareShipBId(next.shipBId);
-                  setCompareWeaponAId(next.weaponAId);
-                  setCompareWeaponBId(next.weaponBId);
-                  setCompareWeaponCat(next.weaponCategory);
-                  setCompareView(next.view);
-                }}
-              />
-            )}
-            {activeTab === 'market' && <MarketTaxView />}
+            <Suspense fallback={<PageSkeleton tab={activeTab} />}>
+              {activeTab === 'catalog' && (
+                <CatalogPage
+                  statMode={statMode}
+                  externalSearch={catalogSearch}
+                  onExternalSearchChange={setCatalogSearch}
+                  onOpenInBuilder={handleOpenInBuilder}
+                  onCompareShip={handleCompareShip}
+                  onCompareWeapon={handleCompareWeapon}
+                />
+              )}
+              {activeTab === 'builder' && (
+                <LoadoutBuilderPage
+                  statMode={statMode}
+                  selectedShipId={builderShipId}
+                  onSelectShip={setBuilderShipId}
+                />
+              )}
+              {activeTab === 'compare' && (
+                <ComparePage
+                  statMode={statMode}
+                  initialMode={compareMode}
+                  initialShipId={compareShipAId}
+                  initialShipBId={compareShipBId}
+                  initialWeaponId={compareWeaponAId}
+                  initialWeaponBId={compareWeaponBId}
+                  initialWeaponCategory={compareWeaponCat}
+                  initialView={compareView}
+                  onSyncState={(next) => {
+                    setCompareMode(next.mode);
+                    setCompareShipAId(next.shipAId);
+                    setCompareShipBId(next.shipBId);
+                    setCompareWeaponAId(next.weaponAId);
+                    setCompareWeaponBId(next.weaponBId);
+                    setCompareWeaponCat(next.weaponCategory);
+                    setCompareView(next.view);
+                  }}
+                />
+              )}
+              {activeTab === 'market' && <MarketTaxPage />}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>

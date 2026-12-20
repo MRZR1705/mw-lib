@@ -27,9 +27,9 @@ import {
   matchesSearch,
   WEAPON_CATEGORIES,
 } from '../utils/calculations';
-import { HowToObtain } from './HowToObtain';
-import { ShipDetailModal } from './ShipDetailModal';
-import { WeaponDetailModal } from './WeaponDetailModal';
+import { HowToObtain } from '../components/HowToObtain';
+import { ShipDetailModal } from '../components/modals/ShipDetailModal';
+import { WeaponDetailModal } from '../components/modals/WeaponDetailModal';
 
 interface CatalogViewProps {
   statMode: StatMode;
@@ -62,7 +62,7 @@ const TIERS: Array<'All' | Tier> = ['All', 3, 2, 1];
 
 const RARITIES: Array<'All' | Rarity> = ['All', 'Common', 'Rare', 'Epic', 'Legendary'];
 
-export function CatalogView({
+export function CatalogPage({
   statMode,
   externalSearch,
   onExternalSearchChange,
@@ -1039,3 +1039,5 @@ function WeaponCard({
     </article>
   );
 }
+
+export default CatalogPage;

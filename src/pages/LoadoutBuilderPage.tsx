@@ -43,13 +43,13 @@ import {
   findShipSpecialization,
   findWeaponSpecialization,
 } from '../utils/specializations';
-import { RarityBadge } from './Badges';
-import { HowToObtain } from './HowToObtain';
-import { ShipPickerModal } from './ShipPickerModal';
-import { SpecializationPanel } from './SpecializationPanel';
-import { StatBar } from './StatBar';
-import { WeaponDetailModal } from './WeaponDetailModal';
-import { WeaponPickerModal } from './WeaponPickerModal';
+import { RarityBadge } from '../components/Badges';
+import { HowToObtain } from '../components/HowToObtain';
+import { ShipPickerModal } from '../components/modals/ShipPickerModal';
+import { SpecializationPanel } from '../components/SpecializationPanel';
+import { StatBar } from '../components/StatBar';
+import { WeaponDetailModal } from '../components/modals/WeaponDetailModal';
+import { WeaponPickerModal } from '../components/modals/WeaponPickerModal';
 
 interface LoadoutBuilderViewProps {
   statMode: StatMode;
@@ -57,7 +57,7 @@ interface LoadoutBuilderViewProps {
   onSelectShip: (shipId: string) => void;
 }
 
-export function LoadoutBuilderView({
+export function LoadoutBuilderPage({
   statMode,
   selectedShipId,
   onSelectShip,
@@ -784,3 +784,5 @@ function KpiCard({
     </div>
   );
 }
+
+export default LoadoutBuilderPage;

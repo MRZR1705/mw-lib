@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Wrench, X } from 'lucide-react';
-import type { Ship, SpecializationSelection, StatMode } from '../types/mw';
-import { formatNumber } from '../utils/calculations';
+import type { Ship, SpecializationSelection, StatMode } from '../../types/mw';
+import { formatNumber } from '../../utils/calculations';
 import {
   applyShipSpecialization,
   computeSpecBonuses,
   emptySpecializationSelection,
   findShipSpecialization,
-} from '../utils/specializations';
-import { RarityBadge } from './Badges';
-import { HowToObtain } from './HowToObtain';
-import { SpecializationPanel } from './SpecializationPanel';
+} from '../../utils/specializations';
+import { RarityBadge } from '../Badges';
+import { HowToObtain } from '../HowToObtain';
+import { SpecializationPanel } from '../SpecializationPanel';
 
 interface ShipDetailModalProps {
   ship: Ship | null;
