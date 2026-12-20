@@ -40,9 +40,9 @@ export function CompareSlotSpecModal({
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="bridge-panel w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl"
+            className="bridge-panel w-full max-w-5xl max-h-[90vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
+            <div className="shrink-0 flex items-start justify-between gap-4 border-b border-line px-5 sm:px-6 py-4 bg-surface">
               <div className="flex items-center gap-3 min-w-0">
                 {target.weapon.imageUrl && (
                   <img
@@ -82,12 +82,14 @@ export function CompareSlotSpecModal({
               </button>
             </div>
 
-            <SpecializationPanel
-              kind="weapon"
-              definition={definition}
-              selection={selection}
-              onChange={onChange}
-            />
+            <div className="flex-1 overflow-y-auto modal-scrollbar p-5 sm:p-6">
+              <SpecializationPanel
+                kind="weapon"
+                definition={definition}
+                selection={selection}
+                onChange={onChange}
+              />
+            </div>
           </motion.div>
         </motion.div>
       )}

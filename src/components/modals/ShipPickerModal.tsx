@@ -196,7 +196,7 @@ export function ShipPickerModal({
             </div>
 
             {/* Scrollable Ship List */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-canvas/50">
+            <div className="flex-1 overflow-y-auto modal-scrollbar p-3 space-y-2 bg-canvas/50">
               {filtered.slice(0, 80).map((s) => {
                 const stats = s.stats[statMode];
                 const isSelected = s.id === currentShipId;

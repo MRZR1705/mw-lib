@@ -167,7 +167,7 @@ export function WeaponPickerModal({
             </div>
 
             {/* Scrollable List */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-2 bg-canvas/50">
+            <div className="flex-1 overflow-y-auto modal-scrollbar p-3 space-y-2 bg-canvas/50">
               {filtered.map((w) => {
                 const stats = w.stats[statMode];
                 const isSelected = w.id === currentWeaponId;

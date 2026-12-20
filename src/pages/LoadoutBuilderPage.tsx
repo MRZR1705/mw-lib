@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -9,11 +9,15 @@ import {
   YAxis,
 } from 'recharts';
 import {
+  Bookmark,
+  BookmarkPlus,
+  Check,
   ChevronDown,
   Eye,
   Lock,
   RotateCcw,
   Search,
+  Share2,
   Sliders,
   Unlock,
   Zap,
@@ -46,20 +50,45 @@ import {
 import { RarityBadge } from '../components/Badges';
 import { HowToObtain } from '../components/HowToObtain';
 import { ShipPickerModal } from '../components/modals/ShipPickerModal';
+import { SaveBuildModal } from '../components/modals/SaveBuildModal';
+import { SavedBuildsModal } from '../components/modals/SavedBuildsModal';
 import { SpecializationPanel } from '../components/SpecializationPanel';
 import { StatBar } from '../components/StatBar';
 import { WeaponDetailModal } from '../components/modals/WeaponDetailModal';
 import { WeaponPickerModal } from '../components/modals/WeaponPickerModal';
+import {
+  buildShareUrl,
+  createBuildSharePayload,
+  decodeBuildPayload,
+  type BuildSharePayload,
+} from '../utils/buildShare';
+import {
+  decodeSpecSelection,
+  deleteBuild,
+  encodeSpecSelection,
+  generateBuildId,
+  getSavedBuilds,
+  saveBuild,
+  type SavedBuild,
+} from '../utils/savedBuilds';
 
 interface LoadoutBuilderViewProps {
   statMode: StatMode;
   selectedShipId: string;
+  sharedBuildParam?: string;
+  sharedCompactPayload?: BuildSharePayload | null;
+  sharedCompactHash?: string;
+  onSharedBuildChange?: (encoded: string) => void;
   onSelectShip: (shipId: string) => void;
 }
 
 export function LoadoutBuilderPage({
   statMode,
   selectedShipId,
+  sharedBuildParam,
+  sharedCompactPayload,
+  sharedCompactHash,
+  onSharedBuildChange,
   onSelectShip,
 }: LoadoutBuilderViewProps) {
   const ship = useMemo(
@@ -74,6 +103,27 @@ export function LoadoutBuilderPage({
   const [inspectSlot, setInspectSlot] = useState<{ slotId: string; weapon: Weapon } | null>(null);
   const [pickerSlot, setPickerSlot] = useState<WeaponSlot | null>(null);
   const [showShipPicker, setShowShipPicker] = useState(false);
+
+  // Saved builds (My Hangar) state
+  const [savedBuilds, setSavedBuilds] = useState<SavedBuild[]>(() => getSavedBuilds());
+  const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [showSavedModal, setShowSavedModal] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+  const pendingLoadBuildRef = useRef<SavedBuild | null>(null);
+  const lastAppliedSharedRef = useRef<string>('');
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const activeBuild = useMemo(
+    () => (activeBuildId ? savedBuilds.find((b) => b.id === activeBuildId) ?? null : null),
+    [activeBuildId, savedBuilds]
+  );
 
   useEffect(() => {
     const onPopState = () => {
@@ -100,12 +150,153 @@ export function LoadoutBuilderPage({
     setPickerSlot(slot);
   };
 
+  const applySavedBuildToState = (build: SavedBuild, targetShip: typeof ship) => {
+    const defaults = getDefaultLoadout(targetShip);
+    const mergedSlots: LoadoutSelection = { ...defaults };
+    for (const slot of targetShip.slots) {
+      if (slot.locked) {
+        mergedSlots[slot.id] = slot.defaultWeaponId;
+      } else if (build.slots[slot.id]) {
+        mergedSlots[slot.id] = build.slots[slot.id];
+      }
+    }
+    const nextWeaponSpecs: Record<string, SpecializationSelection> = {};
+    for (const [slotId, codes] of Object.entries(build.weaponSpecs || {})) {
+      const decoded = decodeSpecSelection(codes);
+      if (decoded.skills.length > 0) nextWeaponSpecs[slotId] = decoded;
+    }
+    setLoadout(mergedSlots);
+    setShipSpec(decodeSpecSelection(build.shipSpecs));
+    setSlotWeaponSpecs(nextWeaponSpecs);
+    setActiveBuildId(build.id);
+    setShowShipSpec(false);
+  };
+
   useEffect(() => {
+    const pending = pendingLoadBuildRef.current;
+    if (pending && pending.shipId === ship.id) {
+      pendingLoadBuildRef.current = null;
+      applySavedBuildToState(pending, ship);
+      return;
+    }
+    if (sharedCompactHash && sharedCompactPayload && sharedCompactHash !== lastAppliedSharedRef.current) {
+      lastAppliedSharedRef.current = sharedCompactHash;
+      const defaults = getDefaultLoadout(ship);
+      const mergedSlots: LoadoutSelection = { ...defaults, ...(sharedCompactPayload.w ?? {}) };
+      const nextWeaponSpecs: Record<string, SpecializationSelection> = {};
+      if (sharedCompactPayload.ws) {
+        for (const [slotId, codes] of Object.entries(sharedCompactPayload.ws)) {
+          const sel = decodeSpecSelection(codes);
+          if (sel.skills.length > 0) nextWeaponSpecs[slotId] = sel;
+        }
+      }
+      setLoadout(mergedSlots);
+      setShipSpec(decodeSpecSelection(sharedCompactPayload.ss));
+      setSlotWeaponSpecs(nextWeaponSpecs);
+      setActiveBuildId(null);
+      setShowShipSpec(false);
+      return;
+    }
+    if (sharedBuildParam && sharedBuildParam !== lastAppliedSharedRef.current) {
+      lastAppliedSharedRef.current = sharedBuildParam;
+      const decoded = decodeBuildPayload(sharedBuildParam, ship.id);
+      const defaults = getDefaultLoadout(ship);
+      const mergedSlots: LoadoutSelection = { ...defaults, ...(decoded.w ?? {}) };
+      const nextWeaponSpecs: Record<string, SpecializationSelection> = {};
+      if (decoded.ws) {
+        for (const [slotId, codes] of Object.entries(decoded.ws)) {
+          const sel = decodeSpecSelection(codes);
+          if (sel.skills.length > 0) nextWeaponSpecs[slotId] = sel;
+        }
+      }
+      setLoadout(mergedSlots);
+      setShipSpec(decodeSpecSelection(decoded.ss));
+      setSlotWeaponSpecs(nextWeaponSpecs);
+      setActiveBuildId(null);
+      setShowShipSpec(false);
+      return;
+    }
     setLoadout(getDefaultLoadout(ship));
     setShipSpec(emptySpecializationSelection());
     setSlotWeaponSpecs({});
+    setActiveBuildId(null);
     setShowShipSpec(false);
-  }, [ship]);
+  }, [ship, sharedBuildParam, sharedCompactHash, sharedCompactPayload]);
+
+  const serializeCurrentBuild = (id: string, name: string): SavedBuild => {
+    const weaponSpecs: Record<string, number[]> = {};
+    for (const [slotId, sel] of Object.entries(slotWeaponSpecs)) {
+      const encoded = encodeSpecSelection(sel);
+      if (encoded.length > 0) weaponSpecs[slotId] = encoded;
+    }
+    return {
+      id,
+      name,
+      shipId: ship.id,
+      slots: { ...loadout },
+      shipSpecs: encodeSpecSelection(shipSpec),
+      weaponSpecs,
+      updatedAt: Date.now(),
+    };
+  };
+
+  const handleSaveNewBuild = (name: string) => {
+    const next = serializeCurrentBuild(generateBuildId(), name);
+    setSavedBuilds(saveBuild(next));
+    setActiveBuildId(next.id);
+  };
+
+  const handleUpdateExistingBuild = (name: string) => {
+    const id = activeBuildId ?? generateBuildId();
+    const next = serializeCurrentBuild(id, name);
+    setSavedBuilds(saveBuild(next));
+    setActiveBuildId(next.id);
+  };
+
+  const handleLoadSavedBuild = (build: SavedBuild) => {
+    const targetShip = SHIPS.find((s) => s.id === build.shipId);
+    if (!targetShip) return;
+    if (targetShip.id === ship.id) {
+      applySavedBuildToState(build, targetShip);
+    } else {
+      pendingLoadBuildRef.current = build;
+      onSelectShip(targetShip.id);
+    }
+  };
+
+  const handleDeleteSavedBuild = (id: string) => {
+    setSavedBuilds(deleteBuild(id));
+    if (activeBuildId === id) setActiveBuildId(null);
+  };
+
+  const handleShareBuild = async () => {
+    const payload = createBuildSharePayload({
+      ship,
+      slots: loadout,
+      shipSpec,
+      weaponSpecs: slotWeaponSpecs,
+    });
+    const url = buildShareUrl({
+      shipId: ship.id,
+      statMode,
+      payload,
+    });
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setShareCopied(true);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => setShareCopied(false), 2000);
+  };
 
   const shipSpecDef = useMemo(
     () => findShipSpecialization(ship.id, ship.name, ship.shipClass),
@@ -149,6 +340,8 @@ export function LoadoutBuilderPage({
     setLoadout(getDefaultLoadout(ship));
     setShipSpec(emptySpecializationSelection());
     setSlotWeaponSpecs({});
+    setActiveBuildId(null);
+    onSharedBuildChange?.('');
   };
 
   const handleAutoMaxDpm = () => {
@@ -235,8 +428,44 @@ export function LoadoutBuilderPage({
           </button>
           <button
             type="button"
+            onClick={handleShareBuild}
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
+          >
+            {shareCopied ? (
+              <>
+                <Check className="size-4 text-pos" strokeWidth={1.8} />
+                Link Copied!
+              </>
+            ) : (
+              <>
+                <Share2 className="size-4" strokeWidth={1.5} />
+                Share Build
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowSaveModal(true)}
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
+          >
+            <BookmarkPlus className="size-4" strokeWidth={1.5} />
+            Save Build
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSavedBuilds(getSavedBuilds());
+              setShowSavedModal(true);
+            }}
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
+          >
+            <Bookmark className="size-4" strokeWidth={1.5} />
+            Saved Builds ({savedBuilds.length})
+          </button>
+          <button
+            type="button"
             onClick={handleReset}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
           >
             <RotateCcw className="size-4" strokeWidth={1.5} />
             Reset
@@ -737,6 +966,27 @@ export function LoadoutBuilderPage({
             setShowShipPicker(false);
           }
         }}
+      />
+
+      <SaveBuildModal
+        isOpen={showSaveModal}
+        defaultName={`${ship.name} - Custom`}
+        editingBuildName={activeBuild && activeBuild.shipId === ship.id ? activeBuild.name : null}
+        onSaveNew={handleSaveNewBuild}
+        onUpdateExisting={
+          activeBuild && activeBuild.shipId === ship.id ? handleUpdateExistingBuild : undefined
+        }
+        onClose={() => setShowSaveModal(false)}
+      />
+
+      <SavedBuildsModal
+        isOpen={showSavedModal}
+        builds={savedBuilds}
+        activeBuildId={activeBuildId}
+        statMode={statMode}
+        onLoad={handleLoadSavedBuild}
+        onDelete={handleDeleteSavedBuild}
+        onClose={() => setShowSavedModal(false)}
       />
     </div>
   );

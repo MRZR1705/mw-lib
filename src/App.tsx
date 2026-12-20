@@ -19,11 +19,48 @@ import { PageSkeleton } from './components/PageSkeleton';
 import { SHIPS } from './data/ships';
 import { WEAPONS } from './data/weapons';
 import type { StatMode, WeaponCategory } from './types/mw';
+import {
+  isCompactShareHash,
+  parseCompactShareHash,
+  type BuildSharePayload,
+} from './utils/buildShare';
 
 type MainTab = 'catalog' | 'builder' | 'compare' | 'market';
 
 function parseHashState() {
-  const raw = window.location.hash.replace(/^#/, '');
+  const fullHash = window.location.hash;
+  if (isCompactShareHash(fullHash)) {
+    const compact = parseCompactShareHash(fullHash);
+    if (compact) {
+      return {
+        tab: 'builder' as MainTab,
+        stat: compact.statMode,
+        ship: compact.shipId,
+        mode: 'ships' as const,
+        a: '',
+        b: '',
+        cat: undefined as WeaponCategory | undefined,
+        view: 'stats' as const,
+        compactPayload: compact.payload as BuildSharePayload | null,
+        compactHash: fullHash,
+      };
+    }
+    // Corrupt/invalid #b/... link: safely fall back to builder default without crashing
+    return {
+      tab: 'builder' as MainTab,
+      stat: 'max' as StatMode,
+      ship: SHIPS[0].id,
+      mode: 'ships' as const,
+      a: '',
+      b: '',
+      cat: undefined as WeaponCategory | undefined,
+      view: 'stats' as const,
+      compactPayload: null as BuildSharePayload | null,
+      compactHash: '',
+    };
+  }
+
+  const raw = fullHash.replace(/^#/, '');
   const [tabPart, queryPart] = raw.split('?');
   const params = new URLSearchParams(queryPart || '');
   const tab: MainTab =
@@ -35,7 +72,18 @@ function parseHashState() {
   const b = params.get('b') || '';
   const cat = (params.get('cat') as WeaponCategory | null) || undefined;
   const view: 'stats' | 'loadout' = params.get('view') === 'loadout' ? 'loadout' : 'stats';
-  return { tab, stat, ship, mode, a, b, cat, view };
+  return {
+    tab,
+    stat,
+    ship,
+    mode,
+    a,
+    b,
+    cat,
+    view,
+    compactPayload: null as BuildSharePayload | null,
+    compactHash: '',
+  };
 }
 
 function buildHashUrl(
@@ -65,6 +113,13 @@ export function App() {
   const [builderShipId, setBuilderShipId] = useState<string>(
     initial.ship && SHIPS.some((s) => s.id === initial.ship) ? initial.ship : SHIPS[0].id
   );
+  const [builderBuildParam, setBuilderBuildParam] = useState<string>(
+    initial.tab === 'builder' && !initial.compactHash ? initial.b : ''
+  );
+  const [builderCompactPayload, setBuilderCompactPayload] = useState<BuildSharePayload | null>(
+    initial.compactPayload
+  );
+  const [builderCompactHash, setBuilderCompactHash] = useState<string>(initial.compactHash);
   const [compareMode, setCompareMode] = useState<'ships' | 'weapons'>(initial.mode);
   const [compareShipAId, setCompareShipAId] = useState<string>(
     initial.mode === 'ships' && initial.a && SHIPS.some((s) => s.id === initial.a)
@@ -121,7 +176,14 @@ export function App() {
       const parsed = parseHashState();
       setActiveTab(parsed.tab);
       setStatMode(parsed.stat);
-      if (parsed.ship && SHIPS.some((s) => s.id === parsed.ship)) {
+      if (parsed.tab === 'builder') {
+        if (parsed.ship && SHIPS.some((s) => s.id === parsed.ship)) {
+          setBuilderShipId(parsed.ship);
+        }
+        setBuilderBuildParam(parsed.compactHash ? '' : parsed.b);
+        setBuilderCompactPayload(parsed.compactPayload);
+        setBuilderCompactHash(parsed.compactHash);
+      } else if (parsed.ship && SHIPS.some((s) => s.id === parsed.ship)) {
         setBuilderShipId(parsed.ship);
       }
       setCompareMode(parsed.mode);
@@ -145,7 +207,15 @@ export function App() {
     if (window.history.state?.modal) return;
     let url = `#${activeTab}`;
     if (activeTab === 'builder') {
-      url = buildHashUrl('builder', { ship: builderShipId, stat: statMode });
+      if (builderCompactHash) {
+        url = builderCompactHash;
+      } else {
+        url = buildHashUrl('builder', {
+          ship: builderShipId,
+          stat: statMode,
+          b: builderBuildParam || undefined,
+        });
+      }
     } else if (activeTab === 'compare') {
       url =
         compareMode === 'ships'
@@ -174,6 +244,8 @@ export function App() {
     activeTab,
     statMode,
     builderShipId,
+    builderBuildParam,
+    builderCompactHash,
     compareMode,
     compareShipAId,
     compareShipBId,
@@ -199,7 +271,12 @@ export function App() {
       const nextCompareShipA = extra?.compareShipId ?? compareShipAId;
       const nextCompareWeaponA = extra?.compareWeaponId ?? compareWeaponAId;
 
-      if (extra?.builderShipId) setBuilderShipId(extra.builderShipId);
+      if (extra?.builderShipId) {
+        setBuilderShipId(extra.builderShipId);
+        setBuilderBuildParam('');
+        setBuilderCompactPayload(null);
+        setBuilderCompactHash('');
+      }
       if (extra?.compareMode) setCompareMode(extra.compareMode);
       if (extra?.compareShipId) setCompareShipAId(extra.compareShipId);
       if (extra?.compareWeaponId) {
@@ -211,7 +288,15 @@ export function App() {
       setActiveTab(tab);
       let url = `#${tab}`;
       if (tab === 'builder') {
-        url = buildHashUrl('builder', { ship: nextBuilderShip, stat: statMode });
+        if (!extra?.builderShipId && builderCompactHash) {
+          url = builderCompactHash;
+        } else {
+          url = buildHashUrl('builder', {
+            ship: nextBuilderShip,
+            stat: statMode,
+            b: extra?.builderShipId ? undefined : builderBuildParam || undefined,
+          });
+        }
       } else if (tab === 'compare') {
         url =
           nextCompareMode === 'ships'
@@ -236,6 +321,8 @@ export function App() {
     },
     [
       builderShipId,
+      builderBuildParam,
+      builderCompactHash,
       compareMode,
       compareShipAId,
       compareShipBId,
@@ -388,7 +475,22 @@ export function App() {
                 <LoadoutBuilderPage
                   statMode={statMode}
                   selectedShipId={builderShipId}
-                  onSelectShip={setBuilderShipId}
+                  sharedBuildParam={builderBuildParam}
+                  sharedCompactPayload={builderCompactPayload}
+                  sharedCompactHash={builderCompactHash}
+                  onSharedBuildChange={(encoded) => {
+                    setBuilderBuildParam(encoded);
+                    if (!encoded) {
+                      setBuilderCompactPayload(null);
+                      setBuilderCompactHash('');
+                    }
+                  }}
+                  onSelectShip={(nextShipId) => {
+                    setBuilderShipId(nextShipId);
+                    setBuilderBuildParam('');
+                    setBuilderCompactPayload(null);
+                    setBuilderCompactHash('');
+                  }}
                 />
               )}
               {activeTab === 'compare' && (

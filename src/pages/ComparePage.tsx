@@ -44,6 +44,11 @@ import { CompareSlotSpecModal } from '../components/compare/CompareSlotSpecModal
 import { ShipPickerModal } from '../components/modals/ShipPickerModal';
 import { WeaponPickerModal } from '../components/modals/WeaponPickerModal';
 import { SpecializationPanel } from '../components/SpecializationPanel';
+import {
+  decodeSpecSelection,
+  getSavedBuilds,
+  type SavedBuild,
+} from '../utils/savedBuilds';
 
 interface ComparePageProps {
   statMode: StatMode;
@@ -145,6 +150,13 @@ export function ComparePage({
   const [weaponSpecMapB, setWeaponSpecMapB] = useState<Record<string, SpecializationSelection>>({});
   const [showSpecA, setShowSpecA] = useState(false);
   const [showSpecB, setShowSpecB] = useState(false);
+  const [savedBuilds, setSavedBuilds] = useState<SavedBuild[]>(() => getSavedBuilds());
+
+  useEffect(() => {
+    if (shipViewMode === 'loadout') {
+      setSavedBuilds(getSavedBuilds());
+    }
+  }, [shipViewMode]);
 
   const shipA = useMemo(() => SHIPS.find((s) => s.id === shipAId) ?? SHIPS[0], [shipAId]);
   const shipB = useMemo(() => SHIPS.find((s) => s.id === shipBId) ?? SHIPS[1] ?? SHIPS[0], [shipBId]);
@@ -283,6 +295,40 @@ export function ComparePage({
     } else {
       setLoadoutB(getDefaultLoadout(shipB));
       setSlotSpecsB({});
+    }
+  };
+
+  const handleLoadBuild = (side: 'A' | 'B', build: SavedBuild) => {
+    const targetShip = SHIPS.find((s) => s.id === build.shipId);
+    if (!targetShip) return;
+
+    const defaults = getDefaultLoadout(targetShip);
+    const mergedSlots: LoadoutSelection = { ...defaults };
+    for (const slot of targetShip.slots) {
+      if (slot.locked) {
+        mergedSlots[slot.id] = slot.defaultWeaponId;
+      } else if (build.slots[slot.id]) {
+        mergedSlots[slot.id] = build.slots[slot.id];
+      }
+    }
+
+    const decodedShipSpec = decodeSpecSelection(build.shipSpecs);
+    const decodedWeaponSpecs: Record<string, SpecializationSelection> = {};
+    for (const [slotId, codes] of Object.entries(build.weaponSpecs || {})) {
+      const sel = decodeSpecSelection(codes);
+      if (sel.skills.length > 0) decodedWeaponSpecs[slotId] = sel;
+    }
+
+    if (side === 'A') {
+      setShipAId(targetShip.id);
+      setLoadoutA(mergedSlots);
+      setShipSpecA(decodedShipSpec);
+      setSlotSpecsA(decodedWeaponSpecs);
+    } else {
+      setShipBId(targetShip.id);
+      setLoadoutB(mergedSlots);
+      setShipSpecB(decodedShipSpec);
+      setSlotSpecsB(decodedWeaponSpecs);
     }
   };
 
@@ -1277,6 +1323,8 @@ export function ComparePage({
             slotSpecs={slotSpecsA}
             summary={shipLoadoutSumA}
             statMode={statMode}
+            savedBuilds={savedBuilds}
+            onLoadBuild={handleLoadBuild}
             onResetLoadout={handleResetLoadout}
             onOpenSlotPicker={openSlotPicker}
             onOpenSlotSpecModal={setSlotSpecModal}
@@ -1288,6 +1336,8 @@ export function ComparePage({
             slotSpecs={slotSpecsB}
             summary={shipLoadoutSumB}
             statMode={statMode}
+            savedBuilds={savedBuilds}
+            onLoadBuild={handleLoadBuild}
             onResetLoadout={handleResetLoadout}
             onOpenSlotPicker={openSlotPicker}
             onOpenSlotSpecModal={setSlotSpecModal}

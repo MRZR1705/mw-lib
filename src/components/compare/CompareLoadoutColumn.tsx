@@ -1,4 +1,4 @@
-import { ChevronDown, Lock, RotateCcw, Sliders } from 'lucide-react';
+import { Bookmark, ChevronDown, Lock, RotateCcw, Sliders } from 'lucide-react';
 import type {
   LoadoutSelection,
   Ship,
@@ -19,6 +19,7 @@ import {
   findWeaponSpecialization,
   getMaxActiveSkills,
 } from '../../utils/specializations';
+import type { SavedBuild } from '../../utils/savedBuilds';
 
 interface CompareLoadoutColumnProps {
   side: 'A' | 'B';
@@ -27,6 +28,8 @@ interface CompareLoadoutColumnProps {
   slotSpecs: Record<string, SpecializationSelection>;
   summary: LoadoutSummary;
   statMode: StatMode;
+  savedBuilds: SavedBuild[];
+  onLoadBuild: (side: 'A' | 'B', build: SavedBuild) => void;
   onResetLoadout: (side: 'A' | 'B') => void;
   onOpenSlotPicker: (side: 'A' | 'B', slot: WeaponSlot) => void;
   onOpenSlotSpecModal: (payload: { side: 'A' | 'B'; slot: WeaponSlot; weapon: Weapon }) => void;
@@ -39,6 +42,8 @@ export function CompareLoadoutColumn({
   slotSpecs,
   summary,
   statMode,
+  savedBuilds,
+  onLoadBuild,
   onResetLoadout,
   onOpenSlotPicker,
   onOpenSlotSpecModal,
@@ -47,7 +52,7 @@ export function CompareLoadoutColumn({
 
   return (
     <div className="bridge-panel rounded-xl p-4 space-y-3 min-w-0">
-      <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
         <div className="flex items-center gap-2 min-w-0">
           <span aria-hidden="true" className={`size-2 rounded-full shrink-0 ${dotClass}`} />
           <span className="text-sm font-semibold text-ink truncate">{ship.name}</span>
@@ -55,14 +60,39 @@ export function CompareLoadoutColumn({
             {ship.slots.length} slots
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => onResetLoadout(side)}
-          className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-line bg-canvas px-2.5 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer shrink-0"
-        >
-          <RotateCcw className="size-3" strokeWidth={1.5} />
-          Reset Loadout
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {savedBuilds.length > 0 && (
+            <label className="inline-flex h-7 items-center gap-1 rounded-lg border border-line bg-canvas px-2 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer">
+              <Bookmark className="size-3 text-cobalt shrink-0" strokeWidth={1.5} />
+              <select
+                value=""
+                aria-label={`Load saved build for Unit ${side}`}
+                onChange={(e) => {
+                  const picked = savedBuilds.find((b) => b.id === e.target.value);
+                  if (picked) onLoadBuild(side, picked);
+                }}
+                className="bg-transparent text-xs font-medium text-ink focus:outline-none cursor-pointer max-w-[120px]"
+              >
+                <option value="" disabled className="bg-surface text-ink-3">
+                  Load Build
+                </option>
+                {savedBuilds.map((b) => (
+                  <option key={b.id} value={b.id} className="bg-surface text-ink">
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <button
+            type="button"
+            onClick={() => onResetLoadout(side)}
+            className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-line bg-canvas px-2.5 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer shrink-0"
+          >
+            <RotateCcw className="size-3" strokeWidth={1.5} />
+            Reset Loadout
+          </button>
+        </div>
       </div>
 
       {/* Slot Rows */}
