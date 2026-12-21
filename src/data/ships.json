@@ -490,17 +490,17 @@
     "slots": [
       {
         "id": "ins-vikramaditya-5jwfh9en-slot-1",
-        "category": "Helicopter",
+        "category": "Strike Fighter",
         "count": 1,
         "locked": false,
-        "defaultWeaponId": "ka-52-alligator-46ys5a8o"
+        "defaultWeaponId": "su-34-fullback-baco7bed"
       },
       {
         "id": "ins-vikramaditya-5jwfh9en-slot-2",
-        "category": "Helicopter",
+        "category": "Drone",
         "count": 1,
         "locked": false,
-        "defaultWeaponId": "ka-52-alligator-46ys5a8o"
+        "defaultWeaponId": "skat-8kdeypbf"
       },
       {
         "id": "ins-vikramaditya-5jwfh9en-slot-3",
@@ -511,34 +511,48 @@
       },
       {
         "id": "ins-vikramaditya-5jwfh9en-slot-4",
+        "category": "Helicopter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "ka-52-alligator-46ys5a8o"
+      },
+      {
+        "id": "ins-vikramaditya-5jwfh9en-slot-5",
+        "category": "Helicopter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "ka-52-alligator-46ys5a8o"
+      },
+      {
+        "id": "ins-vikramaditya-5jwfh9en-slot-6",
         "category": "Autocannon",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "dp-65-55-mm-5rt5njwq"
       },
       {
-        "id": "ins-vikramaditya-5jwfh9en-slot-5",
+        "id": "ins-vikramaditya-5jwfh9en-slot-7",
         "category": "Autocannon",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "dp-65-55-mm-5rt5njwq"
       },
       {
-        "id": "ins-vikramaditya-5jwfh9en-slot-6",
+        "id": "ins-vikramaditya-5jwfh9en-slot-8",
         "category": "Autocannon",
         "count": 2,
         "locked": true,
         "defaultWeaponId": "asw-rassvet-f09eiajj"
       },
       {
-        "id": "ins-vikramaditya-5jwfh9en-slot-7",
+        "id": "ins-vikramaditya-5jwfh9en-slot-9",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "m-11-shtorm-17qsoezy"
       },
       {
-        "id": "ins-vikramaditya-5jwfh9en-slot-8",
+        "id": "ins-vikramaditya-5jwfh9en-slot-10",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
@@ -2210,34 +2224,48 @@
       },
       {
         "id": "project-1143e-nyklq6y9-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": true,
+        "defaultWeaponId": "cac-vtol-1rd5pmp4"
+      },
+      {
+        "id": "project-1143e-nyklq6y9-slot-4",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-31-6ggti7dl"
+      },
+      {
+        "id": "project-1143e-nyklq6y9-slot-5",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       },
       {
-        "id": "project-1143e-nyklq6y9-slot-4",
+        "id": "project-1143e-nyklq6y9-slot-6",
         "category": "Autocannon",
         "count": 2,
         "locked": true,
         "defaultWeaponId": "hpj-33b1143e-100-mm-9kr1di4r"
       },
       {
-        "id": "project-1143e-nyklq6y9-slot-5",
+        "id": "project-1143e-nyklq6y9-slot-7",
         "category": "Autocannon",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hpj-17-30-mm-6nazh9m7"
       },
       {
-        "id": "project-1143e-nyklq6y9-slot-6",
+        "id": "project-1143e-nyklq6y9-slot-8",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
       },
       {
-        "id": "project-1143e-nyklq6y9-slot-7",
+        "id": "project-1143e-nyklq6y9-slot-9",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
@@ -5377,31 +5405,31 @@
       },
       {
         "id": "cn-type-071-2zimq6nq-slot-4",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "jari-usv-1xuhwbzb"
+      },
+      {
+        "id": "cn-type-071-2zimq6nq-slot-5",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "jari-usv-1xuhwbzb"
+      },
+      {
+        "id": "cn-type-071-2zimq6nq-slot-6",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       },
       {
-        "id": "cn-type-071-2zimq6nq-slot-5",
+        "id": "cn-type-071-2zimq6nq-slot-7",
         "category": "Autocannon",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hpj-17-30-mm-6nazh9m7"
-      },
-      {
-        "id": "cn-type-071-2zimq6nq-slot-6",
-        "category": "Air Defense",
-        "count": 2,
-        "locked": false,
-        "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
-      },
-      {
-        "id": "cn-type-071-2zimq6nq-slot-7",
-        "category": "Air Defense",
-        "count": 2,
-        "locked": false,
-        "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
       },
       {
         "id": "cn-type-071-2zimq6nq-slot-8",
@@ -5412,6 +5440,20 @@
       },
       {
         "id": "cn-type-071-2zimq6nq-slot-9",
+        "category": "Air Defense",
+        "count": 2,
+        "locked": false,
+        "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
+      },
+      {
+        "id": "cn-type-071-2zimq6nq-slot-10",
+        "category": "Air Defense",
+        "count": 2,
+        "locked": false,
+        "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
+      },
+      {
+        "id": "cn-type-071-2zimq6nq-slot-11",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -7669,27 +7711,48 @@
       },
       {
         "id": "fs-pang-2ksl5sy0-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "rafale-m-39ho4f5l"
+      },
+      {
+        "id": "fs-pang-2ksl5sy0-slot-4",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "fs-pang-2ksl5sy0-slot-5",
+        "category": "Bomber",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "b-21-raider-67dt2oq3"
+      },
+      {
+        "id": "fs-pang-2ksl5sy0-slot-6",
         "category": "Helicopter",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "fs-pang-2ksl5sy0-slot-4",
+        "id": "fs-pang-2ksl5sy0-slot-7",
         "category": "Air Defense",
         "count": 5,
         "locked": true,
         "defaultWeaponId": "crotale-ng-1dy1u5o5"
       },
       {
-        "id": "fs-pang-2ksl5sy0-slot-5",
+        "id": "fs-pang-2ksl5sy0-slot-8",
         "category": "Air Defense",
         "count": 5,
         "locked": false,
         "defaultWeaponId": "crotale-r440-5yrqci5a"
       },
       {
-        "id": "fs-pang-2ksl5sy0-slot-6",
+        "id": "fs-pang-2ksl5sy0-slot-9",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -8363,20 +8426,34 @@
       },
       {
         "id": "uss-musk-cvn-x-9illys4w-slot-4",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "pan-spatial-strikeswitch-711o3kaa"
+      },
+      {
+        "id": "uss-musk-cvn-x-9illys4w-slot-5",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "p125-4p3d7x6h"
+      },
+      {
+        "id": "uss-musk-cvn-x-9illys4w-slot-6",
         "category": "Autocannon",
         "count": 2,
         "locked": true,
         "defaultWeaponId": "tbg-30-mm-apda8std"
       },
       {
-        "id": "uss-musk-cvn-x-9illys4w-slot-5",
+        "id": "uss-musk-cvn-x-9illys4w-slot-7",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
         "defaultWeaponId": "thm-960-6vm17juu"
       },
       {
-        "id": "uss-musk-cvn-x-9illys4w-slot-6",
+        "id": "uss-musk-cvn-x-9illys4w-slot-8",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
@@ -8770,38 +8847,59 @@
       },
       {
         "id": "uss-nemesis-cv-02-43yvb4rg-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "uss-nemesis-cv-02-43yvb4rg-slot-4",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-22-raptor-7k0btghv"
+      },
+      {
+        "id": "uss-nemesis-cv-02-43yvb4rg-slot-5",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "uss-nemesis-cv-02-43yvb4rg-slot-4",
-        "category": "Autocannon",
-        "count": 4,
-        "locked": false,
-        "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
-      },
-      {
-        "id": "uss-nemesis-cv-02-43yvb4rg-slot-5",
-        "category": "Autocannon",
-        "count": 4,
-        "locked": false,
-        "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
-      },
-      {
         "id": "uss-nemesis-cv-02-43yvb4rg-slot-6",
+        "category": "Autocannon",
+        "count": 4,
+        "locked": false,
+        "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
+      },
+      {
+        "id": "uss-nemesis-cv-02-43yvb4rg-slot-7",
+        "category": "Autocannon",
+        "count": 4,
+        "locked": false,
+        "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
+      },
+      {
+        "id": "uss-nemesis-cv-02-43yvb4rg-slot-8",
         "category": "Air Defense",
         "count": 6,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "uss-nemesis-cv-02-43yvb4rg-slot-7",
+        "id": "uss-nemesis-cv-02-43yvb4rg-slot-9",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rim-7-sea-sparrow-4j55ysaf"
+      },
+      {
+        "id": "uss-nemesis-cv-02-43yvb4rg-slot-10",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
       }
     ]
   },
@@ -10110,27 +10208,48 @@
     "slots": [
       {
         "id": "uss-midway-cv-41-1sfbndry-slot-1",
-        "category": "Helicopter",
+        "category": "Strike Fighter",
         "count": 1,
         "locked": false,
-        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
       },
       {
         "id": "uss-midway-cv-41-1sfbndry-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "uss-midway-cv-41-1sfbndry-slot-3",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-22-raptor-7k0btghv"
+      },
+      {
+        "id": "uss-midway-cv-41-1sfbndry-slot-4",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "uss-midway-cv-41-1sfbndry-slot-3",
+        "id": "uss-midway-cv-41-1sfbndry-slot-5",
+        "category": "Helicopter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+      },
+      {
+        "id": "uss-midway-cv-41-1sfbndry-slot-6",
         "category": "Autocannon",
         "count": 2,
         "locked": true,
         "defaultWeaponId": "craw-m-41-559shosr"
       },
       {
-        "id": "uss-midway-cv-41-1sfbndry-slot-4",
+        "id": "uss-midway-cv-41-1sfbndry-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": true,
@@ -10236,34 +10355,48 @@
       },
       {
         "id": "htms-chang-lpd-792-1pce59xv-slot-4",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "jari-usv-1xuhwbzb"
+      },
+      {
+        "id": "htms-chang-lpd-792-1pce59xv-slot-5",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "jari-usv-1xuhwbzb"
+      },
+      {
+        "id": "htms-chang-lpd-792-1pce59xv-slot-6",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "htms-chang-lpd-792-1pce59xv-slot-5",
+        "id": "htms-chang-lpd-792-1pce59xv-slot-7",
         "category": "Autocannon",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "hpj-17-30-mm-6nazh9m7"
       },
       {
-        "id": "htms-chang-lpd-792-1pce59xv-slot-6",
+        "id": "htms-chang-lpd-792-1pce59xv-slot-8",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "htms-chang-lpd-792-1pce59xv-slot-7",
+        "id": "htms-chang-lpd-792-1pce59xv-slot-9",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rim-7-sea-sparrow-4j55ysaf"
       },
       {
-        "id": "htms-chang-lpd-792-1pce59xv-slot-8",
+        "id": "htms-chang-lpd-792-1pce59xv-slot-10",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -11011,27 +11144,34 @@
       },
       {
         "id": "rf-vladimir-andreev-3vu7558r-slot-5",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "murena-300s-8lcdn73t"
+      },
+      {
+        "id": "rf-vladimir-andreev-3vu7558r-slot-6",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
       },
       {
-        "id": "rf-vladimir-andreev-3vu7558r-slot-6",
+        "id": "rf-vladimir-andreev-3vu7558r-slot-7",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "kashtan-m-30-mm-buef7e6c"
       },
       {
-        "id": "rf-vladimir-andreev-3vu7558r-slot-7",
+        "id": "rf-vladimir-andreev-3vu7558r-slot-8",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "kashtan-m-30-mm-buef7e6c"
       },
       {
-        "id": "rf-vladimir-andreev-3vu7558r-slot-8",
+        "id": "rf-vladimir-andreev-3vu7558r-slot-9",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -12229,34 +12369,48 @@
       },
       {
         "id": "hms-fearless-l170-2epjvedm-slot-4",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "mars-uev-8ayb9cai"
+      },
+      {
+        "id": "hms-fearless-l170-2epjvedm-slot-5",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "mars-uev-8ayb9cai"
+      },
+      {
+        "id": "hms-fearless-l170-2epjvedm-slot-6",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "hms-fearless-l170-2epjvedm-slot-5",
+        "id": "hms-fearless-l170-2epjvedm-slot-7",
         "category": "Autocannon",
         "count": 2,
         "locked": true,
         "defaultWeaponId": "mpls-fearless-93iya7kj"
       },
       {
-        "id": "hms-fearless-l170-2epjvedm-slot-6",
-        "category": "Air Defense",
-        "count": 2,
-        "locked": false,
-        "defaultWeaponId": "sea-ram-187mqk8c"
-      },
-      {
-        "id": "hms-fearless-l170-2epjvedm-slot-7",
-        "category": "Air Defense",
-        "count": 2,
-        "locked": false,
-        "defaultWeaponId": "sea-ram-187mqk8c"
-      },
-      {
         "id": "hms-fearless-l170-2epjvedm-slot-8",
+        "category": "Air Defense",
+        "count": 2,
+        "locked": false,
+        "defaultWeaponId": "sea-ram-187mqk8c"
+      },
+      {
+        "id": "hms-fearless-l170-2epjvedm-slot-9",
+        "category": "Air Defense",
+        "count": 2,
+        "locked": false,
+        "defaultWeaponId": "sea-ram-187mqk8c"
+      },
+      {
+        "id": "hms-fearless-l170-2epjvedm-slot-10",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
@@ -12626,10 +12780,10 @@
       },
       {
         "id": "js-hyuga-bm82ei8n-slot-4",
-        "category": "Helicopter",
-        "count": 2,
-        "locked": false,
-        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+        "category": "Drone",
+        "count": 1,
+        "locked": true,
+        "defaultWeaponId": "rad-20x-7y52lrkc"
       },
       {
         "id": "js-hyuga-bm82ei8n-slot-5",
@@ -12640,13 +12794,20 @@
       },
       {
         "id": "js-hyuga-bm82ei8n-slot-6",
+        "category": "Helicopter",
+        "count": 2,
+        "locked": false,
+        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+      },
+      {
+        "id": "js-hyuga-bm82ei8n-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "js-hyuga-bm82ei8n-slot-7",
+        "id": "js-hyuga-bm82ei8n-slot-8",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
@@ -13258,27 +13419,48 @@
       },
       {
         "id": "ins-vikrant-iac-i-c8kh3nax-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "rafale-m-39ho4f5l"
+      },
+      {
+        "id": "ins-vikrant-iac-i-c8kh3nax-slot-4",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "su-57-a-felon-4lzun55r"
+      },
+      {
+        "id": "ins-vikrant-iac-i-c8kh3nax-slot-5",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "ins-vikrant-iac-i-c8kh3nax-slot-6",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "ins-vikrant-iac-i-c8kh3nax-slot-4",
+        "id": "ins-vikrant-iac-i-c8kh3nax-slot-7",
         "category": "Autocannon",
         "count": 4,
         "locked": true,
         "defaultWeaponId": "mk-75-7662-76-mm-3l9toce5"
       },
       {
-        "id": "ins-vikrant-iac-i-c8kh3nax-slot-5",
+        "id": "ins-vikrant-iac-i-c8kh3nax-slot-8",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "kashtan-m-30-mm-buef7e6c"
       },
       {
-        "id": "ins-vikrant-iac-i-c8kh3nax-slot-6",
+        "id": "ins-vikrant-iac-i-c8kh3nax-slot-9",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -13886,27 +14068,55 @@
       },
       {
         "id": "cn-07x-e7r8vidg-slot-2",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-07x-e7r8vidg-slot-3",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-07x-e7r8vidg-slot-4",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "jari-usv-1xuhwbzb"
+      },
+      {
+        "id": "cn-07x-e7r8vidg-slot-5",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "jari-usv-1xuhwbzb"
+      },
+      {
+        "id": "cn-07x-e7r8vidg-slot-6",
         "category": "Helicopter",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       },
       {
-        "id": "cn-07x-e7r8vidg-slot-3",
+        "id": "cn-07x-e7r8vidg-slot-7",
         "category": "Autocannon",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "hpj-17-30-mm-6nazh9m7"
       },
       {
-        "id": "cn-07x-e7r8vidg-slot-4",
+        "id": "cn-07x-e7r8vidg-slot-8",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
       },
       {
-        "id": "cn-07x-e7r8vidg-slot-5",
+        "id": "cn-07x-e7r8vidg-slot-9",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
@@ -14424,34 +14634,55 @@
       },
       {
         "id": "rf-typhoon-15wqctux-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "su-57-b-felon-20v7ok9u"
+      },
+      {
+        "id": "rf-typhoon-15wqctux-slot-4",
+        "category": "Bomber",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "pak-da-b4heoef5"
+      },
+      {
+        "id": "rf-typhoon-15wqctux-slot-5",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "s-70-okhotnik-2ya0aw46"
+      },
+      {
+        "id": "rf-typhoon-15wqctux-slot-6",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
       },
       {
-        "id": "rf-typhoon-15wqctux-slot-4",
+        "id": "rf-typhoon-15wqctux-slot-7",
         "category": "Autocannon",
         "count": 6,
         "locked": false,
         "defaultWeaponId": "3m-47-gibka-anti-tank-64u9m9kd"
       },
       {
-        "id": "rf-typhoon-15wqctux-slot-5",
+        "id": "rf-typhoon-15wqctux-slot-8",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "m-22-uragan-16m4ozct"
       },
       {
-        "id": "rf-typhoon-15wqctux-slot-6",
+        "id": "rf-typhoon-15wqctux-slot-9",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "kashtan-m-30-mm-buef7e6c"
       },
       {
-        "id": "rf-typhoon-15wqctux-slot-7",
+        "id": "rf-typhoon-15wqctux-slot-10",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -15146,34 +15377,48 @@
       },
       {
         "id": "uss-san-antonio-lpd-17-83h504qy-slot-4",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "wasp-uh-01-60hw2ps3"
+      },
+      {
+        "id": "uss-san-antonio-lpd-17-83h504qy-slot-5",
+        "category": "Unmanned Vessel",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "wasp-uh-01-60hw2ps3"
+      },
+      {
+        "id": "uss-san-antonio-lpd-17-83h504qy-slot-6",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "uss-san-antonio-lpd-17-83h504qy-slot-5",
+        "id": "uss-san-antonio-lpd-17-83h504qy-slot-7",
         "category": "Autocannon",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       },
       {
-        "id": "uss-san-antonio-lpd-17-83h504qy-slot-6",
+        "id": "uss-san-antonio-lpd-17-83h504qy-slot-8",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "uss-san-antonio-lpd-17-83h504qy-slot-7",
+        "id": "uss-san-antonio-lpd-17-83h504qy-slot-9",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "uss-san-antonio-lpd-17-83h504qy-slot-8",
+        "id": "uss-san-antonio-lpd-17-83h504qy-slot-10",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -15420,27 +15665,48 @@
       },
       {
         "id": "cn-tianjin-f1sunz6c-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-26-9v7bhops"
+      },
+      {
+        "id": "cn-tianjin-f1sunz6c-slot-4",
+        "category": "Bomber",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "xian-h-20-ayad1u0b"
+      },
+      {
+        "id": "cn-tianjin-f1sunz6c-slot-5",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-tianjin-f1sunz6c-slot-6",
         "category": "Helicopter",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       },
       {
-        "id": "cn-tianjin-f1sunz6c-slot-4",
+        "id": "cn-tianjin-f1sunz6c-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
       },
       {
-        "id": "cn-tianjin-f1sunz6c-slot-5",
+        "id": "cn-tianjin-f1sunz6c-slot-8",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hq-10-fl-3000n-7zdwd9xl"
       },
       {
-        "id": "cn-tianjin-f1sunz6c-slot-6",
+        "id": "cn-tianjin-f1sunz6c-slot-9",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -15842,10 +16108,10 @@
       },
       {
         "id": "js-katori-9u38xrhv-slot-4",
-        "category": "Helicopter",
+        "category": "Unmanned Vessel",
         "count": 1,
         "locked": false,
-        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+        "defaultWeaponId": "type-101-dt1or35q"
       },
       {
         "id": "js-katori-9u38xrhv-slot-5",
@@ -15856,20 +16122,27 @@
       },
       {
         "id": "js-katori-9u38xrhv-slot-6",
+        "category": "Helicopter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+      },
+      {
+        "id": "js-katori-9u38xrhv-slot-7",
         "category": "Autocannon",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       },
       {
-        "id": "js-katori-9u38xrhv-slot-7",
+        "id": "js-katori-9u38xrhv-slot-8",
         "category": "Air Defense",
         "count": 5,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "js-katori-9u38xrhv-slot-8",
+        "id": "js-katori-9u38xrhv-slot-9",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
@@ -15962,34 +16235,48 @@
     "slots": [
       {
         "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-1",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "rafale-m-39ho4f5l"
+      },
+      {
+        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "rafale-m-39ho4f5l"
+      },
+      {
+        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-3",
         "category": "Helicopter",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-2",
+        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-4",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-3",
+        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-5",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "crotale-r440-5yrqci5a"
       },
       {
-        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-4",
+        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-6",
         "category": "Air Defense",
         "count": 5,
         "locked": true,
         "defaultWeaponId": "sadral-b36iycge"
       },
       {
-        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-5",
+        "id": "fs-charles-de-gaulle-r91-cc3y0mfq-slot-7",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
@@ -16504,34 +16791,62 @@
       },
       {
         "id": "roks-ghost-commander-ax0b5h1a-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "roks-ghost-commander-ax0b5h1a-slot-3",
+        "category": "Bomber",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "b-21-raider-67dt2oq3"
+      },
+      {
+        "id": "roks-ghost-commander-ax0b5h1a-slot-4",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "kus-fc-90w5uxr3"
+      },
+      {
+        "id": "roks-ghost-commander-ax0b5h1a-slot-5",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "kus-fc-90w5uxr3"
+      },
+      {
+        "id": "roks-ghost-commander-ax0b5h1a-slot-6",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "muh-1-marineon-5y763rd8"
       },
       {
-        "id": "roks-ghost-commander-ax0b5h1a-slot-3",
+        "id": "roks-ghost-commander-ax0b5h1a-slot-7",
         "category": "Autocannon",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       },
       {
-        "id": "roks-ghost-commander-ax0b5h1a-slot-4",
+        "id": "roks-ghost-commander-ax0b5h1a-slot-8",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "roks-ghost-commander-ax0b5h1a-slot-5",
+        "id": "roks-ghost-commander-ax0b5h1a-slot-9",
         "category": "Air Defense",
         "count": 5,
         "locked": true,
         "defaultWeaponId": "ksam-e7pavhev"
       },
       {
-        "id": "roks-ghost-commander-ax0b5h1a-slot-6",
+        "id": "roks-ghost-commander-ax0b5h1a-slot-10",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
@@ -17053,20 +17368,34 @@
       },
       {
         "id": "cn-chixiao-7w1kzoq2-slot-5",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-26-9v7bhops"
+      },
+      {
+        "id": "cn-chixiao-7w1kzoq2-slot-6",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-chixiao-7w1kzoq2-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
       },
       {
-        "id": "cn-chixiao-7w1kzoq2-slot-6",
+        "id": "cn-chixiao-7w1kzoq2-slot-8",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hq-10-fl-3000n-7zdwd9xl"
       },
       {
-        "id": "cn-chixiao-7w1kzoq2-slot-7",
+        "id": "cn-chixiao-7w1kzoq2-slot-9",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
@@ -18990,20 +19319,34 @@
       },
       {
         "id": "it-trieste-l9880-1qyrzkxk-slot-4",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "it-trieste-l9880-1qyrzkxk-slot-5",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "it-trieste-l9880-1qyrzkxk-slot-6",
         "category": "Helicopter",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "it-trieste-l9880-1qyrzkxk-slot-5",
+        "id": "it-trieste-l9880-1qyrzkxk-slot-7",
         "category": "Autocannon",
         "count": 8,
         "locked": true,
         "defaultWeaponId": "rapidfire-40-mm-aukq0gpb"
       },
       {
-        "id": "it-trieste-l9880-1qyrzkxk-slot-6",
+        "id": "it-trieste-l9880-1qyrzkxk-slot-8",
         "category": "Air Defense",
         "count": 2,
         "locked": true,
@@ -19972,34 +20315,62 @@
       },
       {
         "id": "js-zuikaku-dda-1-8bl722nz-slot-2",
+        "category": "Bomber",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "b-21-raider-67dt2oq3"
+      },
+      {
+        "id": "js-zuikaku-dda-1-8bl722nz-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "js-zuikaku-dda-1-8bl722nz-slot-4",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-22-raptor-7k0btghv"
+      },
+      {
+        "id": "js-zuikaku-dda-1-8bl722nz-slot-5",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "js-zuikaku-dda-1-8bl722nz-slot-6",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "js-zuikaku-dda-1-8bl722nz-slot-3",
+        "id": "js-zuikaku-dda-1-8bl722nz-slot-7",
         "category": "Autocannon",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       },
       {
-        "id": "js-zuikaku-dda-1-8bl722nz-slot-4",
+        "id": "js-zuikaku-dda-1-8bl722nz-slot-8",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
         "defaultWeaponId": "rim-162-essm-bnzgps2t"
       },
       {
-        "id": "js-zuikaku-dda-1-8bl722nz-slot-5",
+        "id": "js-zuikaku-dda-1-8bl722nz-slot-9",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "js-zuikaku-dda-1-8bl722nz-slot-6",
+        "id": "js-zuikaku-dda-1-8bl722nz-slot-10",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
@@ -20240,27 +20611,48 @@
       },
       {
         "id": "cn-type-076-f1ohfqlq-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-31-6ggti7dl"
+      },
+      {
+        "id": "cn-type-076-f1ohfqlq-slot-3",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-type-076-f1ohfqlq-slot-4",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-type-076-f1ohfqlq-slot-5",
         "category": "Helicopter",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       },
       {
-        "id": "cn-type-076-f1ohfqlq-slot-3",
+        "id": "cn-type-076-f1ohfqlq-slot-6",
         "category": "Autocannon",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "hpj-17-30-mm-6nazh9m7"
       },
       {
-        "id": "cn-type-076-f1ohfqlq-slot-4",
+        "id": "cn-type-076-f1ohfqlq-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
       },
       {
-        "id": "cn-type-076-f1ohfqlq-slot-5",
+        "id": "cn-type-076-f1ohfqlq-slot-8",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
@@ -20491,34 +20883,55 @@
       },
       {
         "id": "uss-america-lha-6-all9qn4g-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "uss-america-lha-6-all9qn4g-slot-3",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "uss-america-lha-6-all9qn4g-slot-4",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "uss-america-lha-6-all9qn4g-slot-5",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "uss-america-lha-6-all9qn4g-slot-3",
+        "id": "uss-america-lha-6-all9qn4g-slot-6",
         "category": "Grenade Launcher",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rur-5b-asroc-b2umzkm5"
       },
       {
-        "id": "uss-america-lha-6-all9qn4g-slot-4",
+        "id": "uss-america-lha-6-all9qn4g-slot-7",
         "category": "Autocannon",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       },
       {
-        "id": "uss-america-lha-6-all9qn4g-slot-5",
+        "id": "uss-america-lha-6-all9qn4g-slot-8",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rim-7-sea-sparrow-4j55ysaf"
       },
       {
-        "id": "uss-america-lha-6-all9qn4g-slot-6",
+        "id": "uss-america-lha-6-all9qn4g-slot-9",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
@@ -21586,31 +21999,59 @@
       },
       {
         "id": "dcns-evolved-8yjpcjtb-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "rafale-m-39ho4f5l"
+      },
+      {
+        "id": "dcns-evolved-8yjpcjtb-slot-3",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "dcns-evolved-8yjpcjtb-slot-4",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "dcns-evolved-8yjpcjtb-slot-3",
+        "id": "dcns-evolved-8yjpcjtb-slot-5",
         "category": "Autocannon",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       },
       {
-        "id": "dcns-evolved-8yjpcjtb-slot-4",
+        "id": "dcns-evolved-8yjpcjtb-slot-6",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "dcns-evolved-8yjpcjtb-slot-5",
+        "id": "dcns-evolved-8yjpcjtb-slot-7",
         "category": "Air Defense",
         "count": 1,
         "locked": true,
         "defaultWeaponId": "sea-ceptor-aa-bad94zvu"
+      },
+      {
+        "id": "dcns-evolved-8yjpcjtb-slot-8",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "dcns-evolved-8yjpcjtb-slot-9",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
       }
     ],
     "howToObtain": [
@@ -22789,27 +23230,55 @@
       },
       {
         "id": "cn-type-004-59wtbf64-slot-2",
+        "category": "Bomber",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "xian-h-20-ayad1u0b"
+      },
+      {
+        "id": "cn-type-004-59wtbf64-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-31-6ggti7dl"
+      },
+      {
+        "id": "cn-type-004-59wtbf64-slot-4",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-20-8z7kcfer"
+      },
+      {
+        "id": "cn-type-004-59wtbf64-slot-5",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-type-004-59wtbf64-slot-6",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       },
       {
-        "id": "cn-type-004-59wtbf64-slot-3",
+        "id": "cn-type-004-59wtbf64-slot-7",
         "category": "Autocannon",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hpj-17-30-mm-6nazh9m7"
       },
       {
-        "id": "cn-type-004-59wtbf64-slot-4",
+        "id": "cn-type-004-59wtbf64-slot-8",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
       },
       {
-        "id": "cn-type-004-59wtbf64-slot-5",
+        "id": "cn-type-004-59wtbf64-slot-9",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
@@ -22905,48 +23374,62 @@
       },
       {
         "id": "js-izumo-99huj3gd-slot-2",
-        "category": "Helicopter",
-        "count": 2,
+        "category": "Strike Fighter",
+        "count": 1,
         "locked": false,
-        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
       },
       {
         "id": "js-izumo-99huj3gd-slot-3",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "js-izumo-99huj3gd-slot-4",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "js-izumo-99huj3gd-slot-4",
-        "category": "Air Defense",
-        "count": 2,
-        "locked": false,
-        "defaultWeaponId": "sea-ram-187mqk8c"
-      },
-      {
         "id": "js-izumo-99huj3gd-slot-5",
-        "category": "Air Defense",
+        "category": "Helicopter",
         "count": 2,
         "locked": false,
-        "defaultWeaponId": "sea-ram-187mqk8c"
+        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
         "id": "js-izumo-99huj3gd-slot-6",
+        "category": "Air Defense",
+        "count": 2,
+        "locked": false,
+        "defaultWeaponId": "sea-ram-187mqk8c"
+      },
+      {
+        "id": "js-izumo-99huj3gd-slot-7",
+        "category": "Air Defense",
+        "count": 2,
+        "locked": false,
+        "defaultWeaponId": "sea-ram-187mqk8c"
+      },
+      {
+        "id": "js-izumo-99huj3gd-slot-8",
         "category": "Autocannon",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       },
       {
-        "id": "js-izumo-99huj3gd-slot-7",
+        "id": "js-izumo-99huj3gd-slot-9",
         "category": "Torpedo",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "mark-48-533-mm-27glitni"
       },
       {
-        "id": "js-izumo-99huj3gd-slot-8",
+        "id": "js-izumo-99huj3gd-slot-10",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
@@ -23054,27 +23537,55 @@
       },
       {
         "id": "uss-enterprise-cvn-80-cjv171ks-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "uss-enterprise-cvn-80-cjv171ks-slot-3",
+        "category": "Bomber",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "b-21-raider-67dt2oq3"
+      },
+      {
+        "id": "uss-enterprise-cvn-80-cjv171ks-slot-4",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "uss-enterprise-cvn-80-cjv171ks-slot-5",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-22-raptor-7k0btghv"
+      },
+      {
+        "id": "uss-enterprise-cvn-80-cjv171ks-slot-6",
         "category": "Helicopter",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "uss-enterprise-cvn-80-cjv171ks-slot-3",
+        "id": "uss-enterprise-cvn-80-cjv171ks-slot-7",
         "category": "Autocannon",
         "count": 5,
         "locked": false,
         "defaultWeaponId": "oto-marlin-40-40-mm-6s53zjjx"
       },
       {
-        "id": "uss-enterprise-cvn-80-cjv171ks-slot-4",
+        "id": "uss-enterprise-cvn-80-cjv171ks-slot-8",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "rim-7-sea-sparrow-4j55ysaf"
       },
       {
-        "id": "uss-enterprise-cvn-80-cjv171ks-slot-5",
+        "id": "uss-enterprise-cvn-80-cjv171ks-slot-9",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
@@ -23437,20 +23948,41 @@
       },
       {
         "id": "rf-shtorm-15qbwj8j-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "su-57-b-felon-20v7ok9u"
+      },
+      {
+        "id": "rf-shtorm-15qbwj8j-slot-4",
+        "category": "Bomber",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "pak-da-b4heoef5"
+      },
+      {
+        "id": "rf-shtorm-15qbwj8j-slot-5",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "su-57-a-felon-4lzun55r"
+      },
+      {
+        "id": "rf-shtorm-15qbwj8j-slot-6",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
       },
       {
-        "id": "rf-shtorm-15qbwj8j-slot-4",
+        "id": "rf-shtorm-15qbwj8j-slot-7",
         "category": "Autocannon",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "3m-47-gibka-anti-tank-64u9m9kd"
       },
       {
-        "id": "rf-shtorm-15qbwj8j-slot-5",
+        "id": "rf-shtorm-15qbwj8j-slot-8",
         "category": "Air Defense",
         "count": 3,
         "locked": true,
@@ -23546,27 +24078,55 @@
       },
       {
         "id": "cn-type-003-znlp2utt-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-31-6ggti7dl"
+      },
+      {
+        "id": "cn-type-003-znlp2utt-slot-3",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-20-8z7kcfer"
+      },
+      {
+        "id": "cn-type-003-znlp2utt-slot-4",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-type-003-znlp2utt-slot-5",
         "category": "Helicopter",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "wz-19-caic-1itawg3u"
       },
       {
-        "id": "cn-type-003-znlp2utt-slot-3",
+        "id": "cn-type-003-znlp2utt-slot-6",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hpj-11-30-mm-5v831qdc"
       },
       {
-        "id": "cn-type-003-znlp2utt-slot-4",
+        "id": "cn-type-003-znlp2utt-slot-7",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hq-10-fl-3000n-7zdwd9xl"
       },
       {
-        "id": "cn-type-003-znlp2utt-slot-5",
+        "id": "cn-type-003-znlp2utt-slot-8",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "fl-71-7yy73m5d"
+      },
+      {
+        "id": "cn-type-003-znlp2utt-slot-9",
         "category": "Autocannon",
         "count": 6,
         "locked": false,
@@ -24055,24 +24615,45 @@
       },
       {
         "id": "roks-cvx-6febdxvr-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "roks-cvx-6febdxvr-slot-3",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "kus-fc-90w5uxr3"
+      },
+      {
+        "id": "roks-cvx-6febdxvr-slot-4",
         "category": "Helicopter",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "muh-1-marineon-5y763rd8"
       },
       {
-        "id": "roks-cvx-6febdxvr-slot-3",
+        "id": "roks-cvx-6febdxvr-slot-5",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "roks-cvx-6febdxvr-slot-4",
+        "id": "roks-cvx-6febdxvr-slot-6",
         "category": "Autocannon",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "mk-46-30-mm-210a9nwq"
+      },
+      {
+        "id": "roks-cvx-6febdxvr-slot-7",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "kus-fc-90w5uxr3"
       }
     ],
     "howToObtain": [
@@ -24561,10 +25142,10 @@
       },
       {
         "id": "br-bahia-g40-9cpbtzj5-slot-4",
-        "category": "Helicopter",
+        "category": "Unmanned Vessel",
         "count": 1,
         "locked": false,
-        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+        "defaultWeaponId": "icarus-usv-cyb3a6hh"
       },
       {
         "id": "br-bahia-g40-9cpbtzj5-slot-5",
@@ -24575,13 +25156,20 @@
       },
       {
         "id": "br-bahia-g40-9cpbtzj5-slot-6",
+        "category": "Helicopter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "rah-66-comanche-6y5auu4k"
+      },
+      {
+        "id": "br-bahia-g40-9cpbtzj5-slot-7",
         "category": "Autocannon",
         "count": 5,
         "locked": true,
         "defaultWeaponId": "3082-compact-30-mm-1jekx3hr"
       },
       {
-        "id": "br-bahia-g40-9cpbtzj5-slot-7",
+        "id": "br-bahia-g40-9cpbtzj5-slot-8",
         "category": "Air Defense",
         "count": 6,
         "locked": true,
@@ -25310,20 +25898,34 @@
       },
       {
         "id": "rf-atakr-ulyanovsk-4hzei6nx-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "su-57-b-felon-20v7ok9u"
+      },
+      {
+        "id": "rf-atakr-ulyanovsk-4hzei6nx-slot-4",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "s-70-okhotnik-2ya0aw46"
+      },
+      {
+        "id": "rf-atakr-ulyanovsk-4hzei6nx-slot-5",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ka-58-black-ghost-3t2amz2h"
       },
       {
-        "id": "rf-atakr-ulyanovsk-4hzei6nx-slot-4",
+        "id": "rf-atakr-ulyanovsk-4hzei6nx-slot-6",
         "category": "Air Defense",
         "count": 8,
         "locked": false,
         "defaultWeaponId": "kashtan-m-30-mm-buef7e6c"
       },
       {
-        "id": "rf-atakr-ulyanovsk-4hzei6nx-slot-5",
+        "id": "rf-atakr-ulyanovsk-4hzei6nx-slot-7",
         "category": "Autocannon",
         "count": 5,
         "locked": false,
@@ -25653,31 +26255,59 @@
       },
       {
         "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-35-lightning-ii-g36p7izj"
+      },
+      {
+        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-3",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-22-raptor-7k0btghv"
+      },
+      {
+        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-4",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
+      },
+      {
+        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-5",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "rah-66-comanche-6y5auu4k"
       },
       {
-        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-3",
+        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-6",
         "category": "Autocannon",
         "count": 7,
         "locked": false,
         "defaultWeaponId": "oerlikon-millennium-35-mm-a59t9gms"
       },
       {
-        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-4",
+        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-7",
         "category": "Air Defense",
         "count": 6,
         "locked": false,
         "defaultWeaponId": "sea-ram-187mqk8c"
       },
       {
-        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-5",
+        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-8",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "rim-7-sea-sparrow-4j55ysaf"
+      },
+      {
+        "id": "uss-gerald-r-ford-cvn-78-zlum41u2-slot-9",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "x-47b-3agbf1fh"
       }
     ],
     "howToObtain": [
@@ -28093,27 +28723,41 @@
       },
       {
         "id": "rf-novorossiysk-762ast60-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "yak-38-71xsq2r4"
+      },
+      {
+        "id": "rf-novorossiysk-762ast60-slot-4",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "mig-29k-fulcrum-4efaj0k0"
+      },
+      {
+        "id": "rf-novorossiysk-762ast60-slot-5",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "ka-52-alligator-46ys5a8o"
       },
       {
-        "id": "rf-novorossiysk-762ast60-slot-4",
+        "id": "rf-novorossiysk-762ast60-slot-6",
         "category": "Autocannon",
         "count": 2,
         "locked": true,
         "defaultWeaponId": "ak-726-762-mm-e5uisao6"
       },
       {
-        "id": "rf-novorossiysk-762ast60-slot-5",
+        "id": "rf-novorossiysk-762ast60-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "m-11-shtorm-17qsoezy"
       },
       {
-        "id": "rf-novorossiysk-762ast60-slot-6",
+        "id": "rf-novorossiysk-762ast60-slot-8",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
@@ -28690,20 +29334,34 @@
       },
       {
         "id": "it-cavour-di7z0w6t-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "av-08-harrier-90gk63ew"
+      },
+      {
+        "id": "it-cavour-di7z0w6t-slot-4",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-18-hornet-7n11ulx1"
+      },
+      {
+        "id": "it-cavour-di7z0w6t-slot-5",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
       },
       {
-        "id": "it-cavour-di7z0w6t-slot-4",
+        "id": "it-cavour-di7z0w6t-slot-6",
         "category": "Autocannon",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "oerlikon-kcb-30-mm-8k8sfygm"
       },
       {
-        "id": "it-cavour-di7z0w6t-slot-5",
+        "id": "it-cavour-di7z0w6t-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
@@ -29268,13 +29926,20 @@
       },
       {
         "id": "it-giuseppe-garibaldi-c-551-2khd942o-slot-4",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "av-08-harrier-90gk63ew"
+      },
+      {
+        "id": "it-giuseppe-garibaldi-c-551-2khd942o-slot-5",
         "category": "Helicopter",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
       },
       {
-        "id": "it-giuseppe-garibaldi-c-551-2khd942o-slot-5",
+        "id": "it-giuseppe-garibaldi-c-551-2khd942o-slot-6",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
@@ -29825,10 +30490,10 @@
       },
       {
         "id": "cn-type-075-evdk0e0f-slot-3",
-        "category": "Helicopter",
+        "category": "Strike Fighter",
         "count": 1,
         "locked": false,
-        "defaultWeaponId": "wz-10-caic-etyq1znk"
+        "defaultWeaponId": "j-15-flanker-d-86j8mqfo"
       },
       {
         "id": "cn-type-075-evdk0e0f-slot-4",
@@ -29846,13 +30511,20 @@
       },
       {
         "id": "cn-type-075-evdk0e0f-slot-6",
+        "category": "Helicopter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "wz-10-caic-etyq1znk"
+      },
+      {
+        "id": "cn-type-075-evdk0e0f-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "hpj-12-30-mm-bac0756r"
       },
       {
-        "id": "cn-type-075-evdk0e0f-slot-7",
+        "id": "cn-type-075-evdk0e0f-slot-8",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
@@ -31079,27 +31751,41 @@
       },
       {
         "id": "cn-type-001a-shandong-5xl52ty2-slot-2",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "j-15-flanker-d-86j8mqfo"
+      },
+      {
+        "id": "cn-type-001a-shandong-5xl52ty2-slot-3",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "chengdu-j-10a-5i19dryh"
+      },
+      {
+        "id": "cn-type-001a-shandong-5xl52ty2-slot-4",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "wz-10-caic-etyq1znk"
       },
       {
-        "id": "cn-type-001a-shandong-5xl52ty2-slot-3",
+        "id": "cn-type-001a-shandong-5xl52ty2-slot-5",
         "category": "Air Defense",
         "count": 5,
         "locked": false,
         "defaultWeaponId": "hpj-12-30-mm-bac0756r"
       },
       {
-        "id": "cn-type-001a-shandong-5xl52ty2-slot-4",
+        "id": "cn-type-001a-shandong-5xl52ty2-slot-6",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "hhq-7-c34r01sb"
       },
       {
-        "id": "cn-type-001a-shandong-5xl52ty2-slot-5",
+        "id": "cn-type-001a-shandong-5xl52ty2-slot-7",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
@@ -31198,13 +31884,27 @@
       },
       {
         "id": "rf-admiral-kuznetsov-4mlam6z9-slot-3",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "su-34-fullback-baco7bed"
+      },
+      {
+        "id": "rf-admiral-kuznetsov-4mlam6z9-slot-4",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "mig-29k-fulcrum-4efaj0k0"
+      },
+      {
+        "id": "rf-admiral-kuznetsov-4mlam6z9-slot-5",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ka-52-alligator-46ys5a8o"
       },
       {
-        "id": "rf-admiral-kuznetsov-4mlam6z9-slot-4",
+        "id": "rf-admiral-kuznetsov-4mlam6z9-slot-6",
         "category": "Air Defense",
         "count": 8,
         "locked": false,
@@ -31289,31 +31989,52 @@
     "slots": [
       {
         "id": "uss-nimitz-cvn-68-61gorwzr-slot-1",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-14-tomcat-25lfp0zj"
+      },
+      {
+        "id": "uss-nimitz-cvn-68-61gorwzr-slot-2",
+        "category": "Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-18-hornet-7n11ulx1"
+      },
+      {
+        "id": "uss-nimitz-cvn-68-61gorwzr-slot-3",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "sv-22-osprey-8g33yjyh"
       },
       {
-        "id": "uss-nimitz-cvn-68-61gorwzr-slot-2",
+        "id": "uss-nimitz-cvn-68-61gorwzr-slot-4",
         "category": "Autocannon",
         "count": 6,
         "locked": false,
         "defaultWeaponId": "mk-19-40-mm-9znv1z0c"
       },
       {
-        "id": "uss-nimitz-cvn-68-61gorwzr-slot-3",
+        "id": "uss-nimitz-cvn-68-61gorwzr-slot-5",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "phalanx-ciws-20-mm-1fz8ggaf"
       },
       {
-        "id": "uss-nimitz-cvn-68-61gorwzr-slot-4",
+        "id": "uss-nimitz-cvn-68-61gorwzr-slot-6",
         "category": "Air Defense",
         "count": 4,
         "locked": false,
         "defaultWeaponId": "rim-116-ram-6cvz3ozk"
+      },
+      {
+        "id": "uss-nimitz-cvn-68-61gorwzr-slot-7",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "mq-9-reaper-8ej9iixa"
       }
     ],
     "howToObtain": [
@@ -32437,41 +33158,55 @@
     "slots": [
       {
         "id": "hms-queen-elizabeth-6dpdjzcp-slot-1",
+        "category": "Strike Fighter",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "f-15n-eagle-dkk441hl"
+      },
+      {
+        "id": "hms-queen-elizabeth-6dpdjzcp-slot-2",
+        "category": "Drone",
+        "count": 1,
+        "locked": false,
+        "defaultWeaponId": "mq-9-reaper-8ej9iixa"
+      },
+      {
+        "id": "hms-queen-elizabeth-6dpdjzcp-slot-3",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "ah-64-apache-kennou9k"
       },
       {
-        "id": "hms-queen-elizabeth-6dpdjzcp-slot-2",
+        "id": "hms-queen-elizabeth-6dpdjzcp-slot-4",
         "category": "Autocannon",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "oerlikon-kcb-30-mm-8k8sfygm"
       },
       {
-        "id": "hms-queen-elizabeth-6dpdjzcp-slot-3",
+        "id": "hms-queen-elizabeth-6dpdjzcp-slot-5",
         "category": "Autocannon",
         "count": 1,
         "locked": false,
         "defaultWeaponId": "mk-19-40-mm-9znv1z0c"
       },
       {
-        "id": "hms-queen-elizabeth-6dpdjzcp-slot-4",
+        "id": "hms-queen-elizabeth-6dpdjzcp-slot-6",
         "category": "Air Defense",
         "count": 2,
         "locked": false,
         "defaultWeaponId": "phalanx-ciws-20-mm-1fz8ggaf"
       },
       {
-        "id": "hms-queen-elizabeth-6dpdjzcp-slot-5",
+        "id": "hms-queen-elizabeth-6dpdjzcp-slot-7",
         "category": "Air Defense",
         "count": 3,
         "locked": false,
         "defaultWeaponId": "rim-116-ram-6cvz3ozk"
       },
       {
-        "id": "hms-queen-elizabeth-6dpdjzcp-slot-6",
+        "id": "hms-queen-elizabeth-6dpdjzcp-slot-8",
         "category": "Helicopter",
         "count": 1,
         "locked": false,
