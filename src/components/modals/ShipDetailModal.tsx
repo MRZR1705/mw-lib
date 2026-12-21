@@ -12,6 +12,8 @@ import {
 import { RarityBadge } from '../Badges';
 import { HowToObtain } from '../HowToObtain';
 import { SpecializationPanel } from '../SpecializationPanel';
+import { useLang } from '../../i18n/LanguageContext';
+import { translateNation, translateShipClass } from '../../i18n/labels';
 
 interface ShipDetailModalProps {
   ship: Ship | null;
@@ -26,6 +28,7 @@ export function ShipDetailModal({
   onClose,
   onOpenInBuilder,
 }: ShipDetailModalProps) {
+  const { lang, t } = useLang();
   const [specSelection, setSpecSelection] = useState<SpecializationSelection>(
     emptySpecializationSelection
   );
@@ -101,7 +104,7 @@ export function ShipDetailModal({
                     {ship.name}
                   </h2>
                   <p className="text-xs text-ink-3">
-                    {ship.shipClass} · {ship.nation}
+                    {translateShipClass(ship.shipClass, lang)} · {translateNation(ship.nation, lang)}
                     {ship.marketPriceAC ? ` · ${formatNumber(ship.marketPriceAC)} AC` : ''}
                   </p>
                 </div>
@@ -110,7 +113,7 @@ export function ShipDetailModal({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close ship modal"
+                aria-label={t.modals.closeShipModal}
                 className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-canvas text-ink-3 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer shrink-0"
               >
                 <X className="size-4" strokeWidth={1.5} />
@@ -133,51 +136,51 @@ export function ShipDetailModal({
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-line bg-raised/70 text-xs text-ink-3">
-                    <th className="py-2.5 px-4 font-medium">Statistic</th>
+                    <th className="py-2.5 px-4 font-medium">{t.common.statistic}</th>
                     <th
                       className={`py-2.5 px-4 text-right font-medium ${
                         statMode === 'base' ? 'text-cobalt' : ''
                       }`}
                     >
-                      Base
+                      {t.common.base}
                     </th>
                     <th
                       className={`py-2.5 px-4 text-right font-medium ${
                         statMode === 'max' ? 'text-cobalt' : ''
                       }`}
                     >
-                      Max upgrade
+                      {t.common.maxUpgrade}
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line bg-surface">
                   <Row
-                    label="Health (HP)"
+                    label={t.stats.hp}
                     base={formatNumber(boostedStats.base.hp)}
                     max={formatNumber(boostedStats.max.hp)}
                     statMode={statMode}
                   />
                   <Row
-                    label="Top speed"
+                    label={t.stats.topSpeed}
                     base={`${boostedStats.base.speed.toFixed(2)} kts`}
                     max={`${boostedStats.max.speed.toFixed(2)} kts`}
                     statMode={statMode}
                   />
                   <Row
-                    label="Maneuverability"
+                    label={t.stats.maneuverability}
                     base={`${boostedStats.base.maneuverability}`}
                     max={`${boostedStats.max.maneuverability}`}
                     statMode={statMode}
                   />
                   <Row
-                    label="View / radar range"
+                    label={t.stats.radarRange}
                     base={`${boostedStats.base.radarRange} km`}
                     max={`${boostedStats.max.radarRange} km`}
                     statMode={statMode}
                   />
                   {boostedStats.base.surfaceVisibility !== undefined && (
                     <Row
-                      label="Surface visibility"
+                      label={t.stats.surfaceVisibility}
                       base={`${boostedStats.base.surfaceVisibility} km`}
                       max={`${boostedStats.max.surfaceVisibility ?? boostedStats.base.surfaceVisibility} km`}
                       statMode={statMode}
@@ -185,29 +188,29 @@ export function ShipDetailModal({
                   )}
                   {boostedStats.base.aerialVisibility !== undefined && (
                     <Row
-                      label="Aerial visibility"
+                      label={t.stats.aerialVisibility}
                       base={`${boostedStats.base.aerialVisibility} km`}
                       max={`${boostedStats.max.aerialVisibility ?? boostedStats.base.aerialVisibility} km`}
                       statMode={statMode}
                     />
                   )}
                   <Row
-                    label="Underwater / sonar"
+                    label={t.stats.underwaterSonar}
                     base={`${boostedStats.base.underwaterVisibility ?? boostedStats.base.sonarRange} km`}
                     max={`${boostedStats.max.underwaterVisibility ?? boostedStats.max.sonarRange} km`}
                     statMode={statMode}
                   />
                   {boostedStats.base.reconData !== undefined && (
                     <Row
-                      label="Recon data"
-                      base={`${boostedStats.base.reconData} s`}
-                      max={`${boostedStats.max.reconData ?? boostedStats.base.reconData} s`}
+                      label={t.stats.reconData}
+                      base={`${boostedStats.base.reconData} ${t.common.sec}`}
+                      max={`${boostedStats.max.reconData ?? boostedStats.base.reconData} ${t.common.sec}`}
                       statMode={statMode}
                     />
                   )}
                   {boostedStats.base.movementPenalty !== undefined && (
                     <Row
-                      label="Movement penalty"
+                      label={t.stats.movementPenalty}
                       base={`${boostedStats.base.movementPenalty}%`}
                       max={`${boostedStats.max.movementPenalty ?? boostedStats.base.movementPenalty}%`}
                       statMode={statMode}
@@ -216,26 +219,26 @@ export function ShipDetailModal({
                   {boostedStats.base.consumables && (
                     <>
                       <Row
-                        label="Repair kit"
+                        label={t.stats.repairKit}
                         base={`${boostedStats.base.consumables.damageControl ?? 0}`}
                         max={`${boostedStats.max.consumables?.damageControl ?? 0}`}
                         statMode={statMode}
                       />
                       <Row
-                        label="Missile decoy (flares)"
+                        label={t.stats.missileDecoy}
                         base={`${boostedStats.base.consumables.countermeasures ?? 0}`}
                         max={`${boostedStats.max.consumables?.countermeasures ?? 0}`}
                         statMode={statMode}
                       />
                       <Row
-                        label="Ammunition reserve"
+                        label={t.stats.ammoReserve}
                         base={`${boostedStats.base.consumables.ammoReserve ?? 0}`}
                         max={`${boostedStats.max.consumables?.ammoReserve ?? 0}`}
                         statMode={statMode}
                       />
                       {(boostedStats.max.consumables?.electronicWarfare ?? 0) > 0 && (
                         <Row
-                          label="Electronic warfare"
+                          label={t.stats.electronicWarfare}
                           base={`${boostedStats.base.consumables.electronicWarfare ?? 0}`}
                           max={`${boostedStats.max.consumables?.electronicWarfare ?? 0}`}
                           statMode={statMode}
@@ -270,7 +273,7 @@ export function ShipDetailModal({
                   className="inline-flex h-9 items-center gap-2 rounded-lg bg-cobalt-solid px-4 text-[13px] font-medium text-white hover:bg-cobalt-hover transition-colors duration-150 cursor-pointer"
                 >
                   <Wrench className="size-4" strokeWidth={1.5} />
-                  Open in Loadout Builder
+                  {t.modals.openInBuilder}
                 </button>
               </div>
             )}

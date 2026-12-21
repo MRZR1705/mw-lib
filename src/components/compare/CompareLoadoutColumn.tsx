@@ -1,4 +1,6 @@
 import { Bookmark, ChevronDown, Lock, RotateCcw, Sliders } from 'lucide-react';
+import { formatMessage, useLang } from '../../i18n/LanguageContext';
+import { translateWeaponCategory } from '../../i18n/labels';
 import type {
   LoadoutSelection,
   Ship,
@@ -48,6 +50,7 @@ export function CompareLoadoutColumn({
   onOpenSlotPicker,
   onOpenSlotSpecModal,
 }: CompareLoadoutColumnProps) {
+  const { lang, t } = useLang();
   const dotClass = side === 'A' ? 'bg-cobalt-solid' : 'bg-ink-2';
 
   return (
@@ -57,16 +60,16 @@ export function CompareLoadoutColumn({
           <span aria-hidden="true" className={`size-2 rounded-full shrink-0 ${dotClass}`} />
           <span className="text-sm font-semibold text-ink truncate">{ship.name}</span>
           <span className="font-mono-stat text-xs text-ink-3 shrink-0">
-            {ship.slots.length} slots
+            {formatMessage(t.compare.slotsCount, { count: ship.slots.length })}
           </span>
         </div>
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {savedBuilds.length > 0 && (
             <label className="inline-flex h-7 items-center gap-1 rounded-lg border border-line bg-canvas px-2 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer">
               <Bookmark className="size-3 text-cobalt shrink-0" strokeWidth={1.5} />
               <select
                 value=""
-                aria-label={`Load saved build for Unit ${side}`}
+                aria-label={formatMessage(t.compare.loadBuildAria, { side })}
                 onChange={(e) => {
                   const picked = savedBuilds.find((b) => b.id === e.target.value);
                   if (picked) onLoadBuild(side, picked);
@@ -74,7 +77,7 @@ export function CompareLoadoutColumn({
                 className="bg-transparent text-xs font-medium text-ink focus:outline-none cursor-pointer max-w-[120px]"
               >
                 <option value="" disabled className="bg-surface text-ink-3">
-                  Load Build
+                  {t.compare.loadBuild}
                 </option>
                 {savedBuilds.map((b) => (
                   <option key={b.id} value={b.id} className="bg-surface text-ink">
@@ -90,7 +93,7 @@ export function CompareLoadoutColumn({
             className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-line bg-canvas px-2.5 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer shrink-0"
           >
             <RotateCcw className="size-3" strokeWidth={1.5} />
-            Reset Loadout
+            {t.compare.resetLoadout}
           </button>
         </div>
       </div>
@@ -119,8 +122,8 @@ export function CompareLoadoutColumn({
                 <span className="font-mono-stat text-xs font-semibold text-ink w-7 shrink-0">
                   {slot.count}×
                 </span>
-                <span className="hidden sm:inline text-xs text-ink-3 w-[98px] truncate shrink-0">
-                  {slot.category}
+                <span className="hidden sm:inline text-xs text-ink-3 w-[108px] truncate shrink-0">
+                  {translateWeaponCategory(slot.category, lang)}
                 </span>
 
                 {slot.locked ? (
@@ -147,7 +150,10 @@ export function CompareLoadoutColumn({
                   <button
                     type="button"
                     onClick={() => onOpenSlotSpecModal({ side, slot, weapon })}
-                    title={`Weapon specialization (${specCount}/${maxSkills})`}
+                    title={formatMessage(t.compare.weaponSpecTooltip, {
+                      count: specCount,
+                      max: maxSkills,
+                    })}
                     className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2 font-mono-stat text-[11px] transition-colors duration-150 cursor-pointer shrink-0 ${
                       specCount > 0
                         ? 'bg-cobalt-soft border-cobalt-border text-cobalt font-medium'
@@ -161,7 +167,7 @@ export function CompareLoadoutColumn({
                   </button>
                 ) : (
                   <span
-                    title="No specialization data"
+                    title={t.compare.noSpecData}
                     className="inline-flex h-7 items-center rounded-lg border border-line/60 px-2 font-mono-stat text-[11px] text-ink-3/50 shrink-0"
                   >
                     —
@@ -184,7 +190,7 @@ export function CompareLoadoutColumn({
                       {formatNumber(wStats.dpm * slot.count)}
                     </strong>
                   </span>
-                  <span>{wStats.reload.toFixed(2)}s</span>
+                  <span>{wStats.reload.toFixed(2)} {t.common.sec}</span>
                   <span>{wStats.range.toFixed(1)} km</span>
                 </div>
               )}
@@ -196,19 +202,19 @@ export function CompareLoadoutColumn({
       {/* Column Footer Summary */}
       <div className="grid grid-cols-3 gap-2 border-t border-line pt-3 text-xs">
         <div>
-          <div className="text-[11px] text-ink-3">Total Burst</div>
+          <div className="text-[11px] text-ink-3">{t.compare.totalBurst}</div>
           <div className="font-mono-stat font-semibold text-ink">
             {formatNumber(summary.totalBurstDamage)}
           </div>
         </div>
         <div>
-          <div className="text-[11px] text-ink-3">Sustained DPM</div>
+          <div className="text-[11px] text-ink-3">{t.compare.sustainedDpm}</div>
           <div className="font-mono-stat font-semibold text-cobalt">
             {formatNumber(summary.totalDpm)}
           </div>
         </div>
         <div>
-          <div className="text-[11px] text-ink-3">Air Defense</div>
+          <div className="text-[11px] text-ink-3">{t.compare.airDefense}</div>
           <div className="font-mono-stat font-semibold text-ink">
             {formatNumber(summary.antiAirDpm)}
           </div>

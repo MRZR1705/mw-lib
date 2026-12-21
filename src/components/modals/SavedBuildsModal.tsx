@@ -6,6 +6,7 @@ import type { StatMode } from '../../types/mw';
 import { getDefaultLoadout } from '../../utils/calculations';
 import { buildShareUrl, createBuildSharePayload } from '../../utils/buildShare';
 import type { SavedBuild } from '../../utils/savedBuilds';
+import { formatMessage, useLang } from '../../i18n/LanguageContext';
 
 interface SavedBuildsModalProps {
   isOpen: boolean;
@@ -17,9 +18,9 @@ interface SavedBuildsModalProps {
   onClose: () => void;
 }
 
-function formatUpdatedDate(timestamp: number): string {
+function formatUpdatedDate(timestamp: number, lang: string): string {
   try {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -53,6 +54,7 @@ export function SavedBuildsModal({
   onDelete,
   onClose,
 }: SavedBuildsModalProps) {
+  const { lang, t } = useLang();
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -119,13 +121,13 @@ export function SavedBuildsModal({
             <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-line bg-canvas/70">
               <div className="flex items-center gap-2">
                 <Bookmark className="size-4 text-cobalt" strokeWidth={1.5} />
-                <h2 className="text-base font-semibold text-ink">My Hangar — Saved builds</h2>
+                <h2 className="text-base font-semibold text-ink">{t.modals.savedBuildsTitle}</h2>
                 <span className="font-mono-stat text-xs text-ink-3">{builds.length}</span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close saved builds modal"
+                aria-label={t.modals.closeSavedBuilds}
                 className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-3 hover:bg-raised hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="size-4" strokeWidth={1.5} />
@@ -135,10 +137,8 @@ export function SavedBuildsModal({
             <div className="flex-1 overflow-y-auto modal-scrollbar p-4 space-y-2.5 bg-canvas/40">
               {builds.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-line-strong bg-surface/60 px-6 py-12 text-center space-y-1.5">
-                  <p className="text-sm font-medium text-ink-2">No saved builds yet</p>
-                  <p className="text-xs text-ink-3">
-                    Customize a ship loadout and click Save Build to keep it in your hangar.
-                  </p>
+                  <p className="text-sm font-medium text-ink-2">{t.modals.noSavedBuilds}</p>
+                  <p className="text-xs text-ink-3">{t.modals.noSavedBuildsDesc}</p>
                 </div>
               ) : (
                 builds.map((build) => {
@@ -169,7 +169,7 @@ export function SavedBuildsModal({
                             </span>
                             {isCurrent && (
                               <span className="font-mono-stat text-[11px] text-cobalt font-medium">
-                                Active
+                                {t.common.active}
                               </span>
                             )}
                           </div>
@@ -184,10 +184,14 @@ export function SavedBuildsModal({
                             )}
                           </div>
                           <div className="text-[11px] font-mono-stat text-ink-3">
-                            {changedSlots} {changedSlots === 1 ? 'slot' : 'slots'} modified
-                            {build.shipSpecs.length > 0 ? ` · ${build.shipSpecs.length} ship specs` : ''}
+                            {changedSlots}{' '}
+                            {changedSlots === 1 ? t.modals.slotSingular : t.modals.slotPlural}{' '}
+                            {t.modals.modified}
+                            {build.shipSpecs.length > 0
+                              ? ` · ${formatMessage(t.modals.shipSpecsCount, { count: build.shipSpecs.length })}`
+                              : ''}
                             {' · '}
-                            {formatUpdatedDate(build.updatedAt)}
+                            {formatUpdatedDate(build.updatedAt, lang)}
                           </div>
                         </div>
                       </div>
@@ -202,31 +206,31 @@ export function SavedBuildsModal({
                           className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-cobalt-solid px-3 text-xs font-medium text-white hover:bg-cobalt-hover transition-colors cursor-pointer"
                         >
                           <Upload className="size-3.5" strokeWidth={1.5} />
-                          Load
+                          {t.modals.load}
                         </button>
                         <button
                           type="button"
                           onClick={() => handleCopyLink(build)}
-                          title="Copy share link"
+                          title={t.modals.copyShareLink}
                           className="inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-canvas px-2.5 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors cursor-pointer"
                         >
                           {isCopied ? (
                             <>
                               <Check className="size-3.5 text-pos" strokeWidth={1.8} />
-                              Copied
+                              {t.common.copied}
                             </>
                           ) : (
                             <>
                               <Link2 className="size-3.5" strokeWidth={1.5} />
-                              <span className="hidden sm:inline">Copy Link</span>
+                              <span className="hidden sm:inline">{t.modals.copyLink}</span>
                             </>
                           )}
                         </button>
                         <button
                           type="button"
                           onClick={() => onDelete(build.id)}
-                          aria-label={`Delete ${build.name}`}
-                          title="Delete build"
+                          aria-label={`${t.modals.deleteBuild} ${build.name}`}
+                          title={t.modals.deleteBuild}
                           className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-canvas text-ink-3 hover:bg-neg/10 hover:border-neg/30 hover:text-neg transition-colors cursor-pointer"
                         >
                           <Trash2 className="size-3.5" strokeWidth={1.5} />

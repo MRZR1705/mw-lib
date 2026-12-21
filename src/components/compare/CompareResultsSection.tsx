@@ -8,6 +8,8 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
+import { formatMessage, useLang } from '../../i18n/LanguageContext';
+import { translateWeaponCategory } from '../../i18n/labels';
 import type { StatMode, WeaponCategory } from '../../types/mw';
 import { formatNumber } from '../../utils/calculations';
 
@@ -57,16 +59,26 @@ export function CompareResultsSection({
   rows,
   textRows,
 }: CompareResultsSectionProps) {
+  const { lang, t } = useLang();
+  const scopeLabel =
+    compareType === 'ships'
+      ? t.compare.allShips
+      : formatMessage(t.compare.peers, {
+          category: translateWeaponCategory(weaponCategory, lang),
+        });
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div className="lg:col-span-5 lg:sticky lg:top-20 bridge-panel rounded-xl p-5 flex flex-col justify-between">
         <div>
           <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
-            Performance profile
+            {t.compare.performanceProfile}
           </h3>
           <p className="text-xs text-ink-3 mt-0.5">
-            Normalized 0–100 index relative to{' '}
-            {compareType === 'ships' ? 'all ships' : `${weaponCategory} peers`} ({statMode})
+            {formatMessage(t.compare.normalizedDesc, {
+              scope: scopeLabel,
+              mode: statMode === 'max' ? t.common.max : t.common.base,
+            })}
           </p>
         </div>
 
@@ -113,18 +125,18 @@ export function CompareResultsSection({
 
       <div className="lg:col-span-7 bridge-panel rounded-xl p-5 overflow-x-auto">
         <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink mb-4">
-          Head-to-head specifications
+          {t.compare.headToHeadSpecs}
         </h3>
 
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-line text-xs text-ink-3">
-              <th className="py-2.5 pr-3 font-medium">Metric</th>
+              <th className="py-2.5 pr-3 font-medium">{t.compare.metric}</th>
               <th className="py-2.5 px-3 text-right font-medium text-cobalt">
                 <span>{labelA}</span>
                 {skillsCountA > 0 && (
                   <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
-                    ({skillsCountA} skills)
+                    {formatMessage(t.compare.skillsBadge, { count: skillsCountA })}
                   </span>
                 )}
               </th>
@@ -132,11 +144,11 @@ export function CompareResultsSection({
                 <span>{labelB}</span>
                 {skillsCountB > 0 && (
                   <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
-                    ({skillsCountB} skills)
+                    {formatMessage(t.compare.skillsBadge, { count: skillsCountB })}
                   </span>
                 )}
               </th>
-              <th className="py-2.5 pl-3 text-right font-medium">Delta (A − B)</th>
+              <th className="py-2.5 pl-3 text-right font-medium">{t.compare.delta}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line text-sm">

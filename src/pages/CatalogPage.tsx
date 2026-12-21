@@ -4,6 +4,7 @@ import {
   Anchor,
   ArrowDownWideNarrow,
   ArrowUpNarrowWide,
+  Bookmark,
   ChevronDown,
   Crosshair,
   Eye,
@@ -27,15 +28,20 @@ import {
   matchesSearch,
   WEAPON_CATEGORIES,
 } from '../utils/calculations';
+import { useLang, formatMessage } from '../i18n/LanguageContext';
+import { translateNation, translateShipClass, translateWeaponCategory } from '../i18n/labels';
 import { HowToObtain } from '../components/HowToObtain';
+import { SavedBuildsModal } from '../components/modals/SavedBuildsModal';
 import { ShipDetailModal } from '../components/modals/ShipDetailModal';
 import { WeaponDetailModal } from '../components/modals/WeaponDetailModal';
+import { deleteBuild, getSavedBuilds, type SavedBuild } from '../utils/savedBuilds';
 
 interface CatalogViewProps {
   statMode: StatMode;
   externalSearch?: string;
   onExternalSearchChange?: (value: string) => void;
   onOpenInBuilder: (shipId: string) => void;
+  onLoadSavedBuild?: (build: SavedBuild) => void;
   onCompareShip: (shipId: string) => void;
   onCompareWeapon: (weaponId: string) => void;
 }
@@ -67,9 +73,11 @@ export function CatalogPage({
   externalSearch,
   onExternalSearchChange,
   onOpenInBuilder,
+  onLoadSavedBuild,
   onCompareShip,
   onCompareWeapon,
 }: CatalogViewProps) {
+  const { lang, t } = useLang();
   const [subTab, setSubTab] = useState<CatalogSubTab>('ships');
   const [internalSearch, setInternalSearch] = useState('');
   const search = externalSearch !== undefined ? externalSearch : internalSearch;
@@ -83,6 +91,8 @@ export function CatalogPage({
   const [visibleLimit, setVisibleLimit] = useState(24);
   const [selectedWeapon, setSelectedWeapon] = useState<Weapon | null>(null);
   const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
+  const [savedBuilds, setSavedBuilds] = useState<SavedBuild[]>(() => getSavedBuilds());
+  const [showSavedModal, setShowSavedModal] = useState(false);
 
   // Sidebar & Mobile Drawer state
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
@@ -232,9 +242,11 @@ export function CatalogPage({
       {/* Sidebar header + reset */}
       <div className="flex h-8 items-center justify-between">
         <div className="flex items-baseline gap-2">
-          <span className="text-sm font-semibold text-ink">Filters</span>
+          <span className="text-sm font-semibold text-ink">{t.catalog.filters}</span>
           {activeFilterCount > 0 && (
-            <span className="font-mono-stat text-xs text-cobalt">{activeFilterCount} active</span>
+            <span className="font-mono-stat text-xs text-cobalt">
+              {formatMessage(t.catalog.activeCount, { count: activeFilterCount })}
+            </span>
           )}
         </div>
         <div className="flex items-center gap-1">
@@ -245,13 +257,13 @@ export function CatalogPage({
             className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs text-ink-2 hover:bg-raised hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
           >
             <RotateCcw className="size-3.5" strokeWidth={1.5} />
-            Reset
+            {t.common.reset}
           </button>
           {isMobile && (
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(false)}
-              aria-label="Close filters"
+              aria-label={t.catalog.closeFilters}
               className="inline-flex size-8 items-center justify-center rounded-lg text-ink-3 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
             >
               <X className="size-4" strokeWidth={1.5} />
@@ -262,20 +274,20 @@ export function CatalogPage({
 
       {/* Tier */}
       <FilterSection
-        label="Tier"
+        label={t.catalog.tier}
         open={openAccordions.tier}
         onToggle={() => toggleAccordion('tier')}
       >
         <div className="grid grid-cols-4 gap-1 rounded-lg bg-canvas p-1 border border-line">
-          {TIERS.map((t) => {
-            const active = tierFilter === t;
+          {TIERS.map((tItem) => {
+            const active = tierFilter === tItem;
             return (
               <button
-                key={String(t)}
+                key={String(tItem)}
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
-                  setTierFilter(t);
+                  setTierFilter(tItem);
                   setVisibleLimit(24);
                 }}
                 className={`h-7 rounded-md text-xs font-mono-stat transition-colors duration-150 cursor-pointer ${
@@ -284,7 +296,7 @@ export function CatalogPage({
                     : 'text-ink-3 hover:text-ink'
                 }`}
               >
-                {t === 'All' ? 'All' : `T${t}`}
+                {tItem === 'All' ? t.common.all : `T${tItem}`}
               </button>
             );
           })}
@@ -293,7 +305,7 @@ export function CatalogPage({
 
       {/* Rarity */}
       <FilterSection
-        label="Rarity"
+        label={t.catalog.rarity}
         open={openAccordions.rarity}
         onToggle={() => toggleAccordion('rarity')}
       >
@@ -314,7 +326,7 @@ export function CatalogPage({
                     r === 'All' ? 'bg-ink-3/40' : getRarityStyles(r).dot
                   }`}
                 />
-                {r}
+                {r === 'All' ? t.common.all : r}
               </span>
             </FilterRow>
           ))}
@@ -323,7 +335,7 @@ export function CatalogPage({
 
       {/* Class / Category */}
       <FilterSection
-        label={subTab === 'ships' ? 'Class' : 'Category'}
+        label={subTab === 'ships' ? t.catalog.class : t.catalog.category}
         open={openAccordions.classCat}
         onToggle={() => toggleAccordion('classCat')}
       >
@@ -338,7 +350,9 @@ export function CatalogPage({
                     setVisibleLimit(24);
                   }}
                 >
-                  <span className="truncate">{cls}</span>
+                  <span className="truncate">
+                    {cls === 'All' ? t.common.all : translateShipClass(cls, lang)}
+                  </span>
                 </FilterRow>
               ))
             : (['All', ...WEAPON_CATEGORIES] as const).map((cat) => (
@@ -350,7 +364,9 @@ export function CatalogPage({
                     setVisibleLimit(24);
                   }}
                 >
-                  <span className="truncate">{cat}</span>
+                  <span className="truncate">
+                    {cat === 'All' ? t.common.all : translateWeaponCategory(cat, lang)}
+                  </span>
                 </FilterRow>
               ))}
         </div>
@@ -379,7 +395,7 @@ export function CatalogPage({
             ) : (
               <PanelLeftOpen className="size-4 text-ink-2" strokeWidth={1.5} />
             )}
-            <span>{desktopSidebarOpen ? 'Hide filters' : 'Filters'}</span>
+            <span>{desktopSidebarOpen ? t.catalog.hideFilters : t.catalog.filters}</span>
             {activeFilterCount > 0 && (
               <span className="font-mono-stat text-xs font-medium text-cobalt">
                 {activeFilterCount}
@@ -394,7 +410,7 @@ export function CatalogPage({
             className={`inline-flex lg:hidden ${controlClass}`}
           >
             <ListFilter className="size-4 text-ink-2" strokeWidth={1.5} />
-            <span>Filters</span>
+            <span>{t.catalog.filters}</span>
             {activeFilterCount > 0 && (
               <span className="font-mono-stat text-xs font-medium text-cobalt">
                 {activeFilterCount}
@@ -405,13 +421,13 @@ export function CatalogPage({
           {/* Ships / Weapons Sub-tab */}
           <div
             role="tablist"
-            aria-label="Catalog"
+            aria-label={t.catalog.catalogAriaLabel}
             className="inline-flex h-9 items-center rounded-lg border border-line bg-raised p-0.5"
           >
             {(
               [
-                { id: 'ships', label: 'Ships', count: SHIPS.length, Icon: Anchor },
-                { id: 'weapons', label: 'Weapons', count: WEAPONS.length, Icon: Crosshair },
+                { id: 'ships', label: t.catalog.ships, count: SHIPS.length, Icon: Anchor },
+                { id: 'weapons', label: t.catalog.weapons, count: WEAPONS.length, Icon: Crosshair },
               ] as const
             ).map(({ id, label, count, Icon }) => {
               const active = subTab === id;
@@ -440,31 +456,31 @@ export function CatalogPage({
           </div>
 
           <span className="hidden sm:inline text-xs text-ink-3 font-mono-stat">
-            {formatNumber(activeCount)} results
+            {formatMessage(t.catalog.results, { count: formatNumber(activeCount) })}
           </span>
         </div>
 
-        {/* Sort Controls */}
-        <div className="flex items-center gap-2">
+        {/* Sort Controls + Quick Saved Builds Access */}
+        <div className="flex flex-wrap items-center gap-2">
           <label className={`inline-flex ${controlClass}`}>
-            <span className="text-ink-3">Sort</span>
+            <span className="text-ink-3">{t.catalog.sort}</span>
             <select
               value={sortKey}
               onChange={(e) => setSortKey(e.target.value as SortKey)}
-              aria-label="Sort by"
+              aria-label={t.catalog.sortByAria}
               className="bg-transparent text-[13px] font-medium text-ink focus:outline-none cursor-pointer"
             >
               <option value="dpm" className="bg-surface text-ink">
-                DPM
+                {t.catalog.sortDpm}
               </option>
               <option value="burst" className="bg-surface text-ink">
-                Burst
+                {t.catalog.sortBurst}
               </option>
               <option value="hp" className="bg-surface text-ink">
-                {subTab === 'ships' ? 'HP' : 'Range'}
+                {subTab === 'ships' ? t.catalog.sortHp : t.catalog.sortRange}
               </option>
               <option value="speed" className="bg-surface text-ink">
-                {subTab === 'ships' ? 'Speed' : 'Velocity'}
+                {subTab === 'ships' ? t.catalog.sortSpeed : t.catalog.sortVelocity}
               </option>
             </select>
           </label>
@@ -472,8 +488,8 @@ export function CatalogPage({
           <button
             type="button"
             onClick={() => setSortAsc((prev) => !prev)}
-            title={sortAsc ? 'Ascending' : 'Descending'}
-            aria-label={sortAsc ? 'Sorted ascending' : 'Sorted descending'}
+            title={sortAsc ? t.catalog.ascending : t.catalog.descending}
+            aria-label={sortAsc ? t.catalog.sortedAsc : t.catalog.sortedDesc}
             className="inline-flex size-9 items-center justify-center rounded-lg border border-line bg-surface text-ink-2 shadow-[var(--c-shadow-card)] hover:border-line-strong hover:text-ink transition-colors duration-150 cursor-pointer"
           >
             {sortAsc ? (
@@ -481,6 +497,21 @@ export function CatalogPage({
             ) : (
               <ArrowDownWideNarrow className="size-4" strokeWidth={1.5} />
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSavedBuilds(getSavedBuilds());
+              setShowSavedModal(true);
+            }}
+            className={`inline-flex ${controlClass}`}
+          >
+            <Bookmark className="size-4 text-cobalt shrink-0" strokeWidth={1.5} />
+            <span>{t.catalog.savedBuilds}</span>
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-cobalt-soft border border-cobalt-border px-1.5 font-mono-stat text-[11px] font-medium text-cobalt">
+              {savedBuilds.length}
+            </span>
           </button>
         </div>
       </div>
@@ -530,7 +561,7 @@ export function CatalogPage({
                 )}
                 {filteredShips.length === 0 && (
                   <EmptyResults
-                    label="No ships match these filters"
+                    label={t.catalog.noShipsMatch}
                     canReset={activeFilterCount > 0 || search.length > 0}
                     onReset={() => {
                       handleResetFilters();
@@ -569,7 +600,7 @@ export function CatalogPage({
                 )}
                 {filteredWeapons.length === 0 && (
                   <EmptyResults
-                    label="No weapons match these filters"
+                    label={t.catalog.noWeaponsMatch}
                     canReset={activeFilterCount > 0 || search.length > 0}
                     onReset={() => {
                       handleResetFilters();
@@ -632,6 +663,22 @@ export function CatalogPage({
           }
         }}
         onOpenInBuilder={onOpenInBuilder}
+      />
+
+      <SavedBuildsModal
+        isOpen={showSavedModal}
+        builds={savedBuilds}
+        activeBuildId={null}
+        statMode={statMode}
+        onLoad={(build) => {
+          if (onLoadSavedBuild) {
+            onLoadSavedBuild(build);
+          } else {
+            onOpenInBuilder(build.shipId);
+          }
+        }}
+        onDelete={(id) => setSavedBuilds(deleteBuild(id))}
+        onClose={() => setShowSavedModal(false)}
       />
     </div>
   );
@@ -698,6 +745,7 @@ function FilterRow({
 /* ---------- Results pieces ---------- */
 
 function ShowMoreButton({ remaining, onClick }: { remaining: number; onClick: () => void }) {
+  const { t } = useLang();
   return (
     <div className="col-span-full flex justify-center pt-4">
       <button
@@ -705,8 +753,10 @@ function ShowMoreButton({ remaining, onClick }: { remaining: number; onClick: ()
         onClick={onClick}
         className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-5 text-sm text-ink shadow-[var(--c-shadow-card)] hover:border-line-strong hover:bg-raised transition-colors duration-150 cursor-pointer"
       >
-        Show more
-        <span className="font-mono-stat text-xs text-ink-3">{formatNumber(remaining)} left</span>
+        {t.catalog.showMore}
+        <span className="font-mono-stat text-xs text-ink-3">
+          {formatMessage(t.catalog.remaining, { count: formatNumber(remaining) })}
+        </span>
       </button>
     </div>
   );
@@ -721,6 +771,7 @@ function EmptyResults({
   canReset: boolean;
   onReset: () => void;
 }) {
+  const { t } = useLang();
   return (
     <div className="col-span-full flex flex-col items-center gap-3 rounded-xl border border-dashed border-line-strong bg-surface/60 px-6 py-16 text-center">
       <p className="text-sm text-ink-2">{label}</p>
@@ -731,7 +782,7 @@ function EmptyResults({
           className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 text-[13px] text-ink hover:bg-raised transition-colors duration-150 cursor-pointer"
         >
           <RotateCcw className="size-3.5" strokeWidth={1.5} />
-          Reset filters
+          {t.catalog.resetFilters}
         </button>
       )}
     </div>
@@ -764,7 +815,7 @@ function MeterRow({
   display: string;
 }) {
   return (
-    <div className="grid grid-cols-[80px_1fr_auto] items-center gap-3">
+    <div className="grid grid-cols-[96px_1fr_auto] items-center gap-3">
       <span className="text-xs text-ink-3">{label}</span>
       <Meter value={value} max={max} />
       <span className="font-mono-stat text-[13px] text-ink text-right min-w-[72px]">{display}</span>
@@ -827,6 +878,7 @@ function ShipCard({
   onOpenInBuilder: () => void;
   onCompareShip: () => void;
 }) {
+  const { lang, t } = useLang();
   return (
     <article className="bridge-panel bridge-panel-hover flex flex-col overflow-hidden rounded-xl">
       <CardImage src={ship.imageUrl} alt={ship.name} />
@@ -838,7 +890,9 @@ function ShipCard({
             <span className="font-mono-stat text-xs text-ink-2 whitespace-nowrap">
               T{ship.tier} · {ship.hullCode}
             </span>
-            <span className="truncate text-xs text-ink-3">{ship.nation}</span>
+            <span className="truncate text-xs text-ink-3">
+              {translateNation(ship.nation, lang)}
+            </span>
           </div>
           <RarityLabel rarity={ship.rarity} />
         </div>
@@ -849,7 +903,9 @@ function ShipCard({
             <h3 className="truncate text-[17px] font-semibold leading-snug tracking-[-0.01em] text-ink">
               {ship.name}
             </h3>
-            <p className="mt-0.5 text-[13px] text-ink-3">{ship.shipClass}</p>
+            <p className="mt-0.5 text-[13px] text-ink-3">
+              {translateShipClass(ship.shipClass, lang)}
+            </p>
           </div>
           <div className="shrink-0 pt-0.5">
             {ship.marketPriceAC ? (
@@ -871,7 +927,7 @@ function ShipCard({
 
         {/* Focal Figure: Stock DPM */}
         <div className="mt-4 border-t border-line pt-4">
-          <div className="text-xs text-ink-3">Stock DPM</div>
+          <div className="text-xs text-ink-3">{t.catalog.stockDpm}</div>
           <div className="mt-1 font-mono-stat text-2xl leading-none font-semibold text-cobalt">
             {formatNumber(dpm)}
           </div>
@@ -882,9 +938,14 @@ function ShipCard({
 
         {/* Secondary Metrics */}
         <div className="mt-4 space-y-2">
-          <MeterRow label="HP" value={stats.hp} max={maxHp} display={formatNumber(stats.hp)} />
           <MeterRow
-            label="Top speed"
+            label={t.catalog.hp}
+            value={stats.hp}
+            max={maxHp}
+            display={formatNumber(stats.hp)}
+          />
+          <MeterRow
+            label={t.catalog.topSpeed}
             value={stats.speed}
             max={maxSpeed}
             display={`${stats.speed.toFixed(1)} kts`}
@@ -892,24 +953,24 @@ function ShipCard({
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-3.5">
-          <Figure label="Stock burst" value={formatNumber(burst)} />
-          <Figure label="AA DPM" value={formatNumber(antiAirDpm)} />
+          <Figure label={t.catalog.stockBurst} value={formatNumber(burst)} />
+          <Figure label={t.catalog.aaDpm} value={formatNumber(antiAirDpm)} />
         </div>
 
         {/* Calm Technical Hardpoints List (no busy pill badges) */}
         <div className="mt-4 border-t border-line pt-3.5">
-          <div className="text-xs text-ink-3">Hardpoints</div>
+          <div className="text-xs text-ink-3">{t.catalog.hardpoints}</div>
           <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
             {ship.slots.map((slot) => (
               <li
                 key={slot.id}
                 className="flex items-center gap-1.5 min-w-0 text-ink-2"
-                title={slot.locked ? 'Locked built-in weapon' : 'Customizable slot'}
+                title={slot.locked ? t.catalog.lockedSlotTitle : t.catalog.customSlotTitle}
               >
                 <span className="font-mono-stat font-medium text-ink shrink-0">{slot.count}×</span>
-                <span className="truncate">{slot.category}</span>
+                <span className="truncate">{translateWeaponCategory(slot.category, lang)}</span>
                 {slot.locked && (
-                  <Lock className="size-3 text-ink-3 shrink-0" strokeWidth={1.5} aria-label="Locked" />
+                  <Lock className="size-3 text-ink-3 shrink-0" strokeWidth={1.5} aria-label={t.common.locked} />
                 )}
               </li>
             ))}
@@ -920,15 +981,15 @@ function ShipCard({
         <div className="mt-auto grid grid-cols-3 gap-2 pt-5">
           <button type="button" onClick={onViewStats} className={cardButton}>
             <Eye className="size-3.5" strokeWidth={1.5} />
-            Stats
+            {t.catalog.stats}
           </button>
           <button type="button" onClick={onOpenInBuilder} className={cardButton}>
             <Wrench className="size-3.5" strokeWidth={1.5} />
-            Builder
+            {t.catalog.builder}
           </button>
           <button type="button" onClick={onCompareShip} className={cardButton}>
             <GitCompareArrows className="size-3.5" strokeWidth={1.5} />
-            Compare
+            {t.catalog.compare}
           </button>
         </div>
       </div>
@@ -951,6 +1012,7 @@ function WeaponCard({
   onViewStats: () => void;
   onCompareWeapon: () => void;
 }) {
+  const { lang, t } = useLang();
   const stats = weapon.stats[statMode];
 
   return (
@@ -961,9 +1023,11 @@ function WeaponCard({
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="font-mono-stat text-xs text-ink-2 whitespace-nowrap">
-              {weapon.category}
+              {translateWeaponCategory(weapon.category, lang)}
             </span>
-            <span className="truncate text-xs text-ink-3">{weapon.nation}</span>
+            <span className="truncate text-xs text-ink-3">
+              {translateNation(weapon.nation, lang)}
+            </span>
           </div>
           <RarityLabel rarity={weapon.rarity} />
         </div>
@@ -976,7 +1040,7 @@ function WeaponCard({
             {weapon.isLockedExclusive && (
               <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-ink-3">
                 <Lock className="size-3" strokeWidth={1.5} />
-                Ship locked
+                {t.catalog.shipLocked}
               </p>
             )}
           </div>
@@ -1001,7 +1065,7 @@ function WeaponCard({
 
         {/* Focal Figure: Sustained DPM */}
         <div className="mt-4 border-t border-line pt-4">
-          <div className="text-xs text-ink-3">Sustained DPM</div>
+          <div className="text-xs text-ink-3">{t.catalog.sustainedDpm}</div>
           <div className="mt-1 font-mono-stat text-2xl leading-none font-semibold text-cobalt">
             {formatNumber(stats.dpm)}
           </div>
@@ -1012,7 +1076,7 @@ function WeaponCard({
 
         <div className="mt-4">
           <MeterRow
-            label={`Burst (${stats.projectilesPerSalvo}×)`}
+            label={formatMessage(t.catalog.burstSalvo, { count: stats.projectilesPerSalvo })}
             value={stats.burstDamage}
             max={maxBurst}
             display={formatNumber(stats.burstDamage)}
@@ -1020,19 +1084,19 @@ function WeaponCard({
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-3.5">
-          <Figure label="Reload" value={`${stats.reload.toFixed(2)} s`} />
-          <Figure label="Range" value={`${stats.range.toFixed(1)} km`} />
-          <Figure label="Velocity" value={`${stats.projectileSpeed} kts`} />
+          <Figure label={t.catalog.reload} value={`${stats.reload.toFixed(2)} ${t.common.sec}`} />
+          <Figure label={t.catalog.range} value={`${stats.range.toFixed(1)} km`} />
+          <Figure label={t.catalog.velocity} value={`${stats.projectileSpeed} kts`} />
         </div>
 
         <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
           <button type="button" onClick={onViewStats} className={cardButton}>
             <Eye className="size-3.5" strokeWidth={1.5} />
-            Stats
+            {t.catalog.stats}
           </button>
           <button type="button" onClick={onCompareWeapon} className={cardButton}>
             <GitCompareArrows className="size-3.5" strokeWidth={1.5} />
-            Compare
+            {t.catalog.compare}
           </button>
         </div>
       </div>

@@ -34,6 +34,8 @@ import {
   isEliteActive,
 } from '../utils/specializations';
 import { CategoryBadge, RarityBadge } from '../components/Badges';
+import { formatMessage, useLang } from '../i18n/LanguageContext';
+import { translateNation, translateShipClass, translateWeaponCategory } from '../i18n/labels';
 import { CompareLoadoutColumn } from '../components/compare/CompareLoadoutColumn';
 import {
   CompareResultsSection,
@@ -81,6 +83,7 @@ export function ComparePage({
   initialView = 'stats',
   onSyncState,
 }: ComparePageProps) {
+  const { lang, t } = useLang();
   const [compareType, setCompareType] = useState<'ships' | 'weapons'>(initialMode);
   const [shipViewMode, setShipViewMode] = useState<'stats' | 'loadout'>(initialView);
   const [shipAId, setShipAId] = useState(initialShipId || SHIPS[0].id);
@@ -487,7 +490,7 @@ export function ComparePage({
               B: Math.round((stB.hp / maxHp) * 100),
             },
             {
-              metric: 'Speed',
+              metric: t.compare.radarSpeed,
               A: Math.round((stA.speed / maxSpeed) * 100),
               B: Math.round((stB.speed / maxSpeed) * 100),
             },
@@ -507,7 +510,7 @@ export function ComparePage({
               B: Math.round((shipLoadoutSumB.antiAirDpm / maxAa) * 100),
             },
             {
-              metric: 'Radar',
+              metric: t.compare.radarRadar,
               A: Math.round((stA.radarRange / maxRadar) * 100),
               B: Math.round((stB.radarRange / maxRadar) * 100),
             },
@@ -520,51 +523,51 @@ export function ComparePage({
             B: Math.round((stB.hp / maxHp) * 100),
           },
           {
-            metric: 'Speed',
+            metric: t.compare.radarSpeed,
             A: Math.round((stA.speed / maxSpeed) * 100),
             B: Math.round((stB.speed / maxSpeed) * 100),
           },
           {
-            metric: 'Maneuver',
+            metric: t.compare.radarManeuver,
             A: Math.round((stA.maneuverability / maxManeuver) * 100),
             B: Math.round((stB.maneuverability / maxManeuver) * 100),
           },
           {
-            metric: 'Radar',
+            metric: t.compare.radarRadar,
             A: Math.round((stA.radarRange / maxRadar) * 100),
             B: Math.round((stB.radarRange / maxRadar) * 100),
           },
           {
-            metric: 'Stealth',
+            metric: t.compare.radarStealth,
             A: Math.round((stA.stealth / maxStealth) * 100),
             B: Math.round((stB.stealth / maxStealth) * 100),
           },
         ];
 
     const rows: CompareRow[] = [
-      { label: 'Health (HP)', a: stA.hp, b: stB.hp, unit: '', lowerIsBetter: false },
-      { label: 'Top Speed', a: stA.speed, b: stB.speed, unit: ' kts', decimals: 2, lowerIsBetter: false },
-      { label: 'Maneuverability', a: stA.maneuverability, b: stB.maneuverability, unit: '', decimals: 1, lowerIsBetter: false },
+      { label: t.stats.hp, a: stA.hp, b: stB.hp, unit: '', lowerIsBetter: false },
+      { label: t.stats.topSpeed, a: stA.speed, b: stB.speed, unit: ' kts', decimals: 2, lowerIsBetter: false },
+      { label: t.stats.maneuverability, a: stA.maneuverability, b: stB.maneuverability, unit: '', decimals: 1, lowerIsBetter: false },
     ];
 
     if (isLoadoutView) {
       rows.push(
         {
-          label: 'Total Burst Damage',
+          label: t.builder.totalBurstDamage,
           a: shipLoadoutSumA.totalBurstDamage,
           b: shipLoadoutSumB.totalBurstDamage,
           unit: '',
           lowerIsBetter: false,
         },
         {
-          label: 'Sustained DPM',
+          label: t.builder.sustainedDpm,
           a: shipLoadoutSumA.totalDpm,
           b: shipLoadoutSumB.totalDpm,
           unit: '',
           lowerIsBetter: false,
         },
         {
-          label: 'Air Defense DPM',
+          label: t.builder.airDefenseDpm,
           a: shipLoadoutSumA.antiAirDpm,
           b: shipLoadoutSumB.antiAirDpm,
           unit: '',
@@ -574,7 +577,7 @@ export function ComparePage({
     }
 
     rows.push({
-      label: 'View / Radar Range',
+      label: t.stats.radarRange,
       a: stA.radarRange,
       b: stB.radarRange,
       unit: ' km',
@@ -584,7 +587,7 @@ export function ComparePage({
 
     if (stA.surfaceVisibility !== undefined || stB.surfaceVisibility !== undefined) {
       rows.push({
-        label: 'Surface Visibility',
+        label: t.stats.surfaceVisibility,
         a: stA.surfaceVisibility ?? 0,
         b: stB.surfaceVisibility ?? 0,
         unit: ' km',
@@ -594,7 +597,7 @@ export function ComparePage({
     }
     if (stA.aerialVisibility !== undefined || stB.aerialVisibility !== undefined) {
       rows.push({
-        label: 'Aerial Visibility',
+        label: t.stats.aerialVisibility,
         a: stA.aerialVisibility ?? 0,
         b: stB.aerialVisibility ?? 0,
         unit: ' km',
@@ -603,7 +606,7 @@ export function ComparePage({
       });
     }
     rows.push({
-      label: 'Underwater / Sonar Visibility',
+      label: t.stats.underwaterSonar,
       a: stA.underwaterVisibility ?? stA.sonarRange,
       b: stB.underwaterVisibility ?? stB.sonarRange,
       unit: ' km',
@@ -612,17 +615,17 @@ export function ComparePage({
     });
     if (stA.reconData !== undefined || stB.reconData !== undefined) {
       rows.push({
-        label: 'Recon Data',
+        label: t.stats.reconData,
         a: stA.reconData ?? 0,
         b: stB.reconData ?? 0,
-        unit: ' s',
+        unit: ` ${t.common.sec}`,
         decimals: 1,
         lowerIsBetter: false,
       });
     }
     if (stA.movementPenalty !== undefined || stB.movementPenalty !== undefined) {
       rows.push({
-        label: 'Movement Penalty',
+        label: t.stats.movementPenalty,
         a: stA.movementPenalty ?? 0,
         b: stB.movementPenalty ?? 0,
         unit: '%',
@@ -630,11 +633,11 @@ export function ComparePage({
         lowerIsBetter: true,
       });
     }
-    rows.push({ label: 'Stealth Rating', a: stA.stealth, b: stB.stealth, unit: '', lowerIsBetter: false });
+    rows.push({ label: t.compare.stealthRating, a: stA.stealth, b: stB.stealth, unit: '', lowerIsBetter: false });
 
     if ((stA.oxygenCapacity ?? 0) > 0 || (stB.oxygenCapacity ?? 0) > 0) {
       rows.push({
-        label: 'Oxygen Capacity',
+        label: t.compare.oxygenCapacity,
         a: stA.oxygenCapacity ?? 0,
         b: stB.oxygenCapacity ?? 0,
         unit: '',
@@ -643,7 +646,7 @@ export function ComparePage({
     }
     if ((stA.carrierDeckResources ?? 0) > 0 || (stB.carrierDeckResources ?? 0) > 0) {
       rows.push({
-        label: 'Carrier Deck Resources',
+        label: t.compare.carrierDeckResources,
         a: stA.carrierDeckResources ?? 0,
         b: stB.carrierDeckResources ?? 0,
         unit: '',
@@ -655,13 +658,13 @@ export function ComparePage({
     const cB = stB.consumables;
     if (cA || cB) {
       const consumableRows: Array<[string, number, number]> = [
-        ['Repair Kit', cA?.damageControl ?? 0, cB?.damageControl ?? 0],
-        ['Missile Decoys (Flares)', cA?.countermeasures ?? 0, cB?.countermeasures ?? 0],
-        ['Ammunition Reserve', cA?.ammoReserve ?? 0, cB?.ammoReserve ?? 0],
-        ['Smoke Screen', cA?.smoke ?? 0, cB?.smoke ?? 0],
-        ['Engine Boost', cA?.engineBoost ?? 0, cB?.engineBoost ?? 0],
-        ['Electronic Warfare', cA?.electronicWarfare ?? 0, cB?.electronicWarfare ?? 0],
-        ['Torpedo Countermeasures', cA?.torpedoCountermeasures ?? 0, cB?.torpedoCountermeasures ?? 0],
+        [t.stats.repairKit, cA?.damageControl ?? 0, cB?.damageControl ?? 0],
+        [t.stats.missileDecoy, cA?.countermeasures ?? 0, cB?.countermeasures ?? 0],
+        [t.stats.ammoReserve, cA?.ammoReserve ?? 0, cB?.ammoReserve ?? 0],
+        [t.compare.smokeScreen, cA?.smoke ?? 0, cB?.smoke ?? 0],
+        [t.compare.engineBoost, cA?.engineBoost ?? 0, cB?.engineBoost ?? 0],
+        [t.stats.electronicWarfare, cA?.electronicWarfare ?? 0, cB?.electronicWarfare ?? 0],
+        [t.compare.torpedoCountermeasures, cA?.torpedoCountermeasures ?? 0, cB?.torpedoCountermeasures ?? 0],
       ];
       for (const [lbl, va, vb] of consumableRows) {
         if (va > 0 || vb > 0) {
@@ -680,6 +683,7 @@ export function ComparePage({
     shipSpecBonusesB,
     shipLoadoutSumA,
     shipLoadoutSumB,
+    t,
   ]);
 
   // Compute Weapon Comparison Data (Same-Category Peers + Full in-game specs)
@@ -710,33 +714,33 @@ export function ComparePage({
         B: Math.round((stB.dpm / maxDpm) * 100),
       },
       {
-        metric: 'Range',
+        metric: t.compare.radarRange,
         A: Math.round((stA.range / maxRange) * 100),
         B: Math.round((stB.range / maxRange) * 100),
       },
       {
-        metric: 'Velocity',
+        metric: t.compare.radarVelocity,
         A: Math.round((stA.projectileSpeed / maxVel) * 100),
         B: Math.round((stB.projectileSpeed / maxVel) * 100),
       },
       {
-        metric: 'Cycle Speed',
+        metric: t.compare.radarCycleSpeed,
         A: Math.round((minReload / Math.max(stA.reload, 0.1)) * 100),
         B: Math.round((minReload / Math.max(stB.reload, 0.1)) * 100),
       },
     ];
 
     const rows: CompareRow[] = [
-      { label: 'Damage / Hit', a: stA.damage, b: stB.damage, unit: '', lowerIsBetter: false },
-      { label: 'Burst Damage', a: stA.burstDamage, b: stB.burstDamage, unit: '', lowerIsBetter: false },
-      { label: 'Sustained DPM', a: stA.dpm, b: stB.dpm, unit: '', lowerIsBetter: false },
-      { label: 'Reload Time', a: stA.reload, b: stB.reload, unit: ' s', decimals: 2, lowerIsBetter: true },
-      { label: 'Effective Range', a: stA.range, b: stB.range, unit: ' km', decimals: 2, lowerIsBetter: false },
-      { label: 'Max Projectile Speed', a: stA.projectileSpeed, b: stB.projectileSpeed, unit: ' kts', lowerIsBetter: false },
+      { label: t.stats.damagePerHit, a: stA.damage, b: stB.damage, unit: '', lowerIsBetter: false },
+      { label: t.stats.burstDamage, a: stA.burstDamage, b: stB.burstDamage, unit: '', lowerIsBetter: false },
+      { label: t.stats.sustainedDpm, a: stA.dpm, b: stB.dpm, unit: '', lowerIsBetter: false },
+      { label: t.stats.reloadTime, a: stA.reload, b: stB.reload, unit: ` ${t.common.sec}`, decimals: 2, lowerIsBetter: true },
+      { label: t.stats.effectiveRange, a: stA.range, b: stB.range, unit: ' km', decimals: 2, lowerIsBetter: false },
+      { label: t.stats.maxProjectileSpeed, a: stA.projectileSpeed, b: stB.projectileSpeed, unit: ' kts', lowerIsBetter: false },
       ...((stA.projectileStartSpeed ?? 0) > 0 || (stB.projectileStartSpeed ?? 0) > 0
         ? [
             {
-              label: 'Initial Launch Speed',
+              label: t.stats.initialLaunchSpeed,
               a: stA.projectileStartSpeed ?? 0,
               b: stB.projectileStartSpeed ?? 0,
               unit: ' kts',
@@ -744,7 +748,7 @@ export function ComparePage({
             },
           ]
         : []),
-      { label: 'Projectiles / Salvo', a: stA.projectilesPerSalvo, b: stB.projectilesPerSalvo, unit: 'x', lowerIsBetter: false },
+      { label: t.stats.projectilesPerSalvo, a: stA.projectilesPerSalvo, b: stB.projectilesPerSalvo, unit: 'x', lowerIsBetter: false },
     ];
 
     const optionalRows: Array<{
@@ -755,26 +759,26 @@ export function ComparePage({
       decimals?: number;
       lowerIsBetter: boolean;
     }> = [
-      { label: 'Total Potential Damage', a: stA.totalDamage, b: stB.totalDamage, unit: '', lowerIsBetter: false },
-      { label: 'Acceleration', a: stA.projectileAcceleration, b: stB.projectileAcceleration, unit: '', lowerIsBetter: false },
-      { label: 'Projectile HP (Durability)', a: stA.projectileHealth, b: stB.projectileHealth, unit: '', lowerIsBetter: false },
-      { label: 'Lock-on Time', a: stA.lockTime, b: stB.lockTime, unit: ' s', decimals: 2, lowerIsBetter: true },
-      { label: 'Ammo Reserve', a: stA.ammoCount, b: stB.ammoCount, unit: '', lowerIsBetter: false },
-      { label: 'Clip Size', a: stA.clipSize, b: stB.clipSize, unit: '', lowerIsBetter: false },
-      { label: 'Min Firing Range', a: stA.minRange, b: stB.minRange, unit: ' km', decimals: 2, lowerIsBetter: true },
-      { label: 'AoE Splash Damage', a: stA.aoeDamage, b: stB.aoeDamage, unit: '', lowerIsBetter: false },
-      { label: 'Critical Chance', a: stA.criticalChance, b: stB.criticalChance, unit: '%', decimals: 1, lowerIsBetter: false },
-      { label: 'Fire Rate', a: stA.fireRate, b: stB.fireRate, unit: '', decimals: 1, lowerIsBetter: false },
-      { label: 'Accuracy', a: stA.accuracy, b: stB.accuracy, unit: '', decimals: 2, lowerIsBetter: false },
-      { label: 'Recoil', a: stA.recoil, b: stB.recoil, unit: '', decimals: 2, lowerIsBetter: true },
-      { label: 'Projectile Spread', a: stA.projectileSpread, b: stB.projectileSpread, unit: '', decimals: 2, lowerIsBetter: true },
-      { label: 'Delay Between Shots', a: stA.launchDelay, b: stB.launchDelay, unit: ' s', decimals: 2, lowerIsBetter: true },
-      { label: 'Delay Before Firing', a: stA.prepDelay, b: stB.prepDelay, unit: ' s', decimals: 2, lowerIsBetter: true },
-      { label: 'Unit Health (HP)', a: stA.unitHp, b: stB.unitHp, unit: '', lowerIsBetter: false },
-      { label: 'Afterburner Speed', a: stA.afterburnerSpeed, b: stB.afterburnerSpeed, unit: ' kts', lowerIsBetter: false },
-      { label: 'Maneuvering', a: stA.maneuverability, b: stB.maneuverability, unit: '', decimals: 1, lowerIsBetter: false },
-      { label: 'Squadron Size', a: stA.squadronSize, b: stB.squadronSize, unit: '', lowerIsBetter: false },
-      { label: 'Aviation Reserve', a: stA.aviationReserve, b: stB.aviationReserve, unit: '', lowerIsBetter: false },
+      { label: t.stats.totalPotentialDamage, a: stA.totalDamage, b: stB.totalDamage, unit: '', lowerIsBetter: false },
+      { label: t.stats.acceleration, a: stA.projectileAcceleration, b: stB.projectileAcceleration, unit: '', lowerIsBetter: false },
+      { label: t.stats.projectileHp, a: stA.projectileHealth, b: stB.projectileHealth, unit: '', lowerIsBetter: false },
+      { label: t.stats.lockOnTime, a: stA.lockTime, b: stB.lockTime, unit: ` ${t.common.sec}`, decimals: 2, lowerIsBetter: true },
+      { label: t.stats.ammoReserve, a: stA.ammoCount, b: stB.ammoCount, unit: '', lowerIsBetter: false },
+      { label: t.stats.clipSize, a: stA.clipSize, b: stB.clipSize, unit: '', lowerIsBetter: false },
+      { label: t.stats.minFiringRange, a: stA.minRange, b: stB.minRange, unit: ' km', decimals: 2, lowerIsBetter: true },
+      { label: t.stats.aoeSplashDamage, a: stA.aoeDamage, b: stB.aoeDamage, unit: '', lowerIsBetter: false },
+      { label: t.stats.criticalChance, a: stA.criticalChance, b: stB.criticalChance, unit: '%', decimals: 1, lowerIsBetter: false },
+      { label: t.stats.fireRate, a: stA.fireRate, b: stB.fireRate, unit: '', decimals: 1, lowerIsBetter: false },
+      { label: t.stats.accuracy, a: stA.accuracy, b: stB.accuracy, unit: '', decimals: 2, lowerIsBetter: false },
+      { label: t.stats.recoil, a: stA.recoil, b: stB.recoil, unit: '', decimals: 2, lowerIsBetter: true },
+      { label: t.stats.projectileSpread, a: stA.projectileSpread, b: stB.projectileSpread, unit: '', decimals: 2, lowerIsBetter: true },
+      { label: t.stats.delayBetweenShots, a: stA.launchDelay, b: stB.launchDelay, unit: ` ${t.common.sec}`, decimals: 2, lowerIsBetter: true },
+      { label: t.stats.delayBeforeFiring, a: stA.prepDelay, b: stB.prepDelay, unit: ` ${t.common.sec}`, decimals: 2, lowerIsBetter: true },
+      { label: t.stats.unitHp, a: stA.unitHp, b: stB.unitHp, unit: '', lowerIsBetter: false },
+      { label: t.stats.afterburnerSpeed, a: stA.afterburnerSpeed, b: stB.afterburnerSpeed, unit: ' kts', lowerIsBetter: false },
+      { label: t.stats.maneuvering, a: stA.maneuverability, b: stB.maneuverability, unit: '', decimals: 1, lowerIsBetter: false },
+      { label: t.stats.squadronSize, a: stA.squadronSize, b: stB.squadronSize, unit: '', lowerIsBetter: false },
+      { label: t.stats.aviationReserve, a: stA.aviationReserve, b: stB.aviationReserve, unit: '', lowerIsBetter: false },
     ];
 
     for (const r of optionalRows) {
@@ -793,9 +797,9 @@ export function ComparePage({
     const textRows: CompareTextRow[] = [];
     if (stA.guided !== undefined || stB.guided !== undefined) {
       textRows.push({
-        label: 'Guidance',
-        a: stA.guided ? 'Yes' : 'No',
-        b: stB.guided ? 'Yes' : 'No',
+        label: t.modals.guidance,
+        a: stA.guided ? t.common.yes : t.common.no,
+        b: stB.guided ? t.common.yes : t.common.no,
       });
     }
     if (
@@ -803,21 +807,21 @@ export function ComparePage({
       stB.susceptibleToCountermeasures !== undefined
     ) {
       textRows.push({
-        label: 'Flare Bait',
-        a: stA.susceptibleToCountermeasures ? 'Yes' : 'Immune',
-        b: stB.susceptibleToCountermeasures ? 'Yes' : 'Immune',
+        label: t.modals.flareBait,
+        a: stA.susceptibleToCountermeasures ? t.common.yes : t.common.immune,
+        b: stB.susceptibleToCountermeasures ? t.common.yes : t.common.immune,
       });
     }
     if (stA.ricochet !== undefined || stB.ricochet !== undefined) {
       textRows.push({
-        label: 'Can Ricochet',
-        a: stA.ricochet ? 'Yes' : 'No',
-        b: stB.ricochet ? 'Yes' : 'No',
+        label: t.stats.canRicochet,
+        a: stA.ricochet ? t.common.yes : t.common.no,
+        b: stB.ricochet ? t.common.yes : t.common.no,
       });
     }
 
     return { radarData, rows, textRows };
-  }, [weaponA, weaponB, sameCategoryWeapons, statMode, isMissileCompare, weaponSpecBonusesA, weaponSpecBonusesB]);
+  }, [weaponA, weaponB, sameCategoryWeapons, statMode, isMissileCompare, weaponSpecBonusesA, weaponSpecBonusesB, t]);
 
   const activeRadar = compareType === 'ships' ? shipComparison.radarData : weaponComparison.radarData;
   const activeRows = compareType === 'ships' ? shipComparison.rows : weaponComparison.rows;
@@ -883,10 +887,12 @@ export function ComparePage({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">
-              Side-by-side comparison
+              {t.compare.title}
             </h2>
             <p className="mt-1 text-sm text-ink-2">
-              Head-to-head telemetry in {statMode === 'max' ? 'max-level' : 'base'} configuration
+              {formatMessage(t.compare.subtitle, {
+                mode: statMode === 'max' ? t.compare.maxLevel : t.compare.baseConfig,
+              })}
             </p>
           </div>
 
@@ -902,7 +908,7 @@ export function ComparePage({
                 }`}
               >
                 <Anchor className="size-4" strokeWidth={1.5} />
-                Ships
+                {t.compare.ships}
               </button>
               <button
                 type="button"
@@ -914,14 +920,14 @@ export function ComparePage({
                 }`}
               >
                 <Crosshair className="size-4" strokeWidth={1.5} />
-                Weapons
+                {t.compare.weapons}
               </button>
             </div>
 
             {compareType === 'ships' && (
               <div
                 role="group"
-                aria-label="Ship comparison view"
+                aria-label={t.compare.shipViewAria}
                 className="inline-flex h-9 items-center rounded-lg border border-line bg-raised p-0.5"
               >
                 <button
@@ -934,7 +940,7 @@ export function ComparePage({
                       : 'text-ink-3 hover:text-ink-2'
                   }`}
                 >
-                  Stats Only
+                  {t.compare.statsOnly}
                 </button>
                 <button
                   type="button"
@@ -946,7 +952,7 @@ export function ComparePage({
                       : 'text-ink-3 hover:text-ink-2'
                   }`}
                 >
-                  + Loadout
+                  {t.compare.plusLoadout}
                 </button>
               </div>
             )}
@@ -957,7 +963,7 @@ export function ComparePage({
               className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
             >
               <ArrowLeftRight className="size-4" strokeWidth={1.5} />
-              Swap A / B
+              {t.compare.swapUnits}
             </button>
           </div>
         </div>
@@ -965,7 +971,7 @@ export function ComparePage({
         {/* Same-Category Bar for Weapons */}
         {compareType === 'weapons' && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-ink-3 mr-1">Category</span>
+            <span className="text-xs text-ink-3 mr-1">{t.compare.category}</span>
             {WEAPON_CATEGORIES.map((cat) => (
               <button
                 key={cat}
@@ -977,7 +983,7 @@ export function ComparePage({
                     : 'bg-surface text-ink-2 border-line hover:bg-raised hover:text-ink'
                 }`}
               >
-                {cat}
+                {translateWeaponCategory(cat, lang)}
               </button>
             ))}
           </div>
@@ -990,7 +996,7 @@ export function ComparePage({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-xs font-medium text-ink">
                 <span aria-hidden="true" className="size-2 rounded-full bg-cobalt-solid" />
-                Unit A
+                {t.compare.unitA}
               </span>
               {compareType === 'ships' ? (
                 <RarityBadge rarity={shipA.rarity} />
@@ -1021,14 +1027,14 @@ export function ComparePage({
                   </div>
                   <div className="font-mono-stat text-xs text-ink-3 truncate">
                     {compareType === 'ships'
-                      ? `T${shipA.tier} · ${shipA.shipClass} · ${shipA.nation}`
-                      : `T${weaponA.tier} · ${weaponA.category} · ${weaponA.nation}`}
+                      ? `T${shipA.tier} · ${translateShipClass(shipA.shipClass, lang)} · ${translateNation(shipA.nation, lang)}`
+                      : `T${weaponA.tier} · ${translateWeaponCategory(weaponA.category, lang)} · ${translateNation(weaponA.nation, lang)}`}
                   </div>
                 </div>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-ink-2 shrink-0">
                 <Search className="size-4 text-ink-3" strokeWidth={1.5} />
-                <span className="hidden sm:inline">Change</span>
+                <span className="hidden sm:inline">{t.common.change}</span>
               </div>
             </button>
 
@@ -1044,7 +1050,7 @@ export function ComparePage({
               >
                 <span className="inline-flex items-center gap-1.5">
                   <Award className="size-3.5" strokeWidth={1.5} />
-                  Specialization
+                  {t.compare.specialization}
                   {isEliteActive(shipSpecDefA, shipSpecA) && (
                     <span className="font-mono-stat text-[11px] text-cobalt">· Elite</span>
                   )}
@@ -1074,7 +1080,7 @@ export function ComparePage({
               >
                 <span className="inline-flex items-center gap-1.5">
                   <Award className="size-3.5" strokeWidth={1.5} />
-                  Specialization
+                  {t.compare.specialization}
                   {isEliteActive(weaponSpecDefA, weaponSpecA) && (
                     <span className="font-mono-stat text-[11px] text-cobalt">· Elite</span>
                   )}
@@ -1098,7 +1104,7 @@ export function ComparePage({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-xs font-medium text-ink">
                 <span aria-hidden="true" className="size-2 rounded-full bg-ink-2" />
-                Unit B
+                {t.compare.unitB}
               </span>
               {compareType === 'ships' ? (
                 <RarityBadge rarity={shipB.rarity} />
@@ -1129,14 +1135,14 @@ export function ComparePage({
                   </div>
                   <div className="font-mono-stat text-xs text-ink-3 truncate">
                     {compareType === 'ships'
-                      ? `T${shipB.tier} · ${shipB.shipClass} · ${shipB.nation}`
-                      : `T${weaponB.tier} · ${weaponB.category} · ${weaponB.nation}`}
+                      ? `T${shipB.tier} · ${translateShipClass(shipB.shipClass, lang)} · ${translateNation(shipB.nation, lang)}`
+                      : `T${weaponB.tier} · ${translateWeaponCategory(weaponB.category, lang)} · ${translateNation(weaponB.nation, lang)}`}
                   </div>
                 </div>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-ink-2 shrink-0">
                 <Search className="size-4 text-ink-3" strokeWidth={1.5} />
-                <span className="hidden sm:inline">Change</span>
+                <span className="hidden sm:inline">{t.common.change}</span>
               </div>
             </button>
 
@@ -1152,7 +1158,7 @@ export function ComparePage({
               >
                 <span className="inline-flex items-center gap-1.5">
                   <Award className="size-3.5" strokeWidth={1.5} />
-                  Specialization
+                  {t.compare.specialization}
                   {isEliteActive(shipSpecDefB, shipSpecB) && (
                     <span className="font-mono-stat text-[11px] text-cobalt">· Elite</span>
                   )}
@@ -1182,7 +1188,7 @@ export function ComparePage({
               >
                 <span className="inline-flex items-center gap-1.5">
                   <Award className="size-3.5" strokeWidth={1.5} />
-                  Specialization
+                  {t.compare.specialization}
                   {isEliteActive(weaponSpecDefB, weaponSpecB) && (
                     <span className="font-mono-stat text-[11px] text-cobalt">· Elite</span>
                   )}
@@ -1217,7 +1223,7 @@ export function ComparePage({
                     onClick={() => setOpenShipSpecPanel(null)}
                     className="text-xs text-ink-3 hover:text-ink cursor-pointer"
                   >
-                    Hide
+                    {t.common.hide}
                   </button>
                 </div>
                 <SpecializationPanel
@@ -1242,7 +1248,7 @@ export function ComparePage({
                     onClick={() => setOpenShipSpecPanel(null)}
                     className="text-xs text-ink-3 hover:text-ink cursor-pointer"
                   >
-                    Hide
+                    {t.common.hide}
                   </button>
                 </div>
                 <SpecializationPanel
@@ -1272,7 +1278,7 @@ export function ComparePage({
                     onClick={() => setShowSpecA(false)}
                     className="text-xs text-ink-3 hover:text-ink cursor-pointer"
                   >
-                    Hide
+                    {t.common.hide}
                   </button>
                 </div>
                 <SpecializationPanel
@@ -1297,7 +1303,7 @@ export function ComparePage({
                     onClick={() => setShowSpecB(false)}
                     className="text-xs text-ink-3 hover:text-ink cursor-pointer"
                   >
-                    Hide
+                    {t.common.hide}
                   </button>
                 </div>
                 <SpecializationPanel
@@ -1374,7 +1380,7 @@ export function ComparePage({
       {/* Ship Picker Modal for Compare A / B */}
       <ShipPickerModal
         isOpen={pickerTarget === 'shipA' || pickerTarget === 'shipB'}
-        title={pickerTarget === 'shipA' ? 'Select ship A' : 'Select ship B'}
+        title={pickerTarget === 'shipA' ? t.compare.selectShipA : t.compare.selectShipB}
         currentShipId={pickerTarget === 'shipA' ? shipA.id : shipB.id}
         ships={SHIPS}
         statMode={statMode}

@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import type { ObtainMethod, ObtainSourceInput, ObtainSourceType } from '../types/mw';
 import { normalizeObtainMethods, type NormalizeObtainOptions } from '../utils/obtain';
+import { useLang } from '../i18n/LanguageContext';
+import { translateObtainLabel } from '../i18n/labels';
 
 interface HowToObtainProps {
   /** Structured or legacy obtain data (array of objects, single object, or string) */
@@ -130,10 +132,12 @@ export function HowToObtain({
   marketPriceAC,
   isLockedExclusive,
   methods: preNormalized,
-  label = 'How to obtain',
+  label,
   variant = 'row',
   className = '',
 }: HowToObtainProps) {
+  const { lang, t } = useLang();
+  const displayLabel = label ?? t.common.howToObtain;
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [pinnedIdx, setPinnedIdx] = useState<number | null>(null);
@@ -178,6 +182,7 @@ export function HowToObtain({
     <div className="flex items-center justify-end gap-1.5 flex-wrap">
       {items.map((method, idx) => {
         const visual = SOURCE_VISUALS[method.type] ?? SOURCE_VISUALS.other;
+        const localizedLabel = translateObtainLabel(method.label, lang);
         const isTooltipOpen = pinnedIdx === idx || hoveredIdx === idx;
         const tooltipId = `obtain-tooltip-${idx}`;
 
@@ -190,7 +195,7 @@ export function HowToObtain({
           >
             <button
               type="button"
-              aria-label={method.detail ? `${method.label}: ${method.detail}` : method.label}
+              aria-label={method.detail ? `${localizedLabel}: ${method.detail}` : localizedLabel}
               aria-describedby={isTooltipOpen ? tooltipId : undefined}
               aria-expanded={pinnedIdx === idx}
               onFocus={() => setHoveredIdx(idx)}
@@ -217,7 +222,7 @@ export function HowToObtain({
                     {visual.renderIcon('size-3.5')}
                   </span>
                   <span className="text-xs font-medium text-surface leading-tight">
-                    {method.label}
+                    {localizedLabel}
                   </span>
                 </div>
                 {method.detail && (
@@ -246,7 +251,7 @@ export function HowToObtain({
       ref={containerRef}
       className={`flex items-center justify-between gap-3 rounded-lg bg-canvas border border-line px-4 py-2.5 ${className}`}
     >
-      <span className="text-xs text-ink-2 shrink-0">{label}</span>
+      <span className="text-xs text-ink-2 shrink-0">{displayLabel}</span>
       {iconsEl}
     </div>
   );

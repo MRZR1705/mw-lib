@@ -1,4 +1,6 @@
 import { Award, Check, ChevronRight, RotateCcw, Shield } from 'lucide-react';
+import { formatMessage, useLang } from '../i18n/LanguageContext';
+import { translateSpecEffect, translateSpecSubtitle } from '../i18n/labels';
 import type { SpecializationDefinition, SpecializationSelection } from '../types/mw';
 import {
   computeSpecBonuses,
@@ -54,6 +56,7 @@ export function SpecializationPanel({
   onChange,
   compact = false,
 }: SpecializationPanelProps) {
+  const { lang, t } = useLang();
   const quotas = kind === 'ship' ? SHIP_QUOTAS : WEAPON_QUOTAS;
   const maxActive = getMaxActiveSkills(definition);
   const counts = countSelectedByTier(selection);
@@ -92,7 +95,7 @@ export function SpecializationPanel({
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-line">
         <div className="flex items-center gap-3 flex-wrap">
           <h3 className="text-base font-semibold tracking-[-0.01em] text-ink">
-            Specializations &amp; skills
+            {t.spec.title}
           </h3>
           <div className="flex items-center gap-1.5 font-mono-stat text-xs">
             {(['t1', 't2', 't3'] as const).map((tier) => (
@@ -114,7 +117,7 @@ export function SpecializationPanel({
                   : 'bg-raised text-ink-3 border-line'
               }`}
             >
-              Total {selection.skills.length}/{maxActive}
+              {t.spec.total} {selection.skills.length}/{maxActive}
             </span>
           </div>
         </div>
@@ -125,7 +128,7 @@ export function SpecializationPanel({
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
         >
           <RotateCcw className="size-3.5" strokeWidth={1.5} />
-          Reset
+          {t.common.reset}
         </button>
       </div>
 
@@ -133,22 +136,22 @@ export function SpecializationPanel({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         <div className="xl:col-span-9 space-y-2.5">
           <div className="hidden md:grid md:grid-cols-12 gap-2 px-3 text-xs text-ink-3">
-            <div className="md:col-span-3">Branch</div>
+            <div className="md:col-span-3">{t.spec.branch}</div>
             <div className="md:col-span-9 grid grid-cols-3 gap-2">
               <div className="flex items-center justify-between">
-                <span>Tier 1</span>
+                <span>{formatMessage(t.spec.tierLabel, { n: 1 })}</span>
                 <span className={`font-mono-stat ${counts.t1 >= quotas.t1 ? 'text-cobalt' : ''}`}>
                   {counts.t1}/{quotas.t1}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span>Tier 2</span>
+                <span>{formatMessage(t.spec.tierLabel, { n: 2 })}</span>
                 <span className={`font-mono-stat ${counts.t2 >= quotas.t2 ? 'text-cobalt' : ''}`}>
                   {counts.t2}/{quotas.t2}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span>Tier 3</span>
+                <span>{formatMessage(t.spec.tierLabel, { n: 3 })}</span>
                 <span className={`font-mono-stat ${counts.t3 >= quotas.t3 ? 'text-cobalt' : ''}`}>
                   {counts.t3}/{quotas.t3}
                 </span>
@@ -167,7 +170,9 @@ export function SpecializationPanel({
                   <span className="text-[13px] font-medium text-ink">{branch.name}</span>
                 </div>
                 {!compact && (
-                  <p className="text-xs text-ink-3 mt-1 leading-snug">{branch.subtitle}</p>
+                  <p className="text-xs text-ink-3 mt-1 leading-snug">
+                    {translateSpecSubtitle(branch.subtitle, lang)}
+                  </p>
                 )}
               </div>
 
@@ -186,8 +191,12 @@ export function SpecializationPanel({
                         onClick={() => toggleSkill(bIdx, tier)}
                         title={
                           atQuota
-                            ? `Kuota ${tier.toUpperCase()} penuh (${quotas[tier]}/${quotas[tier]}).`
-                            : node.desc
+                            ? formatMessage(t.spec.quotaFull, {
+                                tier: tier.toUpperCase(),
+                                used: quotas[tier],
+                                max: quotas[tier],
+                              })
+                            : translateSpecEffect(node.desc, lang)
                         }
                         className={`w-full text-left rounded-lg border px-3 py-2.5 text-xs transition-colors duration-150 flex flex-col justify-between gap-2 ${
                           active
@@ -212,7 +221,7 @@ export function SpecializationPanel({
 
                         <div className="space-y-1.5">
                           <div className="font-mono-stat text-xs leading-snug text-ink">
-                            {node.desc}
+                            {translateSpecEffect(node.desc, lang)}
                           </div>
                           {branch.role?.desc && (
                             <div
@@ -223,9 +232,9 @@ export function SpecializationPanel({
                               }`}
                             >
                               <span className="font-sans text-[11px] text-ink-3 block">
-                                Role bonus
+                                {t.spec.roleBonus}
                               </span>
-                              {branch.role.desc}
+                              {translateSpecEffect(branch.role.desc, lang)}
                             </div>
                           )}
                         </div>
@@ -250,8 +259,10 @@ export function SpecializationPanel({
         {/* Live Accumulated Bonus Summary */}
         <div className="xl:col-span-3 rounded-xl bg-canvas border border-line p-4 space-y-3">
           <div className="flex items-center justify-between border-b border-line pb-2.5">
-            <span className="text-[13px] font-medium text-ink">Active bonuses</span>
-            <span className="font-mono-stat text-xs text-ink-3">{bonusEntries.length} active</span>
+            <span className="text-[13px] font-medium text-ink">{t.spec.activeBonuses}</span>
+            <span className="font-mono-stat text-xs text-ink-3">
+              {formatMessage(t.spec.activeCount, { count: bonusEntries.length })}
+            </span>
           </div>
 
           <div
@@ -266,18 +277,18 @@ export function SpecializationPanel({
                 }`}
               >
                 <Award className="size-3.5" strokeWidth={1.5} />
-                Elite bonus
+                {t.spec.eliteBonus}
               </span>
               <span
                 className={`font-mono-stat text-xs ${
                   eliteOn ? 'text-cobalt font-medium' : 'text-ink-3'
                 }`}
               >
-                {eliteOn ? 'Active' : `${selection.skills.length}/${maxActive}`}
+                {eliteOn ? t.common.active : `${selection.skills.length}/${maxActive}`}
               </span>
             </div>
             <div className="font-mono-stat text-xs text-ink-2 leading-snug">
-              {definition.elite.desc}
+              {translateSpecEffect(definition.elite.desc, lang)}
             </div>
           </div>
 
@@ -286,7 +297,7 @@ export function SpecializationPanel({
               {bonusEntries.map(([k, val]) => {
                 const isFlat = k.endsWith('Flat');
                 const sign = val > 0 ? '+' : '';
-                const label = STAT_LABEL_MAP[k] ?? k;
+                const label = (t.spec.stats as Record<string, string>)[k] ?? STAT_LABEL_MAP[k] ?? k;
                 return (
                   <div
                     key={k}
@@ -304,7 +315,7 @@ export function SpecializationPanel({
             </div>
           ) : (
             <p className="text-xs text-ink-3 leading-relaxed">
-              Select T1–T3 nodes on the left to calculate live stat bonuses.
+              {t.spec.emptyHint}
             </p>
           )}
         </div>

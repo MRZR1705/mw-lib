@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatMessage, useLang } from '../i18n/LanguageContext';
 import { formatNumber } from '../utils/calculations';
 
 const MARKET_TAX_RATE = 0.2;
@@ -13,6 +14,7 @@ const PRESETS = [
 ];
 
 export function MarketTaxPage() {
+  const { t } = useLang();
   // Section 1: Selling Net Calculator
   const [sellPrice, setSellPrice] = useState<string>('1350');
   const [costBasis, setCostBasis] = useState<string>('1000');
@@ -42,15 +44,15 @@ export function MarketTaxPage() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-line pb-5">
         <div>
           <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink">
-            Artcoin market tax
+            {t.market.title}
           </h2>
           <p className="mt-1 text-sm text-ink-2">
-            20% flat listing fee applied to all Artcoin market sales
+            {t.market.subtitle}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-ink-3 mr-1">Reference prices</span>
+          <span className="text-xs text-ink-3 mr-1">{t.market.referencePrices}</span>
           {PRESETS.map((p) => (
             <button
               key={p.label}
@@ -74,15 +76,15 @@ export function MarketTaxPage() {
         <section className="bridge-panel rounded-xl p-6 space-y-5">
           <div className="flex items-baseline justify-between border-b border-line pb-3">
             <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
-              Net sale proceeds
+              {t.market.netSaleProceeds}
             </h3>
-            <span className="font-mono-stat text-xs text-ink-3">20% fee</span>
+            <span className="font-mono-stat text-xs text-ink-3">{t.market.feeLabel}</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label htmlFor="sell-price-input" className="block text-xs text-ink-2">
-                Listing price (AC)
+                {t.market.listingPrice}
               </label>
               <input
                 id="sell-price-input"
@@ -96,7 +98,7 @@ export function MarketTaxPage() {
 
             <div className="space-y-1.5">
               <label htmlFor="cost-basis-input" className="block text-xs text-ink-2">
-                Original buy price (optional)
+                {t.market.originalBuyPrice}
               </label>
               <input
                 id="cost-basis-input"
@@ -111,14 +113,14 @@ export function MarketTaxPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-line pt-5">
             <div>
-              <div className="text-xs text-ink-3">Market fee (20%)</div>
+              <div className="text-xs text-ink-3">{t.market.marketFee}</div>
               <div className="mt-1.5 font-mono-stat text-xl font-semibold text-neg">
                 −{formatNumber(taxAmount)} AC
               </div>
             </div>
 
             <div>
-              <div className="text-xs text-ink-3">Net received</div>
+              <div className="text-xs text-ink-3">{t.market.netReceived}</div>
               <div className="mt-1.5 font-mono-stat text-xl font-semibold text-cobalt">
                 {formatNumber(netReceived)} AC
               </div>
@@ -126,8 +128,9 @@ export function MarketTaxPage() {
 
             <div>
               <div className="text-xs text-ink-3">
-                Net profit ({roiPct >= 0 ? '+' : ''}
-                {roiPct.toFixed(1)}%)
+                {formatMessage(t.market.netProfit, {
+                  roi: `${roiPct >= 0 ? '+' : ''}${roiPct.toFixed(1)}`,
+                })}
               </div>
               <div
                 className={`mt-1.5 font-mono-stat text-xl font-semibold ${
@@ -145,7 +148,7 @@ export function MarketTaxPage() {
         <section className="bridge-panel rounded-xl p-6 space-y-5">
           <div className="flex items-baseline justify-between border-b border-line pb-3">
             <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
-              Break-even &amp; target price
+              {t.market.breakEvenTitle}
             </h3>
             <span className="font-mono-stat text-xs text-ink-3">÷ 0.80</span>
           </div>
@@ -153,7 +156,7 @@ export function MarketTaxPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label htmlFor="buy-price-input" className="block text-xs text-ink-2">
-                Buy price / capital (AC)
+                {t.market.buyPriceCapital}
               </label>
               <input
                 id="buy-price-input"
@@ -167,7 +170,7 @@ export function MarketTaxPage() {
 
             <div className="space-y-1.5">
               <label htmlFor="desired-profit-input" className="block text-xs text-ink-2">
-                Desired net profit (AC)
+                {t.market.desiredNetProfit}
               </label>
               <input
                 id="desired-profit-input"
@@ -182,22 +185,25 @@ export function MarketTaxPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-line pt-5">
             <div className="rounded-lg bg-canvas border border-line p-4">
-              <div className="text-xs text-ink-3">Minimum break-even</div>
+              <div className="text-xs text-ink-3">{t.market.minBreakEven}</div>
               <div className="mt-1.5 font-mono-stat text-2xl font-semibold text-ink">
                 {formatNumber(breakEvenPrice)} AC
               </div>
               <div className="mt-1 text-xs font-mono-stat text-ink-3">
-                +25.0% markup over buy price
+                {t.market.markupHint}
               </div>
             </div>
 
             <div className="rounded-lg bg-canvas border border-cobalt-border p-4">
-              <div className="text-xs text-ink-3">Target listing price</div>
+              <div className="text-xs text-ink-3">{t.market.targetListingPrice}</div>
               <div className="mt-1.5 font-mono-stat text-2xl font-semibold text-cobalt">
                 {formatNumber(targetSellPrice)} AC
               </div>
               <div className="mt-1 text-xs font-mono-stat text-ink-3">
-                Net {formatNumber(targetNet)} AC · fee {formatNumber(targetTax)} AC
+                {formatMessage(t.market.netAndFeeHint, {
+                  net: formatNumber(targetNet),
+                  fee: formatNumber(targetTax),
+                })}
               </div>
             </div>
           </div>

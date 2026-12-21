@@ -1,5 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Lock, X } from 'lucide-react';
+import { useLang } from '../../i18n/LanguageContext';
+import { translateWeaponCategory } from '../../i18n/labels';
 import type {
   SpecializationDefinition,
   SpecializationSelection,
@@ -23,6 +25,8 @@ export function CompareSlotSpecModal({
   onChange,
   onClose,
 }: CompareSlotSpecModalProps) {
+  const { lang, t } = useLang();
+
   return (
     <AnimatePresence>
       {target && definition && (
@@ -58,11 +62,11 @@ export function CompareSlotSpecModal({
                     </span>
                     <span>·</span>
                     <span className="font-mono-stat">{target.slot.count}×</span>
-                    <span>{target.slot.category}</span>
+                    <span>{translateWeaponCategory(target.slot.category, lang)}</span>
                     {target.slot.locked && (
                       <span className="inline-flex items-center gap-1">
                         <Lock className="size-3" strokeWidth={1.5} />
-                        Locked
+                        {t.common.locked}
                       </span>
                     )}
                   </div>
@@ -75,7 +79,7 @@ export function CompareSlotSpecModal({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close weapon specialization modal"
+                aria-label={t.compare.closeSlotSpecModal}
                 className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-canvas text-ink-3 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer shrink-0"
               >
                 <X className="size-4" strokeWidth={1.5} />

@@ -4,6 +4,8 @@ import { Check, Search, X } from 'lucide-react';
 import type { Rarity, Ship, ShipClass, StatMode, Tier } from '../../types/mw';
 import { formatNumber, matchesSearch } from '../../utils/calculations';
 import { RarityBadge } from '../Badges';
+import { formatMessage, useLang } from '../../i18n/LanguageContext';
+import { translateNation, translateShipClass } from '../../i18n/labels';
 
 interface ShipPickerModalProps {
   isOpen: boolean;
@@ -34,13 +36,15 @@ const CLASSES: Array<'All' | ShipClass> = [
 
 export function ShipPickerModal({
   isOpen,
-  title = 'Select warship',
+  title,
   currentShipId,
   ships,
   statMode,
   onSelect,
   onClose,
 }: ShipPickerModalProps) {
+  const { lang, t } = useLang();
+  const displayTitle = title ?? t.modals.selectWarship;
   const [search, setSearch] = useState('');
   const [tierFilter, setTierFilter] = useState<'All' | Tier>('All');
   const [classFilter, setClassFilter] = useState<'All' | ShipClass>('All');
@@ -102,13 +106,13 @@ export function ShipPickerModal({
             <div className="p-5 border-b border-line space-y-3.5 bg-canvas/70">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-baseline gap-2">
-                  <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">{title}</h2>
+                  <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">{displayTitle}</h2>
                   <span className="font-mono-stat text-xs text-ink-3">{filtered.length}</span>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close ship picker"
+                  aria-label={t.modals.closeShipPicker}
                   className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-3 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
                 >
                   <X className="size-4" strokeWidth={1.5} />
@@ -126,7 +130,7 @@ export function ShipPickerModal({
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search ship name, hull code, or nation"
+                  placeholder={t.modals.searchShipPlaceholder}
                   className="h-9 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-cobalt transition-colors duration-150"
                 />
               </div>
@@ -135,17 +139,17 @@ export function ShipPickerModal({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <div className="inline-flex h-8 items-center rounded-lg border border-line bg-raised p-0.5">
-                    {TIERS.map((t) => (
+                    {TIERS.map((tItem) => (
                       <button
-                        key={String(t)}
+                        key={String(tItem)}
                         type="button"
-                        onClick={() => setTierFilter(t)}
-                        className={`h-full rounded-md px-2 font-mono-stat text-xs transition-colors cursor-pointer ${tierFilter === t
+                        onClick={() => setTierFilter(tItem)}
+                        className={`h-full rounded-md px-2 font-mono-stat text-xs transition-colors cursor-pointer ${tierFilter === tItem
                             ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
                             : 'text-ink-3 hover:text-ink'
                           }`}
                       >
-                        {t === 'All' ? 'All' : `T${t}`}
+                        {tItem === 'All' ? t.common.all : `T${tItem}`}
                       </button>
                     ))}
                   </div>
@@ -153,12 +157,12 @@ export function ShipPickerModal({
                   <select
                     value={classFilter}
                     onChange={(e) => setClassFilter(e.target.value as 'All' | ShipClass)}
-                    aria-label="Filter by class"
+                    aria-label={t.modals.filterByClass}
                     className="h-8 rounded-lg bg-surface border border-line px-2.5 text-xs text-ink focus:outline-none focus:border-cobalt"
                   >
                     {CLASSES.map((c) => (
                       <option key={c} value={c} className="bg-surface text-ink">
-                        {c === 'All' ? 'All classes' : c}
+                        {c === 'All' ? t.modals.allClasses : translateShipClass(c, lang)}
                       </option>
                     ))}
                   </select>
@@ -166,12 +170,12 @@ export function ShipPickerModal({
                   <select
                     value={rarityFilter}
                     onChange={(e) => setRarityFilter(e.target.value as 'All' | Rarity)}
-                    aria-label="Filter by rarity"
+                    aria-label={t.modals.filterByRarity}
                     className="h-8 rounded-lg bg-surface border border-line px-2.5 text-xs text-ink focus:outline-none focus:border-cobalt"
                   >
                     {RARITIES.map((r) => (
                       <option key={r} value={r} className="bg-surface text-ink">
-                        {r === 'All' ? 'All rarities' : r}
+                        {r === 'All' ? t.modals.allRarities : r}
                       </option>
                     ))}
                   </select>
@@ -183,12 +187,12 @@ export function ShipPickerModal({
                       key={k}
                       type="button"
                       onClick={() => setSortBy(k)}
-                      className={`h-full rounded-md px-2.5 capitalize transition-colors cursor-pointer ${sortBy === k
+                      className={`h-full rounded-md px-2.5 transition-colors cursor-pointer ${sortBy === k
                           ? 'bg-surface text-ink font-medium shadow-[0_1px_2px_rgba(15,23,42,0.1)]'
                           : 'text-ink-3 hover:text-ink'
                         }`}
                     >
-                      {k === 'hp' ? 'HP' : k}
+                      {k === 'hp' ? t.modals.sortHp : k === 'speed' ? t.modals.sortSpeed : t.modals.sortName}
                     </button>
                   ))}
                 </div>
@@ -231,12 +235,12 @@ export function ShipPickerModal({
                           <RarityBadge rarity={s.rarity} />
                           {isSelected && (
                             <span className="inline-flex items-center gap-1 text-xs font-medium text-cobalt">
-                              <Check className="size-3.5" strokeWidth={2} /> Selected
+                              <Check className="size-3.5" strokeWidth={2} /> {t.common.selected}
                             </span>
                           )}
                         </div>
                         <div className="text-xs text-ink-3">
-                          {s.shipClass} · {s.nation} ·{' '}
+                          {translateShipClass(s.shipClass, lang)} · {translateNation(s.nation, lang)} ·{' '}
                           <span className="font-mono-stat">{s.hullCode}</span>
                         </div>
                       </div>
@@ -256,7 +260,7 @@ export function ShipPickerModal({
 
               {filtered.length === 0 && (
                 <div className="py-12 text-center text-sm text-ink-3">
-                  No ships match "{search}"
+                  {formatMessage(t.modals.noShipsSearch, { query: search })}
                 </div>
               )}
             </div>

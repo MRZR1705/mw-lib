@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookmarkPlus, X } from 'lucide-react';
+import { useLang } from '../../i18n/LanguageContext';
 
 interface SaveBuildModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export function SaveBuildModal({
   onUpdateExisting,
   onClose,
 }: SaveBuildModalProps) {
+  const { t } = useLang();
   const [name, setName] = useState(defaultName);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -67,12 +69,12 @@ export function SaveBuildModal({
             <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
               <div className="flex items-center gap-2">
                 <BookmarkPlus className="size-4 text-cobalt" strokeWidth={1.5} />
-                <h2 className="text-base font-semibold text-ink">Save build</h2>
+                <h2 className="text-base font-semibold text-ink">{t.modals.saveBuildTitle}</h2>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close save build modal"
+                aria-label={t.modals.closeSaveBuild}
                 className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-canvas text-ink-3 hover:bg-raised hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="size-4" strokeWidth={1.5} />
@@ -94,7 +96,7 @@ export function SaveBuildModal({
             >
               <div className="space-y-1.5">
                 <label htmlFor="save-build-name" className="block text-xs text-ink-2">
-                  Build name
+                  {t.modals.buildName}
                 </label>
                 <input
                   ref={inputRef}
@@ -108,7 +110,8 @@ export function SaveBuildModal({
                 />
                 {editingBuildName && (
                   <p className="text-xs text-ink-3">
-                    Currently editing <span className="font-medium text-ink-2">{editingBuildName}</span>
+                    {t.modals.currentlyEditing}{' '}
+                    <span className="font-medium text-ink-2">{editingBuildName}</span>
                   </p>
                 )}
               </div>
@@ -119,7 +122,7 @@ export function SaveBuildModal({
                   onClick={onClose}
                   className="inline-flex h-9 items-center rounded-lg border border-line bg-surface px-3.5 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors cursor-pointer"
                 >
-                  Cancel
+                  {t.common.cancel}
                 </button>
 
                 {editingBuildName && onUpdateExisting ? (
@@ -133,14 +136,14 @@ export function SaveBuildModal({
                       }}
                       className="inline-flex h-9 items-center rounded-lg border border-line bg-canvas px-3.5 text-[13px] font-medium text-ink hover:bg-raised disabled:opacity-40 transition-colors cursor-pointer"
                     >
-                      Save as New
+                      {t.modals.saveAsNew}
                     </button>
                     <button
                       type="submit"
                       disabled={!canSubmit}
                       className="inline-flex h-9 items-center rounded-lg bg-cobalt-solid px-4 text-[13px] font-medium text-white hover:bg-cobalt-hover disabled:opacity-40 transition-colors cursor-pointer"
                     >
-                      Update Existing
+                      {t.modals.updateExisting}
                     </button>
                   </>
                 ) : (
@@ -149,7 +152,7 @@ export function SaveBuildModal({
                     disabled={!canSubmit}
                     className="inline-flex h-9 items-center rounded-lg bg-cobalt-solid px-4 text-[13px] font-medium text-white hover:bg-cobalt-hover disabled:opacity-40 transition-colors cursor-pointer"
                   >
-                    Save Build
+                    {t.modals.saveBuild}
                   </button>
                 )}
               </div>

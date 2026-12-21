@@ -4,6 +4,7 @@ import {
   Coins,
   Database,
   GitCompareArrows,
+  Globe,
   Moon,
   Radar,
   Search,
@@ -18,12 +19,14 @@ const MarketTaxPage = lazy(() => import('./pages/MarketTaxPage'));
 import { PageSkeleton } from './components/PageSkeleton';
 import { SHIPS } from './data/ships';
 import { WEAPONS } from './data/weapons';
+import { useLang } from './i18n/LanguageContext';
 import type { StatMode, WeaponCategory } from './types/mw';
 import {
   isCompactShareHash,
   parseCompactShareHash,
   type BuildSharePayload,
 } from './utils/buildShare';
+import type { SavedBuild } from './utils/savedBuilds';
 
 type MainTab = 'catalog' | 'builder' | 'compare' | 'market';
 
@@ -98,14 +101,15 @@ function buildHashUrl(
   return qs ? `#${tab}?${qs}` : `#${tab}`;
 }
 
-const TABS: Array<{ id: MainTab; label: string; icon: React.ReactNode }> = [
-  { id: 'catalog', label: 'Database', icon: <Database className="size-4" strokeWidth={1.5} /> },
-  { id: 'builder', label: 'Loadout & DPM', icon: <Wrench className="size-4" strokeWidth={1.5} /> },
-  { id: 'compare', label: 'Compare', icon: <GitCompareArrows className="size-4" strokeWidth={1.5} /> },
-  { id: 'market', label: 'Market tax', icon: <Coins className="size-4" strokeWidth={1.5} /> },
+const TAB_DEFS: Array<{ id: MainTab; icon: React.ReactNode }> = [
+  { id: 'catalog', icon: <Database className="size-4" strokeWidth={1.5} /> },
+  { id: 'builder', icon: <Wrench className="size-4" strokeWidth={1.5} /> },
+  { id: 'compare', icon: <GitCompareArrows className="size-4" strokeWidth={1.5} /> },
+  { id: 'market', icon: <Coins className="size-4" strokeWidth={1.5} /> },
 ];
 
 export function App() {
+  const { lang, toggleLang, t } = useLang();
   const initial = parseHashState();
 
   const [activeTab, setActiveTab] = useState<MainTab>(initial.tab);
@@ -120,6 +124,7 @@ export function App() {
     initial.compactPayload
   );
   const [builderCompactHash, setBuilderCompactHash] = useState<string>(initial.compactHash);
+  const [pendingSavedBuild, setPendingSavedBuild] = useState<SavedBuild | null>(null);
   const [compareMode, setCompareMode] = useState<'ships' | 'weapons'>(initial.mode);
   const [compareShipAId, setCompareShipAId] = useState<string>(
     initial.mode === 'ships' && initial.a && SHIPS.some((s) => s.id === initial.a)
@@ -345,6 +350,16 @@ export function App() {
     navigateToTab('compare', { compareMode: 'weapons', compareWeaponId: weaponId });
   };
 
+  const handleLoadSavedBuildFromCatalog = (build: SavedBuild) => {
+    setBuilderShipId(build.shipId);
+    setBuilderBuildParam('');
+    setBuilderCompactPayload(null);
+    setBuilderCompactHash('');
+    setPendingSavedBuild(build);
+    navigateToTab('builder', { builderShipId: build.shipId });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
       {/* Compact Top Bar: Logo | Nav | Search | Base/Max | Theme */}
@@ -353,7 +368,7 @@ export function App() {
           {/* Logo */}
           <button
             type="button"
-            aria-label="Go to Database home"
+            aria-label={t.nav.homeAriaLabel}
             onClick={() => {
               setCatalogSearch('');
               if (activeTab !== 'catalog') navigateToTab('catalog');
@@ -369,10 +384,10 @@ export function App() {
 
           {/* Primary Nav */}
           <nav
-            aria-label="Primary Navigation"
+            aria-label={t.nav.ariaLabel}
             className="order-4 lg:order-2 -ml-2.5 lg:ml-0 flex w-[calc(100%+0.625rem)] lg:w-auto overflow-x-auto border-t border-line lg:border-t-0 pt-1 lg:pt-0"
           >
-            {TABS.map((tab) => {
+            {TAB_DEFS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
                 <button
@@ -387,7 +402,7 @@ export function App() {
                   }`}
                 >
                   <span className={isActive ? 'text-cobalt' : ''}>{tab.icon}</span>
-                  <span>{tab.label}</span>
+                  <span>{t.nav[tab.id]}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
@@ -414,15 +429,15 @@ export function App() {
                   navigateToTab('catalog');
                 }
               }}
-              placeholder="Search ships, weapons, hull codes"
-              aria-label="Search database"
+              placeholder={t.nav.searchPlaceholder}
+              aria-label={t.nav.searchAriaLabel}
               className="h-8 w-full rounded-lg border border-line bg-canvas pl-9 pr-7 text-[13px] text-ink placeholder:text-ink-3 transition-colors duration-150 hover:border-line-strong focus:bg-surface focus:outline-none focus:border-cobalt"
             />
             {catalogSearch && (
               <button
                 type="button"
                 onClick={() => setCatalogSearch('')}
-                aria-label="Clear search"
+                aria-label={t.nav.clearSearchAriaLabel}
                 className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-3 hover:text-ink cursor-pointer"
               >
                 <X className="size-3.5" strokeWidth={1.5} />
@@ -430,15 +445,26 @@ export function App() {
             )}
           </div>
 
-          {/* Right Controls: Base/Max + Theme Toggle */}
+          {/* Right Controls: Base/Max + Language + Theme Toggle */}
           <div className="order-2 lg:order-4 ml-auto lg:ml-0 flex items-center gap-2 shrink-0">
             <StatModeToggle statMode={statMode} onChange={setStatMode} />
 
             <button
               type="button"
+              onClick={toggleLang}
+              aria-label={t.nav.switchLanguage}
+              title={t.nav.switchLanguage}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-canvas px-2 text-xs font-mono-stat font-medium text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
+            >
+              <Globe className="size-3.5 text-ink-3" strokeWidth={1.5} aria-hidden="true" />
+              <span>{lang.toUpperCase()}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              aria-label={theme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark}
+              title={theme === 'dark' ? t.nav.lightMode : t.nav.darkMode}
               className="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-canvas text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
             >
               {theme === 'dark' ? (
@@ -467,6 +493,7 @@ export function App() {
                   externalSearch={catalogSearch}
                   onExternalSearchChange={setCatalogSearch}
                   onOpenInBuilder={handleOpenInBuilder}
+                  onLoadSavedBuild={handleLoadSavedBuildFromCatalog}
                   onCompareShip={handleCompareShip}
                   onCompareWeapon={handleCompareWeapon}
                 />
@@ -478,6 +505,8 @@ export function App() {
                   sharedBuildParam={builderBuildParam}
                   sharedCompactPayload={builderCompactPayload}
                   sharedCompactHash={builderCompactHash}
+                  initialSavedBuild={pendingSavedBuild}
+                  onSavedBuildConsumed={() => setPendingSavedBuild(null)}
                   onSharedBuildChange={(encoded) => {
                     setBuilderBuildParam(encoded);
                     if (!encoded) {
@@ -523,7 +552,7 @@ export function App() {
       <footer className="border-t border-line bg-surface">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex h-12 items-center justify-between text-xs text-ink-3">
           <span>MW Command Hub</span>
-          <span>{statMode === 'max' ? 'Showing max-level stats' : 'Showing base stats'}</span>
+          <span>{statMode === 'max' ? t.nav.footerMax : t.nav.footerBase}</span>
         </div>
       </footer>
     </div>
@@ -537,14 +566,15 @@ function StatModeToggle({
   statMode: StatMode;
   onChange: (mode: StatMode) => void;
 }) {
+  const { t } = useLang();
   const options: Array<{ id: StatMode; label: string }> = [
-    { id: 'base', label: 'Base' },
-    { id: 'max', label: 'Max' },
+    { id: 'base', label: t.common.base },
+    { id: 'max', label: t.common.max },
   ];
   return (
     <div
       role="group"
-      aria-label="Stat level"
+      aria-label={t.nav.statLevelAriaLabel}
       className="inline-flex h-8 items-center rounded-lg border border-line bg-canvas p-0.5"
     >
       {options.map((opt) => {

@@ -48,6 +48,8 @@ import {
   findWeaponSpecialization,
 } from '../utils/specializations';
 import { RarityBadge } from '../components/Badges';
+import { formatMessage, useLang } from '../i18n/LanguageContext';
+import { translateNation, translateShipClass, translateWeaponCategory } from '../i18n/labels';
 import { HowToObtain } from '../components/HowToObtain';
 import { ShipPickerModal } from '../components/modals/ShipPickerModal';
 import { SaveBuildModal } from '../components/modals/SaveBuildModal';
@@ -78,6 +80,8 @@ interface LoadoutBuilderViewProps {
   sharedBuildParam?: string;
   sharedCompactPayload?: BuildSharePayload | null;
   sharedCompactHash?: string;
+  initialSavedBuild?: SavedBuild | null;
+  onSavedBuildConsumed?: () => void;
   onSharedBuildChange?: (encoded: string) => void;
   onSelectShip: (shipId: string) => void;
 }
@@ -88,9 +92,12 @@ export function LoadoutBuilderPage({
   sharedBuildParam,
   sharedCompactPayload,
   sharedCompactHash,
+  initialSavedBuild,
+  onSavedBuildConsumed,
   onSharedBuildChange,
   onSelectShip,
 }: LoadoutBuilderViewProps) {
+  const { lang, t } = useLang();
   const ship = useMemo(
     () => SHIPS.find((s) => s.id === selectedShipId) ?? SHIPS[0],
     [selectedShipId]
@@ -173,6 +180,11 @@ export function LoadoutBuilderPage({
   };
 
   useEffect(() => {
+    if (initialSavedBuild && initialSavedBuild.shipId === ship.id) {
+      applySavedBuildToState(initialSavedBuild, ship);
+      onSavedBuildConsumed?.();
+      return;
+    }
     const pending = pendingLoadBuildRef.current;
     if (pending && pending.shipId === ship.id) {
       pendingLoadBuildRef.current = null;
@@ -221,7 +233,7 @@ export function LoadoutBuilderPage({
     setSlotWeaponSpecs({});
     setActiveBuildId(null);
     setShowShipSpec(false);
-  }, [ship, sharedBuildParam, sharedCompactHash, sharedCompactPayload]);
+  }, [ship, sharedBuildParam, sharedCompactHash, sharedCompactPayload, initialSavedBuild]);
 
   const serializeCurrentBuild = (id: string, name: string): SavedBuild => {
     const weaponSpecs: Record<string, number[]> = {};
@@ -362,15 +374,24 @@ export function LoadoutBuilderPage({
 
   const chartData = useMemo(
     () =>
-      currentSummary.breakdown.map((item) => ({
-        name: item.category === 'Grenade Launcher' ? 'GL' : item.category,
-        fullCategory: item.category,
-        dpm: Math.round(item.dpm),
-        burst: Math.round(item.burstDamage),
-        percentage: item.percentage,
-        color: CATEGORY_COLORS[item.category],
-      })),
-    [currentSummary.breakdown]
+      currentSummary.breakdown.map((item) => {
+        const translated = translateWeaponCategory(item.category, lang);
+        const shortName =
+          item.category === 'Grenade Launcher'
+            ? lang === 'id'
+              ? 'Granat'
+              : 'GL'
+            : translated;
+        return {
+          name: shortName,
+          fullCategory: translated,
+          dpm: Math.round(item.dpm),
+          burst: Math.round(item.burstDamage),
+          percentage: item.percentage,
+          color: CATEGORY_COLORS[item.category],
+        };
+      }),
+    [currentSummary.breakdown, lang]
   );
 
   const maxChartDpm = useMemo(
@@ -398,7 +419,7 @@ export function LoadoutBuilderPage({
               )}
               <div className="min-w-0">
                 <div className="font-mono-stat text-xs text-ink-3 truncate">
-                  T{ship.tier} · {ship.hullCode} · {ship.shipClass}
+                  T{ship.tier} · {ship.hullCode} · {translateShipClass(ship.shipClass, lang)}
                 </div>
                 <div className="text-lg font-semibold tracking-[-0.01em] text-ink truncate leading-snug">
                   {ship.name}
@@ -407,13 +428,13 @@ export function LoadoutBuilderPage({
             </div>
             <div className="flex items-center gap-1.5 text-[13px] text-ink-2 shrink-0">
               <Search className="size-4 text-ink-3" strokeWidth={1.5} />
-              <span className="hidden sm:inline">Change ship</span>
+              <span className="hidden sm:inline">{t.builder.changeShip}</span>
             </div>
           </button>
 
           <div className="flex items-center gap-3">
             <RarityBadge rarity={ship.rarity} />
-            <span className="text-xs text-ink-3">{ship.nation}</span>
+            <span className="text-xs text-ink-3">{translateNation(ship.nation, lang)}</span>
           </div>
         </div>
 
@@ -424,7 +445,7 @@ export function LoadoutBuilderPage({
             className="inline-flex h-9 items-center gap-2 rounded-lg bg-cobalt-solid px-4 text-[13px] font-medium text-white shadow-[var(--c-shadow-card)] hover:bg-cobalt-hover transition-colors duration-150 cursor-pointer"
           >
             <Zap className="size-4" strokeWidth={1.5} />
-            Optimize max DPM
+            {t.builder.optimizeMaxDpm}
           </button>
           <button
             type="button"
@@ -434,12 +455,12 @@ export function LoadoutBuilderPage({
             {shareCopied ? (
               <>
                 <Check className="size-4 text-pos" strokeWidth={1.8} />
-                Link Copied!
+                {t.builder.linkCopied}
               </>
             ) : (
               <>
                 <Share2 className="size-4" strokeWidth={1.5} />
-                Share Build
+                {t.builder.shareBuild}
               </>
             )}
           </button>
@@ -449,7 +470,7 @@ export function LoadoutBuilderPage({
             className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
           >
             <BookmarkPlus className="size-4" strokeWidth={1.5} />
-            Save Build
+            {t.builder.saveBuild}
           </button>
           <button
             type="button"
@@ -460,7 +481,7 @@ export function LoadoutBuilderPage({
             className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
           >
             <Bookmark className="size-4" strokeWidth={1.5} />
-            Saved Builds ({savedBuilds.length})
+            {formatMessage(t.builder.savedBuilds, { count: savedBuilds.length })}
           </button>
           <button
             type="button"
@@ -468,7 +489,7 @@ export function LoadoutBuilderPage({
             className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-[13px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
           >
             <RotateCcw className="size-4" strokeWidth={1.5} />
-            Reset
+            {t.common.reset}
           </button>
         </div>
       </div>
@@ -476,23 +497,33 @@ export function LoadoutBuilderPage({
       {/* KPI Summary Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
-          title="Sustained DPM"
+          title={t.builder.sustainedDpm}
           value={formatNumber(currentSummary.totalDpm)}
           delta={dpmDelta}
+          stockLabel={t.builder.stockBaseline}
+          vsStockTemplate={t.builder.vsStock}
           highlight
         />
         <KpiCard
-          title="Total burst damage"
+          title={t.builder.totalBurstDamage}
           value={formatNumber(currentSummary.totalBurstDamage)}
           delta={burstDelta}
+          stockLabel={t.builder.stockBaseline}
+          vsStockTemplate={t.builder.vsStock}
         />
         <KpiCard
-          title="Air defense DPM"
+          title={t.builder.airDefenseDpm}
           value={formatNumber(currentSummary.antiAirDpm)}
           delta={aaDelta}
+          stockLabel={t.builder.stockBaseline}
+          vsStockTemplate={t.builder.vsStock}
         />
         <div className="bridge-panel rounded-xl p-5 flex flex-col justify-between">
-          <div className="text-xs text-ink-3">Hull survivability ({statMode})</div>
+          <div className="text-xs text-ink-3">
+            {formatMessage(t.builder.hullSurvivability, {
+              mode: statMode === 'max' ? t.common.max : t.common.base,
+            })}
+          </div>
           <div className="mt-2 flex items-baseline justify-between gap-2">
             <span className="font-mono-stat text-2xl leading-none font-semibold text-ink">
               {formatNumber(shipStats.hp)}
@@ -502,9 +533,9 @@ export function LoadoutBuilderPage({
             </span>
           </div>
           <div className="mt-2 flex items-center justify-between text-xs font-mono-stat text-ink-3">
-            <span>Radar {shipStats.radarRange} km</span>
-            <span>Sonar {shipStats.sonarRange} km</span>
-            <span>Stealth {shipStats.stealth}</span>
+            <span>{t.builder.radar} {shipStats.radarRange} km</span>
+            <span>{t.builder.sonar} {shipStats.sonarRange} km</span>
+            <span>{t.builder.stealth} {shipStats.stealth}</span>
           </div>
         </div>
       </div>
@@ -517,11 +548,11 @@ export function LoadoutBuilderPage({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
               <div>
                 <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">
-                  Vessel specifications
+                  {t.builder.vesselSpecifications}
                 </h2>
                 <div className="mt-1 flex items-center gap-2 flex-wrap text-xs text-ink-3">
                   <span>
-                    {ship.shipClass} · {ship.nation}
+                    {translateShipClass(ship.shipClass, lang)} · {translateNation(ship.nation, lang)}
                     {ship.marketPriceAC ? ` · ${formatNumber(ship.marketPriceAC)} AC` : ''}
                   </span>
                   <HowToObtain
@@ -544,19 +575,19 @@ export function LoadoutBuilderPage({
                   }`}
                 >
                   <Sliders className="size-3.5" strokeWidth={1.5} />
-                  Ship skills ({shipSpec.skills.length}/6)
+                  {formatMessage(t.builder.shipSkills, { count: shipSpec.skills.length })}
                 </button>
               )}
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-3.5">
-              <SpecCell label="Health (HP)" value={formatNumber(shipStats.hp)} />
-              <SpecCell label="Top speed" value={`${shipStats.speed.toFixed(2)} kts`} />
-              <SpecCell label="Maneuvering" value={String(shipStats.maneuverability)} />
-              <SpecCell label="Radar range" value={`${shipStats.radarRange} km`} />
-              <SpecCell label="Stealth rating" value={String(shipStats.stealth)} />
+              <SpecCell label={t.stats.hp} value={formatNumber(shipStats.hp)} />
+              <SpecCell label={t.stats.topSpeed} value={`${shipStats.speed.toFixed(2)} kts`} />
+              <SpecCell label={t.stats.maneuvering} value={String(shipStats.maneuverability)} />
+              <SpecCell label={t.stats.radarRange} value={`${shipStats.radarRange} km`} />
+              <SpecCell label={t.builder.stealthRating} value={String(shipStats.stealth)} />
               <SpecCell
-                label="Surface visibility"
+                label={t.stats.surfaceVisibility}
                 value={
                   shipStats.surfaceVisibility !== undefined
                     ? `${shipStats.surfaceVisibility} km`
@@ -564,7 +595,7 @@ export function LoadoutBuilderPage({
                 }
               />
               <SpecCell
-                label="Aerial visibility"
+                label={t.stats.aerialVisibility}
                 value={
                   shipStats.aerialVisibility !== undefined
                     ? `${shipStats.aerialVisibility} km`
@@ -572,11 +603,11 @@ export function LoadoutBuilderPage({
                 }
               />
               <SpecCell
-                label="Underwater / sonar"
+                label={t.stats.underwaterSonar}
                 value={`${shipStats.underwaterVisibility ?? shipStats.sonarRange} km`}
               />
               <SpecCell
-                label="Movement penalty"
+                label={t.stats.movementPenalty}
                 value={
                   shipStats.movementPenalty !== undefined
                     ? `${shipStats.movementPenalty}%`
@@ -584,60 +615,60 @@ export function LoadoutBuilderPage({
                 }
               />
               <SpecCell
-                label="Recon data"
-                value={shipStats.reconData !== undefined ? `${shipStats.reconData} s` : '—'}
+                label={t.stats.reconData}
+                value={shipStats.reconData !== undefined ? `${shipStats.reconData} ${t.common.sec}` : '—'}
               />
               {shipStats.oxygenCapacity !== undefined && shipStats.oxygenCapacity > 0 && (
-                <SpecCell label="Oxygen capacity" value={formatNumber(shipStats.oxygenCapacity)} />
+                <SpecCell label={t.builder.oxygenCapacity} value={formatNumber(shipStats.oxygenCapacity)} />
               )}
               {shipStats.carrierDeckResources !== undefined &&
                 shipStats.carrierDeckResources > 0 && (
                   <SpecCell
-                    label="Deck resources"
+                    label={t.builder.deckResources}
                     value={formatNumber(shipStats.carrierDeckResources)}
                   />
                 )}
               {shipStats.stealthRate !== undefined && shipStats.stealthRate > 0 && (
-                <SpecCell label="Stealth rate" value={`${(shipStats.stealthRate * 100).toFixed(0)}%`} />
+                <SpecCell label={t.builder.stealthRate} value={`${(shipStats.stealthRate * 100).toFixed(0)}%`} />
               )}
               {shipStats.totalDpmSurface !== undefined && (
-                <SpecCell label="Stock DPM (surface)" value={formatNumber(shipStats.totalDpmSurface)} />
+                <SpecCell label={t.builder.stockDpmSurface} value={formatNumber(shipStats.totalDpmSurface)} />
               )}
               {shipStats.totalDpmUnderwater !== undefined && shipStats.totalDpmUnderwater > 0 && (
-                <SpecCell label="Stock DPM (sub)" value={formatNumber(shipStats.totalDpmUnderwater)} />
+                <SpecCell label={t.builder.stockDpmSub} value={formatNumber(shipStats.totalDpmUnderwater)} />
               )}
             </div>
 
             {shipStats.consumables && (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line pt-3.5 text-xs text-ink-2">
-                <span className="text-ink-3">Consumables</span>
+                <span className="text-ink-3">{t.builder.consumables}</span>
                 <span className="font-mono-stat">
-                  Repair <strong className="font-medium text-ink">{shipStats.consumables.damageControl ?? 0}</strong>
+                  {t.builder.repair} <strong className="font-medium text-ink">{shipStats.consumables.damageControl ?? 0}</strong>
                 </span>
                 <span className="font-mono-stat">
-                  Flares <strong className="font-medium text-ink">{shipStats.consumables.countermeasures ?? 0}</strong>
+                  {t.builder.flares} <strong className="font-medium text-ink">{shipStats.consumables.countermeasures ?? 0}</strong>
                 </span>
                 <span className="font-mono-stat">
-                  Ammo <strong className="font-medium text-ink">{shipStats.consumables.ammoReserve ?? 0}</strong>
+                  {t.builder.ammo} <strong className="font-medium text-ink">{shipStats.consumables.ammoReserve ?? 0}</strong>
                 </span>
                 {(shipStats.consumables.smoke ?? 0) > 0 && (
                   <span className="font-mono-stat">
-                    Smoke <strong className="font-medium text-ink">{shipStats.consumables.smoke}</strong>
+                    {t.builder.smoke} <strong className="font-medium text-ink">{shipStats.consumables.smoke}</strong>
                   </span>
                 )}
                 {(shipStats.consumables.engineBoost ?? 0) > 0 && (
                   <span className="font-mono-stat">
-                    Boost <strong className="font-medium text-ink">{shipStats.consumables.engineBoost}</strong>
+                    {t.builder.boost} <strong className="font-medium text-ink">{shipStats.consumables.engineBoost}</strong>
                   </span>
                 )}
                 {(shipStats.consumables.electronicWarfare ?? 0) > 0 && (
                   <span className="font-mono-stat">
-                    EW <strong className="font-medium text-ink">{shipStats.consumables.electronicWarfare}</strong>
+                    {t.builder.ew} <strong className="font-medium text-ink">{shipStats.consumables.electronicWarfare}</strong>
                   </span>
                 )}
                 {(shipStats.consumables.torpedoCountermeasures ?? 0) > 0 && (
                   <span className="font-mono-stat">
-                    Torp CM <strong className="font-medium text-ink">{shipStats.consumables.torpedoCountermeasures}</strong>
+                    {t.builder.torpCm} <strong className="font-medium text-ink">{shipStats.consumables.torpedoCountermeasures}</strong>
                   </span>
                 )}
               </div>
@@ -660,10 +691,10 @@ export function LoadoutBuilderPage({
           <section className="space-y-3">
             <div className="flex items-baseline justify-between">
               <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">
-                Weapon hardpoints
+                {t.builder.weaponHardpoints}
               </h2>
               <span className="font-mono-stat text-xs text-ink-3">
-                {ship.slots.length} groups
+                {formatMessage(t.builder.groupsCount, { count: ship.slots.length })}
               </span>
             </div>
 
@@ -699,16 +730,18 @@ export function LoadoutBuilderPage({
                         <span className="font-mono-stat text-xs font-semibold text-ink">
                           {slot.count}×
                         </span>
-                        <span className="text-[13px] font-medium text-ink">{slot.category}</span>
+                        <span className="text-[13px] font-medium text-ink">
+                          {translateWeaponCategory(slot.category, lang)}
+                        </span>
                         {slot.locked ? (
                           <span className="inline-flex items-center gap-1 text-xs text-ink-3">
                             <Lock className="size-3" strokeWidth={1.5} />
-                            Locked
+                            {t.common.locked}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 text-xs text-ink-3">
                             <Unlock className="size-3" strokeWidth={1.5} />
-                            Custom
+                            {t.common.custom}
                           </span>
                         )}
                       </div>
@@ -752,7 +785,7 @@ export function LoadoutBuilderPage({
                           <button
                             type="button"
                             onClick={() => openWeaponStats(slot.id, weapon)}
-                            title="View full weapon stats & skills"
+                            title={t.builder.viewWeaponStatsTooltip}
                             className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors duration-150 cursor-pointer shrink-0 ${
                               hasActiveWeaponSpec
                                 ? 'bg-cobalt-soft border-cobalt-border text-cobalt font-medium'
@@ -760,7 +793,7 @@ export function LoadoutBuilderPage({
                             }`}
                           >
                             <Eye className="size-3.5" strokeWidth={1.5} />
-                            {weaponSpecDef ? 'Stats / skills' : 'Stats'}
+                            {weaponSpecDef ? t.builder.statsSkills : t.builder.stats}
                           </button>
                         )}
                       </div>
@@ -769,25 +802,25 @@ export function LoadoutBuilderPage({
                     {wStats && (
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-line pt-3 text-xs">
                         <div>
-                          <div className="text-ink-3">Slot burst</div>
+                          <div className="text-ink-3">{t.builder.slotBurst}</div>
                           <div className="mt-0.5 font-mono-stat text-[13px] font-medium text-ink">
                             {formatNumber(wStats.burstDamage * slot.count)}
                           </div>
                         </div>
                         <div>
-                          <div className="text-ink-3">Slot DPM</div>
+                          <div className="text-ink-3">{t.builder.slotDpm}</div>
                           <div className="mt-0.5 font-mono-stat text-[13px] font-semibold text-cobalt">
                             {formatNumber(wStats.dpm * slot.count)}
                           </div>
                         </div>
                         <div>
-                          <div className="text-ink-3">Reload</div>
+                          <div className="text-ink-3">{t.builder.reload}</div>
                           <div className="mt-0.5 font-mono-stat text-[13px] text-ink">
-                            {wStats.reload.toFixed(2)} s
+                            {wStats.reload.toFixed(2)} {t.common.sec}
                           </div>
                         </div>
                         <div>
-                          <div className="text-ink-3">Range</div>
+                          <div className="text-ink-3">{t.builder.range}</div>
                           <div className="mt-0.5 font-mono-stat text-[13px] text-ink">
                             {wStats.range.toFixed(1)} km
                           </div>
@@ -806,10 +839,10 @@ export function LoadoutBuilderPage({
           <div className="bridge-panel rounded-xl p-5 space-y-4">
             <div>
               <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">
-                Offensive DPM distribution
+                {t.builder.dpmDistributionTitle}
               </h3>
               <p className="text-xs text-ink-3 mt-0.5">
-                Sustained damage output per weapon category (excludes Air Defense)
+                {t.builder.dpmDistributionDesc}
               </p>
             </div>
 
@@ -847,6 +880,9 @@ export function LoadoutBuilderPage({
                       color: 'var(--c-ink)',
                       boxShadow: 'var(--c-shadow-overlay)',
                     }}
+                    labelFormatter={(_label, payload) =>
+                      payload?.[0]?.payload?.fullCategory ?? String(_label ?? '')
+                    }
                     formatter={(value) => [formatNumber(Number(value ?? 0)), 'DPM']}
                   />
                   <Bar dataKey="dpm" radius={[0, 4, 4, 0]}>
@@ -869,7 +905,7 @@ export function LoadoutBuilderPage({
               {currentSummary.breakdown.map((item) => (
                 <StatBar
                   key={item.category}
-                  label={`${item.category} (${item.percentage}%)`}
+                  label={`${translateWeaponCategory(item.category, lang)} (${item.percentage}%)`}
                   value={item.dpm}
                   maxValue={currentSummary.totalDpm}
                   displayValue={`${formatNumber(item.dpm)} DPM`}
@@ -882,11 +918,11 @@ export function LoadoutBuilderPage({
 
           <div className="bridge-panel rounded-xl p-5 space-y-3.5">
             <h3 className="text-base font-semibold tracking-[-0.01em] text-ink">
-              Hull tactical profile
+              {t.builder.hullTacticalProfile}
             </h3>
             <div className="space-y-3">
               <StatBar
-                label="Maneuverability"
+                label={t.builder.maneuverability}
                 value={shipStats.maneuverability}
                 maxValue={100}
                 displayValue={`${shipStats.maneuverability} / 100`}
@@ -894,7 +930,7 @@ export function LoadoutBuilderPage({
                 compact
               />
               <StatBar
-                label="Stealth index"
+                label={t.builder.stealthIndex}
                 value={shipStats.stealth}
                 maxValue={100}
                 displayValue={`${shipStats.stealth}%`}
@@ -954,7 +990,7 @@ export function LoadoutBuilderPage({
 
       <ShipPickerModal
         isOpen={showShipPicker}
-        title="Select active warship"
+        title={t.builder.selectActiveWarship}
         currentShipId={ship.id}
         ships={SHIPS}
         statMode={statMode}
@@ -1005,11 +1041,15 @@ function KpiCard({
   title,
   value,
   delta,
+  stockLabel,
+  vsStockTemplate,
   highlight = false,
 }: {
   title: string;
   value: string;
   delta: number;
+  stockLabel: string;
+  vsStockTemplate: string;
   highlight?: boolean;
 }) {
   return (
@@ -1024,11 +1064,15 @@ function KpiCard({
       </div>
       <div className="mt-2 text-xs font-mono-stat">
         {delta === 0 ? (
-          <span className="text-ink-3">Stock baseline</span>
+          <span className="text-ink-3">{stockLabel}</span>
         ) : delta > 0 ? (
-          <span className="text-pos">+{formatNumber(delta)} vs stock</span>
+          <span className="text-pos">
+            {formatMessage(vsStockTemplate, { delta: `+${formatNumber(delta)}` })}
+          </span>
         ) : (
-          <span className="text-neg">{formatNumber(delta)} vs stock</span>
+          <span className="text-neg">
+            {formatMessage(vsStockTemplate, { delta: formatNumber(delta) })}
+          </span>
         )}
       </div>
     </div>
