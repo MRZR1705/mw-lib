@@ -1,4 +1,5 @@
-import { Award, Check, ChevronRight, RotateCcw, Shield } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Award, Check, ChevronDown, ChevronRight, RotateCcw, Shield } from 'lucide-react';
 import { formatMessage, useLang } from '../i18n/LanguageContext';
 import { translateSpecEffect, translateSpecSubtitle } from '../i18n/labels';
 import type { SpecializationDefinition, SpecializationSelection } from '../types/mw';
@@ -63,6 +64,16 @@ export function SpecializationPanel({
   const eliteOn = isEliteActive(definition, selection);
   const bonuses = computeSpecBonuses(definition, selection);
   const bonusEntries = Object.entries(bonuses).filter(([, val]) => val !== 0);
+
+  // Independent collapsible state for mobile (< md); all collapsed by default
+  const [openBranches, setOpenBranches] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    setOpenBranches({});
+  }, [definition]);
+
+  const toggleBranch = (name: string) => {
+    setOpenBranches((prev) => ({ ...prev, [name]: !prev[name] }));
+  };
 
   const toggleSkill = (branchIdx: number, tier: 't1' | 't2' | 't3') => {
     const key = `${branchIdx}-${tier}`;
@@ -159,12 +170,69 @@ export function SpecializationPanel({
             </div>
           </div>
 
-          {definition.branches.map((branch, bIdx) => (
+          {definition.branches.map((branch, bIdx) => {
+            const isOpen = Boolean(openBranches[branch.name]);
+            const activeTiers = (['t1', 't2', 't3'] as const)
+              .filter((tier) => selection.skills.includes(`${bIdx}-${tier}`))
+              .map((tier) => tier.toUpperCase());
+            const hasActiveInBranch = activeTiers.length > 0;
+
+            return (
             <div
               key={branch.name}
-              className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch rounded-xl bg-canvas border border-line p-2.5"
+              className={`grid grid-cols-1 md:grid-cols-12 gap-0 md:gap-2.5 items-stretch rounded-xl bg-canvas border p-2.5 ${
+                hasActiveInBranch ? 'border-cobalt-border md:border-line' : 'border-line'
+              }`}
             >
-              <div className="md:col-span-3 flex flex-col justify-center px-2 py-1 border-b md:border-b-0 md:border-r border-line">
+              {/* Mobile Collapsible Header (< md) */}
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => toggleBranch(branch.name)}
+                className="md:hidden w-full flex items-start justify-between gap-2.5 px-1.5 py-1.5 text-left cursor-pointer"
+              >
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <Shield
+                      className={`size-4 shrink-0 ${
+                        hasActiveInBranch ? 'text-cobalt' : 'text-ink-3'
+                      }`}
+                      strokeWidth={1.5}
+                    />
+                    <span className="text-[13px] font-medium text-ink">{branch.name}</span>
+                    {hasActiveInBranch && (
+                      <span className="inline-flex items-center rounded-md bg-cobalt-soft border border-cobalt-border px-1.5 py-0.5 font-mono-stat text-[11px] font-medium text-cobalt leading-none">
+                        {activeTiers.join(', ')}
+                      </span>
+                    )}
+                  </div>
+                  {branch.role?.desc ? (
+                    <p
+                      className={`text-xs font-mono-stat leading-snug ${
+                        hasActiveInBranch ? 'text-cobalt' : 'text-ink-3'
+                      }`}
+                    >
+                      {translateSpecEffect(branch.role.desc, lang)}
+                    </p>
+                  ) : (
+                    !compact && (
+                      <p className="text-xs text-ink-3 leading-snug">
+                        {translateSpecSubtitle(branch.subtitle, lang)}
+                      </p>
+                    )
+                  )}
+                </div>
+
+                <ChevronDown
+                  className={`size-4 text-ink-3 shrink-0 mt-0.5 transition-transform duration-150 ${
+                    isOpen ? 'rotate-180' : ''
+                  }`}
+                  strokeWidth={1.75}
+                />
+              </button>
+
+              {/* Desktop Static Branch Header (>= md) */}
+              <div className="hidden md:flex md:col-span-3 flex-col justify-center px-2 py-1 md:border-r border-line">
                 <div className="flex items-center gap-2">
                   <Shield className="size-4 text-ink-3 shrink-0" strokeWidth={1.5} />
                   <span className="text-[13px] font-medium text-ink">{branch.name}</span>
@@ -176,7 +244,11 @@ export function SpecializationPanel({
                 )}
               </div>
 
-              <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div
+                className={`md:col-span-9 ${
+                  isOpen ? 'grid' : 'hidden'
+                } md:grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2.5 mt-1.5 md:pt-0 md:mt-0 border-t border-line md:border-t-0`}
+              >
                 {(['t1', 't2', 't3'] as const).map((tier, tIdx) => {
                   const key = `${bIdx}-${tier}`;
                   const active = selection.skills.includes(key);
@@ -253,7 +325,8 @@ export function SpecializationPanel({
                 })}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Live Accumulated Bonus Summary */}

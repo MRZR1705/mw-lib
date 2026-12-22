@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Lock, X } from 'lucide-react';
 import { useLang } from '../../i18n/LanguageContext';
@@ -10,8 +11,10 @@ import type {
 } from '../../types/mw';
 import { SpecializationPanel } from '../SpecializationPanel';
 
+import type { CompareSide } from './CompareLoadoutColumn';
+
 interface CompareSlotSpecModalProps {
-  target: { side: 'A' | 'B'; slot: WeaponSlot; weapon: Weapon } | null;
+  target: { side?: CompareSide; slot: WeaponSlot; weapon: Weapon } | null;
   definition: SpecializationDefinition | null;
   selection: SpecializationSelection;
   onChange: (next: SpecializationSelection) => void;
@@ -26,6 +29,15 @@ export function CompareSlotSpecModal({
   onClose,
 }: CompareSlotSpecModalProps) {
   const { lang, t } = useLang();
+
+  useEffect(() => {
+    if (!target || !definition) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [target, definition, onClose]);
 
   return (
     <AnimatePresence>
@@ -57,10 +69,14 @@ export function CompareSlotSpecModal({
                 )}
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap text-xs text-ink-3">
-                    <span className="font-mono-stat font-medium text-ink">
-                      Unit {target.side}
-                    </span>
-                    <span>·</span>
+                    {target.side && (
+                      <>
+                        <span className="font-mono-stat font-medium text-ink">
+                          Unit {target.side}
+                        </span>
+                        <span>·</span>
+                      </>
+                    )}
                     <span className="font-mono-stat">{target.slot.count}×</span>
                     <span>{translateWeaponCategory(target.slot.category, lang)}</span>
                     {target.slot.locked && (

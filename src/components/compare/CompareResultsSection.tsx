@@ -17,6 +17,7 @@ export interface CompareRow {
   label: string;
   a: number;
   b: number;
+  c?: number;
   unit: string;
   decimals?: number;
   lowerIsBetter: boolean;
@@ -26,22 +27,27 @@ export interface CompareTextRow {
   label: string;
   a: string;
   b: string;
+  c?: string;
 }
 
 export interface CompareRadarDatum {
   metric: string;
   A: number;
   B: number;
+  C?: number;
 }
 
 interface CompareResultsSectionProps {
   compareType: 'ships' | 'weapons';
   weaponCategory: WeaponCategory;
   statMode: StatMode;
+  hasThird: boolean;
   labelA: string;
   labelB: string;
+  labelC?: string;
   skillsCountA: number;
   skillsCountB: number;
+  skillsCountC?: number;
   radarData: CompareRadarDatum[];
   rows: CompareRow[];
   textRows: CompareTextRow[];
@@ -51,10 +57,13 @@ export function CompareResultsSection({
   compareType,
   weaponCategory,
   statMode,
+  hasThird,
   labelA,
   labelB,
+  labelC,
   skillsCountA,
   skillsCountB,
+  skillsCountC = 0,
   radarData,
   rows,
   textRows,
@@ -104,9 +113,19 @@ export function CompareResultsSection({
                 dataKey="B"
                 stroke="var(--c-ink-2)"
                 fill="var(--c-ink-3)"
-                fillOpacity={0.16}
+                fillOpacity={0.14}
                 strokeWidth={2}
               />
+              {hasThird && labelC && (
+                <Radar
+                  name={labelC}
+                  dataKey="C"
+                  stroke="#10b981"
+                  fill="#10b981"
+                  fillOpacity={0.14}
+                  strokeWidth={2}
+                />
+              )}
               <Tooltip
                 contentStyle={{
                   backgroundColor: 'var(--c-surface)',
@@ -133,7 +152,10 @@ export function CompareResultsSection({
             <tr className="border-b border-line text-xs text-ink-3">
               <th className="py-2.5 pr-3 font-medium">{t.compare.metric}</th>
               <th className="py-2.5 px-3 text-right font-medium text-cobalt">
-                <span>{labelA}</span>
+                <span className="inline-flex items-center justify-end gap-1.5">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-cobalt-solid shrink-0" />
+                  <span>{labelA}</span>
+                </span>
                 {skillsCountA > 0 && (
                   <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
                     {formatMessage(t.compare.skillsBadge, { count: skillsCountA })}
@@ -141,23 +163,45 @@ export function CompareResultsSection({
                 )}
               </th>
               <th className="py-2.5 px-3 text-right font-medium text-ink">
-                <span>{labelB}</span>
+                <span className="inline-flex items-center justify-end gap-1.5">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-ink-2 shrink-0" />
+                  <span>{labelB}</span>
+                </span>
                 {skillsCountB > 0 && (
                   <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
                     {formatMessage(t.compare.skillsBadge, { count: skillsCountB })}
                   </span>
                 )}
               </th>
-              <th className="py-2.5 pl-3 text-right font-medium">{t.compare.delta}</th>
+              {hasThird && labelC ? (
+                <th className="py-2.5 pl-3 text-right font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="inline-flex items-center justify-end gap-1.5">
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500 shrink-0" />
+                    <span>{labelC}</span>
+                  </span>
+                  {skillsCountC > 0 && (
+                    <span className="ml-1.5 font-mono-stat text-[11px] text-ink-3">
+                      {formatMessage(t.compare.skillsBadge, { count: skillsCountC })}
+                    </span>
+                  )}
+                </th>
+              ) : (
+                <th className="py-2.5 pl-3 text-right font-medium">{t.compare.delta}</th>
+              )}
             </tr>
           </thead>
           <tbody className="divide-y divide-line text-sm">
             {rows.map((row) => {
-              const diff = row.a - row.b;
               const decimals = row.decimals ?? 0;
               const fmtVal = (v: number) =>
                 decimals > 0 ? v.toFixed(decimals) : formatNumber(v);
 
+              const vals = hasThird && row.c !== undefined ? [row.a, row.b, row.c] : [row.a, row.b];
+              const bestVal = row.lowerIsBetter ? Math.min(...vals) : Math.max(...vals);
+              const allEqual = vals.every((v) => Math.abs(v - vals[0]) < 0.001);
+              const isBest = (v: number) => !allEqual && Math.abs(v - bestVal) < 0.001;
+
+              const diff = row.a - row.b;
               const isZero = Math.abs(diff) < 0.001;
               const isABetter = row.lowerIsBetter ? diff < 0 : diff > 0;
               const sign = diff > 0 ? '+' : '';
@@ -165,25 +209,44 @@ export function CompareResultsSection({
               return (
                 <tr key={row.label} className="hover:bg-canvas/70 transition-colors">
                   <td className="py-2.5 pr-3 text-[13px] text-ink-2">{row.label}</td>
-                  <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] font-medium text-ink">
+                  <td
+                    className={`py-2.5 px-3 text-right font-mono-stat text-[13px] ${
+                      isBest(row.a) ? 'text-pos font-semibold' : 'text-ink-2'
+                    }`}
+                  >
                     {fmtVal(row.a)}
                     {row.unit}
                   </td>
-                  <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] text-ink-2">
+                  <td
+                    className={`py-2.5 px-3 text-right font-mono-stat text-[13px] ${
+                      isBest(row.b) ? 'text-pos font-semibold' : 'text-ink-2'
+                    }`}
+                  >
                     {fmtVal(row.b)}
                     {row.unit}
                   </td>
-                  <td className="py-2.5 pl-3 text-right font-mono-stat text-xs font-medium">
-                    {isZero ? (
-                      <span className="text-ink-3">0{row.unit}</span>
-                    ) : (
-                      <span className={isABetter ? 'text-pos' : 'text-neg'}>
-                        {sign}
-                        {fmtVal(diff)}
-                        {row.unit}
-                      </span>
-                    )}
-                  </td>
+                  {hasThird && row.c !== undefined ? (
+                    <td
+                      className={`py-2.5 pl-3 text-right font-mono-stat text-[13px] ${
+                        isBest(row.c) ? 'text-pos font-semibold' : 'text-ink-2'
+                      }`}
+                    >
+                      {fmtVal(row.c)}
+                      {row.unit}
+                    </td>
+                  ) : (
+                    <td className="py-2.5 pl-3 text-right font-mono-stat text-xs font-medium">
+                      {isZero ? (
+                        <span className="text-ink-3">0{row.unit}</span>
+                      ) : (
+                        <span className={isABetter ? 'text-pos' : 'text-neg'}>
+                          {sign}
+                          {fmtVal(diff)}
+                          {row.unit}
+                        </span>
+                      )}
+                    </td>
+                  )}
                 </tr>
               );
             })}
@@ -197,7 +260,13 @@ export function CompareResultsSection({
                 <td className="py-2.5 px-3 text-right font-mono-stat text-[13px] text-ink-2">
                   {tr.b}
                 </td>
-                <td className="py-2.5 pl-3 text-right text-xs text-ink-3">—</td>
+                {hasThird ? (
+                  <td className="py-2.5 pl-3 text-right font-mono-stat text-[13px] text-ink-2">
+                    {tr.c ?? '—'}
+                  </td>
+                ) : (
+                  <td className="py-2.5 pl-3 text-right text-xs text-ink-3">—</td>
+                )}
               </tr>
             ))}
           </tbody>

@@ -22,6 +22,7 @@ interface WeaponDetailModalProps {
   onCompare?: (weaponId: string) => void;
   specSelection?: SpecializationSelection;
   onSpecChange?: (next: SpecializationSelection) => void;
+  showSpecializations?: boolean;
 }
 
 export function WeaponDetailModal({
@@ -31,6 +32,7 @@ export function WeaponDetailModal({
   onCompare,
   specSelection,
   onSpecChange,
+  showSpecializations = true,
 }: WeaponDetailModalProps) {
   const { lang, t } = useLang();
   const [selectedSubIdx, setSelectedSubIdx] = useState<number>(0);
@@ -93,7 +95,9 @@ export function WeaponDetailModal({
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="bridge-panel w-full max-w-5xl max-h-[90vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl"
+            className={`bridge-panel w-full ${
+              showSpecializations ? 'max-w-5xl' : 'max-w-2xl'
+            } max-h-[90vh] flex flex-col rounded-2xl overflow-hidden shadow-2xl`}
           >
             {/* Header */}
             <div className="shrink-0 flex items-start justify-between gap-4 border-b border-line px-5 sm:px-6 py-4 bg-surface">
@@ -482,7 +486,7 @@ export function WeaponDetailModal({
             </div>
 
             {/* Weapon Specializations */}
-            {specDef && (
+            {showSpecializations && specDef && (
               <div className="pt-2 border-t border-line">
                 <SpecializationPanel
                   kind="weapon"

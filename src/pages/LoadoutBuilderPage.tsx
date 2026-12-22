@@ -46,15 +46,18 @@ import {
   emptySpecializationSelection,
   findShipSpecialization,
   findWeaponSpecialization,
+  getMaxActiveSkills,
+  isEliteActive,
 } from '../utils/specializations';
 import { RarityBadge } from '../components/Badges';
 import { formatMessage, useLang } from '../i18n/LanguageContext';
 import { translateNation, translateShipClass, translateWeaponCategory } from '../i18n/labels';
 import { HowToObtain } from '../components/HowToObtain';
+import { CompareSlotSpecModal } from '../components/compare/CompareSlotSpecModal';
 import { ShipPickerModal } from '../components/modals/ShipPickerModal';
+import { ShipSpecModal } from '../components/modals/ShipSpecModal';
 import { SaveBuildModal } from '../components/modals/SaveBuildModal';
 import { SavedBuildsModal } from '../components/modals/SavedBuildsModal';
-import { SpecializationPanel } from '../components/SpecializationPanel';
 import { StatBar } from '../components/StatBar';
 import { WeaponDetailModal } from '../components/modals/WeaponDetailModal';
 import { WeaponPickerModal } from '../components/modals/WeaponPickerModal';
@@ -108,6 +111,9 @@ export function LoadoutBuilderPage({
   const [showShipSpec, setShowShipSpec] = useState(false);
   const [slotWeaponSpecs, setSlotWeaponSpecs] = useState<Record<string, SpecializationSelection>>({});
   const [inspectSlot, setInspectSlot] = useState<{ slotId: string; weapon: Weapon } | null>(null);
+  const [slotSpecTarget, setSlotSpecTarget] = useState<{ slot: WeaponSlot; weapon: Weapon } | null>(
+    null
+  );
   const [pickerSlot, setPickerSlot] = useState<WeaponSlot | null>(null);
   const [showShipPicker, setShowShipPicker] = useState(false);
 
@@ -148,8 +154,14 @@ export function LoadoutBuilderPage({
   };
 
   const openWeaponStats = (slotId: string, w: Weapon) => {
+    setSlotSpecTarget(null);
     window.history.pushState({ modal: 'weapon-stats' }, '');
     setInspectSlot({ slotId, weapon: w });
+  };
+
+  const openSlotSpec = (slot: WeaponSlot, w: Weapon) => {
+    setInspectSlot(null);
+    setSlotSpecTarget({ slot, weapon: w });
   };
 
   const openWeaponPicker = (slot: WeaponSlot) => {
@@ -334,10 +346,15 @@ export function LoadoutBuilderPage({
   const dpmDelta = currentSummary.totalDpm - stockSummary.totalDpm;
   const aaDelta = currentSummary.antiAirDpm - stockSummary.antiAirDpm;
 
+  const baseModeShipStats = ship.stats[statMode];
   const shipStats = useMemo(
     () => applyShipSpecialization(ship.stats[statMode], shipSpecBonuses, ship.stats.base),
     [ship.stats, statMode, shipSpecBonuses]
   );
+  const maxShipSkills = shipSpecDef ? getMaxActiveSkills(shipSpecDef) : 6;
+  const shipEliteActive = shipSpecDef ? isEliteActive(shipSpecDef, shipSpec) : false;
+  const isStatChanged = (a?: number, b?: number) =>
+    a !== undefined && b !== undefined && Math.abs(a - b) > 0.001;
 
   const handleSlotChange = (slotId: string, weaponId: string) => {
     setLoadout((prev) => ({ ...prev, [slotId]: weaponId }));
@@ -567,122 +584,264 @@ export function LoadoutBuilderPage({
               {shipSpecDef && (
                 <button
                   type="button"
-                  onClick={() => setShowShipSpec((prev) => !prev)}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs transition-colors duration-150 cursor-pointer ${
-                    showShipSpec || shipSpec.skills.length > 0 || shipSpec.roles.length > 0
+                  onClick={() => setShowShipSpec(true)}
+                  className={`inline-flex h-8 items-center gap-2 rounded-lg border px-3 text-xs transition-colors duration-150 cursor-pointer shrink-0 ${
+                    shipSpec.skills.length > 0 || shipSpec.roles.length > 0
                       ? 'border-cobalt-border bg-cobalt-soft text-cobalt font-medium'
                       : 'border-line bg-canvas text-ink-2 hover:bg-raised hover:text-ink'
                   }`}
                 >
-                  <Sliders className="size-3.5" strokeWidth={1.5} />
-                  {formatMessage(t.builder.shipSkills, { count: shipSpec.skills.length })}
+                  <Sliders className="size-3.5 shrink-0" strokeWidth={1.5} />
+                  <span>{t.builder.shipSkills}</span>
+                  {shipEliteActive && (
+                    <span className="font-mono-stat text-[11px] text-cobalt">
+                      · {t.common.elite}
+                    </span>
+                  )}
+                  <span
+                    className={`rounded px-1.5 py-0.5 font-mono-stat text-[11px] leading-none ${
+                      shipSpec.skills.length > 0
+                        ? 'bg-cobalt-solid text-white'
+                        : 'bg-raised text-ink-3'
+                    }`}
+                  >
+                    {shipSpec.skills.length}/{maxShipSkills}
+                  </span>
                 </button>
               )}
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-3.5">
-              <SpecCell label={t.stats.hp} value={formatNumber(shipStats.hp)} />
-              <SpecCell label={t.stats.topSpeed} value={`${shipStats.speed.toFixed(2)} kts`} />
-              <SpecCell label={t.stats.maneuvering} value={String(shipStats.maneuverability)} />
-              <SpecCell label={t.stats.radarRange} value={`${shipStats.radarRange} km`} />
-              <SpecCell label={t.builder.stealthRating} value={String(shipStats.stealth)} />
-              <SpecCell
-                label={t.stats.surfaceVisibility}
-                value={
-                  shipStats.surfaceVisibility !== undefined
-                    ? `${shipStats.surfaceVisibility} km`
-                    : '—'
-                }
-              />
-              <SpecCell
-                label={t.stats.aerialVisibility}
-                value={
-                  shipStats.aerialVisibility !== undefined
-                    ? `${shipStats.aerialVisibility} km`
-                    : '—'
-                }
-              />
-              <SpecCell
-                label={t.stats.underwaterSonar}
-                value={`${shipStats.underwaterVisibility ?? shipStats.sonarRange} km`}
-              />
-              <SpecCell
-                label={t.stats.movementPenalty}
-                value={
-                  shipStats.movementPenalty !== undefined
-                    ? `${shipStats.movementPenalty}%`
-                    : '—'
-                }
-              />
-              <SpecCell
-                label={t.stats.reconData}
-                value={shipStats.reconData !== undefined ? `${shipStats.reconData} ${t.common.sec}` : '—'}
-              />
-              {shipStats.oxygenCapacity !== undefined && shipStats.oxygenCapacity > 0 && (
-                <SpecCell label={t.builder.oxygenCapacity} value={formatNumber(shipStats.oxygenCapacity)} />
-              )}
-              {shipStats.carrierDeckResources !== undefined &&
-                shipStats.carrierDeckResources > 0 && (
-                  <SpecCell
-                    label={t.builder.deckResources}
-                    value={formatNumber(shipStats.carrierDeckResources)}
+            {/* Clean Compare-style vessel specifications table */}
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-line text-xs text-ink-3">
+                    <th className="py-2 pr-3 font-medium">{t.compare.metric}</th>
+                    <th className="py-2 px-3 text-right font-medium text-ink">
+                      {t.builder.colValue}
+                    </th>
+                    <th className="py-2 pl-3 text-right font-medium">{t.builder.colBonus}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  <SpecRow
+                    label={t.stats.hp}
+                    value={shipStats.hp}
+                    baseValue={baseModeShipStats.hp}
                   />
-                )}
-              {shipStats.stealthRate !== undefined && shipStats.stealthRate > 0 && (
-                <SpecCell label={t.builder.stealthRate} value={`${(shipStats.stealthRate * 100).toFixed(0)}%`} />
-              )}
-              {shipStats.totalDpmSurface !== undefined && (
-                <SpecCell label={t.builder.stockDpmSurface} value={formatNumber(shipStats.totalDpmSurface)} />
-              )}
-              {shipStats.totalDpmUnderwater !== undefined && shipStats.totalDpmUnderwater > 0 && (
-                <SpecCell label={t.builder.stockDpmSub} value={formatNumber(shipStats.totalDpmUnderwater)} />
-              )}
+                  <SpecRow
+                    label={t.stats.topSpeed}
+                    value={shipStats.speed}
+                    baseValue={baseModeShipStats.speed}
+                    unit=" kts"
+                    decimals={2}
+                  />
+                  <SpecRow
+                    label={t.stats.maneuverability}
+                    value={shipStats.maneuverability}
+                    baseValue={baseModeShipStats.maneuverability}
+                    decimals={1}
+                  />
+                  <SpecRow
+                    label={t.stats.radarRange}
+                    value={shipStats.radarRange}
+                    baseValue={baseModeShipStats.radarRange}
+                    unit=" km"
+                    decimals={2}
+                  />
+                  {(shipStats.surfaceVisibility !== undefined ||
+                    baseModeShipStats.surfaceVisibility !== undefined) && (
+                    <SpecRow
+                      label={t.stats.surfaceVisibility}
+                      value={shipStats.surfaceVisibility ?? 0}
+                      baseValue={baseModeShipStats.surfaceVisibility ?? 0}
+                      unit=" km"
+                      decimals={2}
+                      lowerIsBetter
+                    />
+                  )}
+                  {(shipStats.aerialVisibility !== undefined ||
+                    baseModeShipStats.aerialVisibility !== undefined) && (
+                    <SpecRow
+                      label={t.stats.aerialVisibility}
+                      value={shipStats.aerialVisibility ?? 0}
+                      baseValue={baseModeShipStats.aerialVisibility ?? 0}
+                      unit=" km"
+                      decimals={2}
+                      lowerIsBetter
+                    />
+                  )}
+                  <SpecRow
+                    label={t.stats.underwaterSonar}
+                    value={shipStats.underwaterVisibility ?? shipStats.sonarRange}
+                    baseValue={
+                      baseModeShipStats.underwaterVisibility ?? baseModeShipStats.sonarRange
+                    }
+                    unit=" km"
+                    decimals={2}
+                    lowerIsBetter
+                  />
+                  {(shipStats.reconData !== undefined ||
+                    baseModeShipStats.reconData !== undefined) && (
+                    <SpecRow
+                      label={t.stats.reconData}
+                      value={shipStats.reconData ?? 0}
+                      baseValue={baseModeShipStats.reconData ?? 0}
+                      unit={` ${t.common.sec}`}
+                      decimals={1}
+                    />
+                  )}
+                  {(shipStats.movementPenalty !== undefined ||
+                    baseModeShipStats.movementPenalty !== undefined) && (
+                    <SpecRow
+                      label={t.stats.movementPenalty}
+                      value={shipStats.movementPenalty ?? 0}
+                      baseValue={baseModeShipStats.movementPenalty ?? 0}
+                      unit="%"
+                      decimals={1}
+                      lowerIsBetter
+                    />
+                  )}
+                  <SpecRow
+                    label={t.compare.stealthRating}
+                    value={shipStats.stealth}
+                    baseValue={baseModeShipStats.stealth}
+                  />
+                  {(shipStats.oxygenCapacity ?? 0) > 0 && (
+                    <SpecRow
+                      label={t.compare.oxygenCapacity}
+                      value={shipStats.oxygenCapacity ?? 0}
+                      baseValue={baseModeShipStats.oxygenCapacity ?? 0}
+                    />
+                  )}
+                </tbody>
+              </table>
             </div>
 
             {shipStats.consumables && (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-line pt-3.5 text-xs text-ink-2">
                 <span className="text-ink-3">{t.builder.consumables}</span>
                 <span className="font-mono-stat">
-                  {t.builder.repair} <strong className="font-medium text-ink">{shipStats.consumables.damageControl ?? 0}</strong>
+                  {t.builder.repair}{' '}
+                  <strong
+                    className={`font-medium ${
+                      isStatChanged(
+                        shipStats.consumables.damageControl,
+                        baseModeShipStats.consumables?.damageControl
+                      )
+                        ? 'text-cobalt'
+                        : 'text-ink'
+                    }`}
+                  >
+                    {shipStats.consumables.damageControl ?? 0}
+                  </strong>
                 </span>
                 <span className="font-mono-stat">
-                  {t.builder.flares} <strong className="font-medium text-ink">{shipStats.consumables.countermeasures ?? 0}</strong>
+                  {t.builder.flares}{' '}
+                  <strong
+                    className={`font-medium ${
+                      isStatChanged(
+                        shipStats.consumables.countermeasures,
+                        baseModeShipStats.consumables?.countermeasures
+                      )
+                        ? 'text-cobalt'
+                        : 'text-ink'
+                    }`}
+                  >
+                    {shipStats.consumables.countermeasures ?? 0}
+                  </strong>
                 </span>
                 <span className="font-mono-stat">
-                  {t.builder.ammo} <strong className="font-medium text-ink">{shipStats.consumables.ammoReserve ?? 0}</strong>
+                  {t.builder.ammo}{' '}
+                  <strong
+                    className={`font-medium ${
+                      isStatChanged(
+                        shipStats.consumables.ammoReserve,
+                        baseModeShipStats.consumables?.ammoReserve
+                      )
+                        ? 'text-cobalt'
+                        : 'text-ink'
+                    }`}
+                  >
+                    {shipStats.consumables.ammoReserve ?? 0}
+                  </strong>
                 </span>
                 {(shipStats.consumables.smoke ?? 0) > 0 && (
                   <span className="font-mono-stat">
-                    {t.builder.smoke} <strong className="font-medium text-ink">{shipStats.consumables.smoke}</strong>
+                    {t.builder.smoke}{' '}
+                    <strong
+                      className={`font-medium ${
+                        isStatChanged(
+                          shipStats.consumables.smoke,
+                          baseModeShipStats.consumables?.smoke
+                        )
+                          ? 'text-cobalt'
+                          : 'text-ink'
+                      }`}
+                    >
+                      {shipStats.consumables.smoke}
+                    </strong>
                   </span>
                 )}
                 {(shipStats.consumables.engineBoost ?? 0) > 0 && (
                   <span className="font-mono-stat">
-                    {t.builder.boost} <strong className="font-medium text-ink">{shipStats.consumables.engineBoost}</strong>
+                    {t.builder.boost}{' '}
+                    <strong
+                      className={`font-medium ${
+                        isStatChanged(
+                          shipStats.consumables.engineBoost,
+                          baseModeShipStats.consumables?.engineBoost
+                        )
+                          ? 'text-cobalt'
+                          : 'text-ink'
+                      }`}
+                    >
+                      {shipStats.consumables.engineBoost}
+                    </strong>
                   </span>
                 )}
                 {(shipStats.consumables.electronicWarfare ?? 0) > 0 && (
                   <span className="font-mono-stat">
-                    {t.builder.ew} <strong className="font-medium text-ink">{shipStats.consumables.electronicWarfare}</strong>
+                    {t.builder.ew}{' '}
+                    <strong
+                      className={`font-medium ${
+                        isStatChanged(
+                          shipStats.consumables.electronicWarfare,
+                          baseModeShipStats.consumables?.electronicWarfare
+                        )
+                          ? 'text-cobalt'
+                          : 'text-ink'
+                      }`}
+                    >
+                      {shipStats.consumables.electronicWarfare}
+                    </strong>
                   </span>
                 )}
                 {(shipStats.consumables.torpedoCountermeasures ?? 0) > 0 && (
                   <span className="font-mono-stat">
-                    {t.builder.torpCm} <strong className="font-medium text-ink">{shipStats.consumables.torpedoCountermeasures}</strong>
+                    {t.builder.torpCm}{' '}
+                    <strong className="font-medium text-ink">
+                      {shipStats.consumables.torpedoCountermeasures}
+                    </strong>
                   </span>
                 )}
-              </div>
-            )}
-
-            {shipSpecDef && showShipSpec && (
-              <div className="pt-4 border-t border-line">
-                <SpecializationPanel
-                  kind="ship"
-                  definition={shipSpecDef}
-                  selection={shipSpec}
-                  onChange={setShipSpec}
-                  compact
-                />
+                {(shipStats.consumables.oxygenReserve ?? 0) > 0 && (
+                  <span className="font-mono-stat">
+                    {t.builder.oxygenReserve}{' '}
+                    <strong
+                      className={`font-medium ${
+                        isStatChanged(
+                          shipStats.consumables.oxygenReserve,
+                          baseModeShipStats.consumables?.oxygenReserve
+                        )
+                          ? 'text-cobalt'
+                          : 'text-ink'
+                      }`}
+                    >
+                      {shipStats.consumables.oxygenReserve}
+                    </strong>
+                  </span>
+                )}
               </div>
             )}
           </section>
@@ -719,9 +878,8 @@ export function LoadoutBuilderPage({
                       weapon.stats.base
                     )
                   : undefined;
-                const hasActiveWeaponSpec = Boolean(
-                  slotSpecSel && (slotSpecSel.skills.length > 0 || slotSpecSel.roles.length > 0)
-                );
+                const specCount = slotSpecSel?.skills.length ?? 0;
+                const maxSlotSkills = weaponSpecDef ? getMaxActiveSkills(weaponSpecDef) : 4;
 
                 return (
                   <div key={slot.id} className="bridge-panel rounded-xl p-4 space-y-3.5">
@@ -746,9 +904,9 @@ export function LoadoutBuilderPage({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2 flex-1 sm:justify-end min-w-0">
+                      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 sm:justify-end min-w-0">
                         {slot.locked ? (
-                          <div className="flex items-center gap-2 rounded-lg bg-raised border border-line px-3 py-1.5 min-w-0">
+                          <div className="flex items-center gap-2 rounded-lg bg-raised border border-line px-3 py-1.5 min-w-0 flex-1 sm:flex-initial">
                             {weapon?.imageUrl && (
                               <img
                                 src={weapon.imageUrl}
@@ -764,7 +922,7 @@ export function LoadoutBuilderPage({
                           <button
                             type="button"
                             onClick={() => openWeaponPicker(slot)}
-                            className="flex items-center justify-between gap-2.5 rounded-lg bg-canvas hover:bg-raised border border-line px-3 py-1.5 text-left transition-colors duration-150 cursor-pointer flex-1 sm:flex-initial sm:min-w-[240px] max-w-full"
+                            className="flex items-center justify-between gap-2.5 rounded-lg bg-canvas hover:bg-raised border border-line px-3 py-1.5 text-left transition-colors duration-150 cursor-pointer flex-1 sm:flex-initial sm:min-w-[220px] max-w-full w-full sm:w-auto"
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               {weapon?.imageUrl && (
@@ -782,19 +940,44 @@ export function LoadoutBuilderPage({
                           </button>
                         )}
                         {weapon && (
-                          <button
-                            type="button"
-                            onClick={() => openWeaponStats(slot.id, weapon)}
-                            title={t.builder.viewWeaponStatsTooltip}
-                            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors duration-150 cursor-pointer shrink-0 ${
-                              hasActiveWeaponSpec
-                                ? 'bg-cobalt-soft border-cobalt-border text-cobalt font-medium'
-                                : 'bg-surface hover:bg-raised border-line text-ink-2 hover:text-ink'
-                            }`}
-                          >
-                            <Eye className="size-3.5" strokeWidth={1.5} />
-                            {weaponSpecDef ? t.builder.statsSkills : t.builder.stats}
-                          </button>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            {weaponSpecDef ? (
+                              <button
+                                type="button"
+                                onClick={() => openSlotSpec(slot, weapon)}
+                                title={formatMessage(t.compare.weaponSpecTooltip, {
+                                  count: specCount,
+                                  max: maxSlotSkills,
+                                })}
+                                className={`inline-flex h-8 min-w-[64px] items-center justify-center gap-1 rounded-lg border px-2.5 font-mono-stat text-xs transition-colors duration-150 cursor-pointer ${
+                                  specCount > 0
+                                    ? 'bg-cobalt-soft border-cobalt-border text-cobalt font-medium'
+                                    : 'bg-surface hover:bg-raised border-line text-ink-2 hover:text-ink'
+                                }`}
+                              >
+                                <Sliders className="size-3.5 shrink-0" strokeWidth={1.5} />
+                                <span>
+                                  {specCount}/{maxSlotSkills}
+                                </span>
+                              </button>
+                            ) : (
+                              <span
+                                title={t.compare.noSpecData}
+                                className="inline-flex h-8 min-w-[44px] items-center justify-center rounded-lg border border-line/60 px-2 font-mono-stat text-xs text-ink-3/50"
+                              >
+                                —
+                              </span>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => openWeaponStats(slot.id, weapon)}
+                              title={t.builder.viewWeaponStatsTooltip}
+                              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface hover:bg-raised px-2.5 text-xs text-ink-2 hover:text-ink transition-colors duration-150 cursor-pointer"
+                            >
+                              <Eye className="size-3.5 shrink-0" strokeWidth={1.5} />
+                              <span>{t.builder.stats}</span>
+                            </button>
+                          </div>
                         )}
                       </div>
                     </div>
@@ -945,6 +1128,7 @@ export function LoadoutBuilderPage({
       <WeaponDetailModal
         weapon={inspectSlot?.weapon ?? null}
         statMode={statMode}
+        showSpecializations={false}
         specSelection={
           inspectSlot
             ? slotWeaponSpecs[inspectSlot.slotId] ?? emptySpecializationSelection()
@@ -961,6 +1145,29 @@ export function LoadoutBuilderPage({
             setInspectSlot(null);
           }
         }}
+      />
+
+      <CompareSlotSpecModal
+        target={slotSpecTarget}
+        definition={
+          slotSpecTarget
+            ? findWeaponSpecialization(
+                slotSpecTarget.weapon.id,
+                slotSpecTarget.weapon.name,
+                slotSpecTarget.weapon.category
+              )
+            : null
+        }
+        selection={
+          slotSpecTarget
+            ? slotWeaponSpecs[slotSpecTarget.slot.id] ?? emptySpecializationSelection()
+            : emptySpecializationSelection()
+        }
+        onChange={(next) => {
+          if (!slotSpecTarget) return;
+          setSlotWeaponSpecs((prev) => ({ ...prev, [slotSpecTarget.slot.id]: next }));
+        }}
+        onClose={() => setSlotSpecTarget(null)}
       />
 
       <WeaponPickerModal
@@ -1024,16 +1231,63 @@ export function LoadoutBuilderPage({
         onDelete={handleDeleteSavedBuild}
         onClose={() => setShowSavedModal(false)}
       />
+
+      <ShipSpecModal
+        isOpen={showShipSpec}
+        ship={ship}
+        definition={shipSpecDef}
+        selection={shipSpec}
+        onChange={setShipSpec}
+        onClose={() => setShowShipSpec(false)}
+      />
     </div>
   );
 }
 
-function SpecCell({ label, value }: { label: string; value: string }) {
+function SpecRow({
+  label,
+  value,
+  baseValue,
+  unit = '',
+  decimals = 0,
+  lowerIsBetter = false,
+}: {
+  label: string;
+  value: number;
+  baseValue: number;
+  unit?: string;
+  decimals?: number;
+  lowerIsBetter?: boolean;
+}) {
+  const diff = value - baseValue;
+  const hasBonus = Math.abs(diff) > 0.001;
+  const isBetter = lowerIsBetter ? diff < 0 : diff > 0;
+  const fmt = (v: number) => (decimals > 0 ? v.toFixed(decimals) : formatNumber(v));
+  const sign = diff > 0 ? '+' : '';
+
   return (
-    <div className="min-w-0">
-      <div className="text-xs text-ink-3">{label}</div>
-      <div className="mt-0.5 font-mono-stat text-[13px] font-medium text-ink">{value}</div>
-    </div>
+    <tr className="hover:bg-canvas/70 transition-colors">
+      <td className="py-2 pr-3 text-[13px] text-ink-2">{label}</td>
+      <td
+        className={`py-2 px-3 text-right font-mono-stat text-[13px] font-medium ${
+          hasBonus ? 'text-cobalt' : 'text-ink'
+        }`}
+      >
+        {fmt(value)}
+        {unit}
+      </td>
+      <td className="py-2 pl-3 text-right font-mono-stat text-xs font-medium w-[100px]">
+        {hasBonus ? (
+          <span className={isBetter ? 'text-pos' : 'text-neg'}>
+            {sign}
+            {fmt(diff)}
+            {unit}
+          </span>
+        ) : (
+          <span className="text-ink-3">—</span>
+        )}
+      </td>
+    </tr>
   );
 }
 

@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Anchor,
   ArrowDownWideNarrow,
   ArrowUpNarrowWide,
   Bookmark,
+  Check,
   ChevronDown,
   Crosshair,
   Eye,
@@ -31,6 +32,7 @@ import {
 import { useLang, formatMessage } from '../i18n/LanguageContext';
 import { translateNation, translateShipClass, translateWeaponCategory } from '../i18n/labels';
 import { HowToObtain } from '../components/HowToObtain';
+import type { CompareTrayState } from '../components/CompareTray';
 import { SavedBuildsModal } from '../components/modals/SavedBuildsModal';
 import { ShipDetailModal } from '../components/modals/ShipDetailModal';
 import { WeaponDetailModal } from '../components/modals/WeaponDetailModal';
@@ -44,6 +46,9 @@ interface CatalogViewProps {
   onLoadSavedBuild?: (build: SavedBuild) => void;
   onCompareShip: (shipId: string) => void;
   onCompareWeapon: (weaponId: string) => void;
+  compareTray: CompareTrayState;
+  onToggleTrayItem: (type: 'ships' | 'weapons', id: string) => 'added' | 'removed' | 'full' | 'mismatch';
+  onResetAndAddTrayItem: (type: 'ships' | 'weapons', id: string) => void;
 }
 
 type CatalogSubTab = 'ships' | 'weapons';
@@ -74,8 +79,9 @@ export function CatalogPage({
   onExternalSearchChange,
   onOpenInBuilder,
   onLoadSavedBuild,
-  onCompareShip,
-  onCompareWeapon,
+  compareTray,
+  onToggleTrayItem,
+  onResetAndAddTrayItem,
 }: CatalogViewProps) {
   const { lang, t } = useLang();
   const [subTab, setSubTab] = useState<CatalogSubTab>('ships');
@@ -86,6 +92,8 @@ export function CatalogPage({
   const [tierFilter, setTierFilter] = useState<'All' | Tier>(3);
   const [shipClassFilter, setShipClassFilter] = useState<'All' | ShipClass>('All');
   const [weaponCatFilter, setWeaponCatFilter] = useState<'All' | WeaponCategory>('All');
+  const [nationFilter, setNationFilter] = useState<string>('All');
+  const [nationSearch, setNationSearch] = useState<string>('');
   const [sortKey, setSortKey] = useState<SortKey>('dpm');
   const [sortAsc, setSortAsc] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(24);
@@ -93,6 +101,22 @@ export function CatalogPage({
   const [selectedShip, setSelectedShip] = useState<Ship | null>(null);
   const [savedBuilds, setSavedBuilds] = useState<SavedBuild[]>(() => getSavedBuilds());
   const [showSavedModal, setShowSavedModal] = useState(false);
+  const [trayNotice, setTrayNotice] = useState<{
+    kind: 'full' | 'mismatch';
+    pendingType?: 'ships' | 'weapons';
+    pendingId?: string;
+  } | null>(null);
+
+  const handleTrayClick = (type: 'ships' | 'weapons', id: string) => {
+    const result = onToggleTrayItem(type, id);
+    if (result === 'full') {
+      setTrayNotice({ kind: 'full' });
+    } else if (result === 'mismatch') {
+      setTrayNotice({ kind: 'mismatch', pendingType: type, pendingId: id });
+    } else {
+      setTrayNotice(null);
+    }
+  };
 
   // Sidebar & Mobile Drawer state
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
@@ -101,11 +125,41 @@ export function CatalogPage({
     tier: true,
     rarity: true,
     classCat: true,
+    nation: false,
   });
+
+  const availableNations = useMemo(() => {
+    const source = subTab === 'ships' ? SHIPS : WEAPONS;
+    const set = new Set<string>();
+    for (const item of source) {
+      if (item.nation && item.nation !== '–') set.add(item.nation);
+    }
+    return [...set].sort((a, b) =>
+      translateNation(a, lang).localeCompare(translateNation(b, lang), lang === 'id' ? 'id' : 'en')
+    );
+  }, [subTab, lang]);
+
+  const filteredNations = useMemo(() => {
+    const q = nationSearch.trim().toLowerCase();
+    if (!q) return availableNations;
+    return availableNations.filter(
+      (n) =>
+        n.toLowerCase().includes(q) ||
+        translateNation(n, lang).toLowerCase().includes(q)
+    );
+  }, [availableNations, nationSearch, lang]);
+
+  // Reset nation filter safely when switching sub-tab if selected nation doesn't exist there
+  useEffect(() => {
+    if (nationFilter !== 'All' && !availableNations.includes(nationFilter)) {
+      setNationFilter('All');
+    }
+  }, [availableNations, nationFilter]);
 
   const activeFilterCount =
     (tierFilter !== 'All' ? 1 : 0) +
     (rarityFilter !== 'All' ? 1 : 0) +
+    (nationFilter !== 'All' ? 1 : 0) +
     (subTab === 'ships' ? (shipClassFilter !== 'All' ? 1 : 0) : weaponCatFilter !== 'All' ? 1 : 0);
 
   const handleResetFilters = () => {
@@ -113,10 +167,12 @@ export function CatalogPage({
     setRarityFilter('All');
     setShipClassFilter('All');
     setWeaponCatFilter('All');
+    setNationFilter('All');
+    setNationSearch('');
     setVisibleLimit(24);
   };
 
-  const toggleAccordion = (key: 'tier' | 'rarity' | 'classCat') => {
+  const toggleAccordion = (key: 'tier' | 'rarity' | 'classCat' | 'nation') => {
     setOpenAccordions((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
@@ -170,6 +226,7 @@ export function CatalogPage({
       if (tierFilter !== 'All' && ship.tier !== tierFilter) return false;
       if (rarityFilter !== 'All' && ship.rarity !== rarityFilter) return false;
       if (shipClassFilter !== 'All' && ship.shipClass !== shipClassFilter) return false;
+      if (nationFilter !== 'All' && ship.nation !== nationFilter) return false;
       return matchesSearch(search, ship.name, ship.hullCode, ship.nation, ship.shipClass);
     });
 
@@ -193,7 +250,7 @@ export function CatalogPage({
     });
 
     return list;
-  }, [enrichedShips, search, tierFilter, rarityFilter, shipClassFilter, sortKey, sortAsc]);
+  }, [enrichedShips, search, tierFilter, rarityFilter, shipClassFilter, nationFilter, sortKey, sortAsc]);
 
   const maxWeaponBurst = useMemo(
     () => Math.max(...WEAPONS.map((w) => w.stats[statMode].burstDamage), 1),
@@ -209,6 +266,7 @@ export function CatalogPage({
       if (tierFilter !== 'All' && w.tier !== tierFilter) return false;
       if (rarityFilter !== 'All' && w.rarity !== rarityFilter) return false;
       if (weaponCatFilter !== 'All' && w.category !== weaponCatFilter) return false;
+      if (nationFilter !== 'All' && w.nation !== nationFilter) return false;
       return matchesSearch(search, w.name, w.nation, w.category, w.rarity);
     });
 
@@ -235,7 +293,7 @@ export function CatalogPage({
     });
 
     return list;
-  }, [search, tierFilter, rarityFilter, weaponCatFilter, sortKey, sortAsc, statMode]);
+  }, [search, tierFilter, rarityFilter, weaponCatFilter, nationFilter, sortKey, sortAsc, statMode]);
 
   const renderFilterSidebarContent = (isMobile = false) => (
     <div>
@@ -276,6 +334,7 @@ export function CatalogPage({
       <FilterSection
         label={t.catalog.tier}
         open={openAccordions.tier}
+        activeCount={tierFilter !== 'All' ? 1 : 0}
         onToggle={() => toggleAccordion('tier')}
       >
         <div className="grid grid-cols-4 gap-1 rounded-lg bg-canvas p-1 border border-line">
@@ -307,6 +366,7 @@ export function CatalogPage({
       <FilterSection
         label={t.catalog.rarity}
         open={openAccordions.rarity}
+        activeCount={rarityFilter !== 'All' ? 1 : 0}
         onToggle={() => toggleAccordion('rarity')}
       >
         <div className="flex flex-col gap-0.5">
@@ -337,6 +397,15 @@ export function CatalogPage({
       <FilterSection
         label={subTab === 'ships' ? t.catalog.class : t.catalog.category}
         open={openAccordions.classCat}
+        activeCount={
+          subTab === 'ships'
+            ? shipClassFilter !== 'All'
+              ? 1
+              : 0
+            : weaponCatFilter !== 'All'
+              ? 1
+              : 0
+        }
         onToggle={() => toggleAccordion('classCat')}
       >
         <div className="flex flex-col gap-0.5">
@@ -369,6 +438,49 @@ export function CatalogPage({
                   </span>
                 </FilterRow>
               ))}
+        </div>
+      </FilterSection>
+
+      {/* Nation (default collapsed with mini search + scroll area) */}
+      <FilterSection
+        label={t.catalog.nation}
+        open={openAccordions.nation}
+        activeCount={nationFilter !== 'All' ? 1 : 0}
+        onToggle={() => toggleAccordion('nation')}
+      >
+        <div className="space-y-2">
+          <input
+            type="text"
+            value={nationSearch}
+            onChange={(e) => setNationSearch(e.target.value)}
+            placeholder={t.catalog.searchNation}
+            className="h-8 w-full rounded-lg border border-line bg-canvas px-2.5 text-xs text-ink placeholder:text-ink-3 focus:bg-surface focus:outline-none focus:border-cobalt transition-colors duration-150"
+          />
+          <div className="max-h-52 overflow-y-auto modal-scrollbar flex flex-col gap-0.5 pr-1">
+            {!nationSearch.trim() && (
+              <FilterRow
+                active={nationFilter === 'All'}
+                onClick={() => {
+                  setNationFilter('All');
+                  setVisibleLimit(24);
+                }}
+              >
+                <span className="truncate">{t.common.all}</span>
+              </FilterRow>
+            )}
+            {filteredNations.map((nation) => (
+              <FilterRow
+                key={nation}
+                active={nationFilter === nation}
+                onClick={() => {
+                  setNationFilter(nation);
+                  setVisibleLimit(24);
+                }}
+              >
+                <span className="truncate">{translateNation(nation, lang)}</span>
+              </FilterRow>
+            ))}
+          </div>
         </div>
       </FilterSection>
     </div>
@@ -462,28 +574,21 @@ export function CatalogPage({
 
         {/* Sort Controls + Quick Saved Builds Access */}
         <div className="flex flex-wrap items-center gap-2">
-          <label className={`inline-flex ${controlClass}`}>
-            <span className="text-ink-3">{t.catalog.sort}</span>
-            <select
-              value={sortKey}
-              onChange={(e) => setSortKey(e.target.value as SortKey)}
-              aria-label={t.catalog.sortByAria}
-              className="bg-transparent text-[13px] font-medium text-ink focus:outline-none cursor-pointer"
-            >
-              <option value="dpm" className="bg-surface text-ink">
-                {t.catalog.sortDpm}
-              </option>
-              <option value="burst" className="bg-surface text-ink">
-                {t.catalog.sortBurst}
-              </option>
-              <option value="hp" className="bg-surface text-ink">
-                {subTab === 'ships' ? t.catalog.sortHp : t.catalog.sortRange}
-              </option>
-              <option value="speed" className="bg-surface text-ink">
-                {subTab === 'ships' ? t.catalog.sortSpeed : t.catalog.sortVelocity}
-              </option>
-            </select>
-          </label>
+          <SortDropdown
+            value={sortKey}
+            onChange={setSortKey}
+            label={t.catalog.sort}
+            ariaLabel={t.catalog.sortByAria}
+            options={[
+              { value: 'dpm', label: t.catalog.sortDpm },
+              { value: 'burst', label: t.catalog.sortBurst },
+              { value: 'hp', label: subTab === 'ships' ? t.catalog.sortHp : t.catalog.sortRange },
+              {
+                value: 'speed',
+                label: subTab === 'ships' ? t.catalog.sortSpeed : t.catalog.sortVelocity,
+              },
+            ]}
+          />
 
           <button
             type="button"
@@ -550,7 +655,13 @@ export function CatalogPage({
                     maxDpm={maxShipDpm}
                     onViewStats={() => openShipStats(ship)}
                     onOpenInBuilder={() => onOpenInBuilder(ship.id)}
-                    onCompareShip={() => onCompareShip(ship.id)}
+                    isInTray={compareTray.type === 'ships' && compareTray.ids.includes(ship.id)}
+                    trayFull={
+                      compareTray.type === 'ships' &&
+                      compareTray.ids.length >= 3 &&
+                      !compareTray.ids.includes(ship.id)
+                    }
+                    onCompareShip={() => handleTrayClick('ships', ship.id)}
                   />
                 ))}
                 {filteredShips.length > visibleLimit && (
@@ -589,7 +700,13 @@ export function CatalogPage({
                     maxBurst={maxWeaponBurst}
                     maxDpm={maxWeaponDpm}
                     onViewStats={() => openWeaponStats(weapon)}
-                    onCompareWeapon={() => onCompareWeapon(weapon.id)}
+                    isInTray={compareTray.type === 'weapons' && compareTray.ids.includes(weapon.id)}
+                    trayFull={
+                      compareTray.type === 'weapons' &&
+                      compareTray.ids.length >= 3 &&
+                      !compareTray.ids.includes(weapon.id)
+                    }
+                    onCompareWeapon={() => handleTrayClick('weapons', weapon.id)}
                   />
                 ))}
                 {filteredWeapons.length > visibleLimit && (
@@ -649,8 +766,50 @@ export function CatalogPage({
             setSelectedWeapon(null);
           }
         }}
-        onCompare={onCompareWeapon}
+        onCompare={(weaponId) => handleTrayClick('weapons', weaponId)}
       />
+
+      {/* Compare Tray Feedback Notice (max 3 or type mismatch) */}
+      <AnimatePresence>
+        {trayNotice && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-24 inset-x-0 z-40 px-4 flex justify-center pointer-events-none"
+          >
+            <div className="pointer-events-auto flex flex-wrap items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-xs text-ink shadow-[var(--c-shadow-overlay)]">
+              <span>
+                {trayNotice.kind === 'full'
+                  ? t.tray.maxReached
+                  : compareTray.type === 'ships'
+                    ? t.tray.typeMismatchShips
+                    : t.tray.typeMismatchWeapons}
+              </span>
+              {trayNotice.kind === 'mismatch' && trayNotice.pendingType && trayNotice.pendingId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onResetAndAddTrayItem(trayNotice.pendingType!, trayNotice.pendingId!);
+                    setTrayNotice(null);
+                  }}
+                  className="inline-flex h-7 items-center rounded-lg bg-cobalt-solid px-2.5 font-medium text-white hover:bg-cobalt-hover transition-colors cursor-pointer"
+                >
+                  {t.tray.clearAndSwitch}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setTrayNotice(null)}
+                className="text-ink-3 hover:text-ink transition-colors cursor-pointer"
+              >
+                {t.tray.dismiss}
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <ShipDetailModal
         ship={selectedShip}
@@ -686,14 +845,117 @@ export function CatalogPage({
 
 /* ---------- Sidebar pieces ---------- */
 
+function SortDropdown({
+  value,
+  onChange,
+  label,
+  ariaLabel,
+  options,
+}: {
+  value: SortKey;
+  onChange: (next: SortKey) => void;
+  label: string;
+  ariaLabel: string;
+  options: Array<{ value: SortKey; label: string }>;
+}) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const activeOption = options.find((o) => o.value === value) ?? options[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={ariaLabel}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-[13px] shadow-[var(--c-shadow-card)] transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+          open
+            ? 'border-cobalt-border bg-surface text-ink'
+            : 'border-line bg-surface text-ink hover:border-line-strong'
+        }`}
+      >
+        <span className="text-ink-3">{label}</span>
+        <span className="font-medium text-ink">{activeOption.label}</span>
+        <ChevronDown
+          className={`size-3.5 text-ink-3 shrink-0 transition-transform duration-150 ${
+            open ? 'rotate-180' : ''
+          }`}
+          strokeWidth={1.75}
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            aria-label={ariaLabel}
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 z-30 min-w-full w-max sm:min-w-[170px] rounded-xl border border-line-strong bg-surface p-1.5 shadow-[var(--c-shadow-overlay)]"
+          >
+            {options.map((opt) => {
+              const selected = opt.value === value;
+              return (
+                <li key={opt.value} role="none">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    onClick={() => {
+                      onChange(opt.value);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                      selected
+                        ? 'bg-cobalt-soft text-cobalt font-medium'
+                        : 'text-ink-2 hover:bg-raised hover:text-ink'
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    {selected && <Check className="size-3.5 text-cobalt shrink-0" strokeWidth={2.2} />}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 function FilterSection({
   label,
   open,
+  activeCount = 0,
   onToggle,
   children,
 }: {
   label: string;
   open: boolean;
+  activeCount?: number;
   onToggle: () => void;
   children: React.ReactNode;
 }) {
@@ -703,11 +965,18 @@ function FilterSection({
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex h-8 w-full items-center justify-between rounded-lg text-[13px] font-medium text-ink-2 hover:text-ink transition-colors duration-150 cursor-pointer"
+        className="flex h-8 w-full items-center justify-between gap-2 rounded-lg px-1.5 -mx-1.5 text-[13px] font-medium text-ink-2 hover:bg-raised/60 hover:text-ink transition-colors duration-150 cursor-pointer"
       >
-        <span>{label}</span>
+        <span className="inline-flex items-center gap-2 min-w-0">
+          <span className="truncate">{label}</span>
+          {activeCount > 0 && (
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded bg-cobalt-soft border border-cobalt-border px-1 font-mono-stat text-[10px] font-semibold text-cobalt leading-none shrink-0">
+              {activeCount}
+            </span>
+          )}
+        </span>
         <ChevronDown
-          className={`size-4 text-ink-3 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+          className={`size-4 text-ink-3 shrink-0 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
           strokeWidth={1.5}
         />
       </button>
@@ -862,6 +1131,8 @@ function ShipCard({
   maxHp,
   maxSpeed,
   maxDpm,
+  isInTray,
+  trayFull,
   onViewStats,
   onOpenInBuilder,
   onCompareShip,
@@ -874,6 +1145,8 @@ function ShipCard({
   maxHp: number;
   maxSpeed: number;
   maxDpm: number;
+  isInTray: boolean;
+  trayFull: boolean;
   onViewStats: () => void;
   onOpenInBuilder: () => void;
   onCompareShip: () => void;
@@ -987,9 +1260,20 @@ function ShipCard({
             <Wrench className="size-3.5" strokeWidth={1.5} />
             {t.catalog.builder}
           </button>
-          <button type="button" onClick={onCompareShip} className={cardButton}>
+          <button
+            type="button"
+            onClick={onCompareShip}
+            title={trayFull ? t.tray.maxReached : undefined}
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[13px] transition-colors duration-150 cursor-pointer ${
+              isInTray
+                ? 'border-cobalt-border bg-cobalt-soft text-cobalt font-medium'
+                : trayFull
+                  ? 'border-line bg-canvas text-ink-3 opacity-60 hover:opacity-80'
+                  : 'border-line bg-canvas text-ink-2 hover:bg-raised hover:text-ink'
+            }`}
+          >
             <GitCompareArrows className="size-3.5" strokeWidth={1.5} />
-            {t.catalog.compare}
+            {isInTray ? t.tray.selected : t.catalog.compare}
           </button>
         </div>
       </div>
@@ -1002,6 +1286,8 @@ function WeaponCard({
   statMode,
   maxBurst,
   maxDpm,
+  isInTray,
+  trayFull,
   onViewStats,
   onCompareWeapon,
 }: {
@@ -1009,6 +1295,8 @@ function WeaponCard({
   statMode: StatMode;
   maxBurst: number;
   maxDpm: number;
+  isInTray: boolean;
+  trayFull: boolean;
   onViewStats: () => void;
   onCompareWeapon: () => void;
 }) {
@@ -1094,9 +1382,20 @@ function WeaponCard({
             <Eye className="size-3.5" strokeWidth={1.5} />
             {t.catalog.stats}
           </button>
-          <button type="button" onClick={onCompareWeapon} className={cardButton}>
+          <button
+            type="button"
+            onClick={onCompareWeapon}
+            title={trayFull ? t.tray.maxReached : undefined}
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[13px] transition-colors duration-150 cursor-pointer ${
+              isInTray
+                ? 'border-cobalt-border bg-cobalt-soft text-cobalt font-medium'
+                : trayFull
+                  ? 'border-line bg-canvas text-ink-3 opacity-60 hover:opacity-80'
+                  : 'border-line bg-canvas text-ink-2 hover:bg-raised hover:text-ink'
+            }`}
+          >
             <GitCompareArrows className="size-3.5" strokeWidth={1.5} />
-            {t.catalog.compare}
+            {isInTray ? t.tray.selected : t.catalog.compare}
           </button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Bookmark, ChevronDown, Lock, RotateCcw, Sliders } from 'lucide-react';
+import { Bookmark, ChevronDown, Eye, Lock, RotateCcw, Sliders } from 'lucide-react';
 import { formatMessage, useLang } from '../../i18n/LanguageContext';
 import { translateWeaponCategory } from '../../i18n/labels';
 import type {
@@ -23,18 +23,21 @@ import {
 } from '../../utils/specializations';
 import type { SavedBuild } from '../../utils/savedBuilds';
 
+export type CompareSide = 'A' | 'B' | 'C';
+
 interface CompareLoadoutColumnProps {
-  side: 'A' | 'B';
+  side: CompareSide;
   ship: Ship;
   loadout: LoadoutSelection;
   slotSpecs: Record<string, SpecializationSelection>;
   summary: LoadoutSummary;
   statMode: StatMode;
   savedBuilds: SavedBuild[];
-  onLoadBuild: (side: 'A' | 'B', build: SavedBuild) => void;
-  onResetLoadout: (side: 'A' | 'B') => void;
-  onOpenSlotPicker: (side: 'A' | 'B', slot: WeaponSlot) => void;
-  onOpenSlotSpecModal: (payload: { side: 'A' | 'B'; slot: WeaponSlot; weapon: Weapon }) => void;
+  onLoadBuild: (side: CompareSide, build: SavedBuild) => void;
+  onResetLoadout: (side: CompareSide) => void;
+  onOpenSlotPicker: (side: CompareSide, slot: WeaponSlot) => void;
+  onOpenSlotSpecModal: (payload: { side: CompareSide; slot: WeaponSlot; weapon: Weapon }) => void;
+  onOpenSlotStats: (payload: { side: CompareSide; slot: WeaponSlot; weapon: Weapon }) => void;
 }
 
 export function CompareLoadoutColumn({
@@ -49,9 +52,15 @@ export function CompareLoadoutColumn({
   onResetLoadout,
   onOpenSlotPicker,
   onOpenSlotSpecModal,
+  onOpenSlotStats,
 }: CompareLoadoutColumnProps) {
   const { lang, t } = useLang();
-  const dotClass = side === 'A' ? 'bg-cobalt-solid' : 'bg-ink-2';
+  const dotClass =
+    side === 'A'
+      ? 'bg-cobalt-solid'
+      : side === 'B'
+        ? 'bg-ink-2'
+        : 'bg-emerald-500';
 
   return (
     <div className="bridge-panel rounded-xl p-4 space-y-3 min-w-0">
@@ -118,6 +127,7 @@ export function CompareLoadoutColumn({
 
           return (
             <div key={slot.id} className="py-2.5 first:pt-0 last:pb-0 space-y-1.5">
+              {/* Row 1: count + category + weapon dropdown | spec button (0/4) */}
               <div className="flex items-center gap-2 min-w-0">
                 <span className="font-mono-stat text-xs font-semibold text-ink w-7 shrink-0">
                   {slot.count}×
@@ -154,13 +164,13 @@ export function CompareLoadoutColumn({
                       count: specCount,
                       max: maxSkills,
                     })}
-                    className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2 font-mono-stat text-[11px] transition-colors duration-150 cursor-pointer shrink-0 ${
+                    className={`inline-flex h-7 w-[72px] shrink-0 items-center justify-center gap-1 rounded-lg border px-2 font-mono-stat text-[11px] transition-colors duration-150 cursor-pointer ${
                       specCount > 0
                         ? 'bg-cobalt-soft border-cobalt-border text-cobalt font-medium'
                         : 'bg-surface border-line text-ink-3 hover:bg-raised hover:text-ink'
                     }`}
                   >
-                    <Sliders className="size-3" strokeWidth={1.5} />
+                    <Sliders className="size-3 shrink-0" strokeWidth={1.5} />
                     <span>
                       {specCount}/{maxSkills}
                     </span>
@@ -168,32 +178,50 @@ export function CompareLoadoutColumn({
                 ) : (
                   <span
                     title={t.compare.noSpecData}
-                    className="inline-flex h-7 items-center rounded-lg border border-line/60 px-2 font-mono-stat text-[11px] text-ink-3/50 shrink-0"
+                    className="inline-flex h-7 w-[72px] shrink-0 items-center justify-center rounded-lg border border-line/60 px-2 font-mono-stat text-[11px] text-ink-3/50"
                   >
                     —
                   </span>
                 )}
               </div>
 
-              {/* Compact single-line per-slot stats (identical formulas to LoadoutBuilderPage) */}
-              {wStats && (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 pl-9 font-mono-stat text-[11px] text-ink-3">
-                  <span>
-                    Burst{' '}
-                    <strong className="font-medium text-ink-2">
-                      {formatNumber(wStats.burstDamage * slot.count)}
-                    </strong>
-                  </span>
-                  <span>
-                    DPM{' '}
-                    <strong className="font-medium text-cobalt">
-                      {formatNumber(wStats.dpm * slot.count)}
-                    </strong>
-                  </span>
-                  <span>{wStats.reload.toFixed(2)} {t.common.sec}</span>
-                  <span>{wStats.range.toFixed(1)} km</span>
-                </div>
-              )}
+              {/* Row 2: mini stats | Stats button aligned right */}
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                {wStats ? (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 pl-9 font-mono-stat text-[11px] text-ink-3 min-w-0 flex-1">
+                    <span>
+                      Burst{' '}
+                      <strong className="font-medium text-ink-2">
+                        {formatNumber(wStats.burstDamage * slot.count)}
+                      </strong>
+                    </span>
+                    <span>
+                      DPM{' '}
+                      <strong className="font-medium text-cobalt">
+                        {formatNumber(wStats.dpm * slot.count)}
+                      </strong>
+                    </span>
+                    <span>
+                      {wStats.reload.toFixed(2)} {t.common.sec}
+                    </span>
+                    <span>{wStats.range.toFixed(1)} km</span>
+                  </div>
+                ) : (
+                  <div className="flex-1" />
+                )}
+
+                {weapon && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenSlotStats({ side, slot, weapon })}
+                    title={t.builder.viewWeaponStatsTooltip}
+                    className="inline-flex h-6 w-[72px] shrink-0 items-center justify-center gap-1 rounded-md border border-line bg-surface px-2 text-[11px] text-ink-2 hover:bg-raised hover:text-ink transition-colors duration-150 cursor-pointer"
+                  >
+                    <Eye className="size-3 shrink-0" strokeWidth={1.5} />
+                    <span className="truncate">{t.catalog.stats}</span>
+                  </button>
+                )}
+              </div>
             </div>
           );
         })}

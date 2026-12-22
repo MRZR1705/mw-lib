@@ -17,6 +17,7 @@ const ComparePage = lazy(() => import('./pages/ComparePage'));
 const LoadoutBuilderPage = lazy(() => import('./pages/LoadoutBuilderPage'));
 const MarketTaxPage = lazy(() => import('./pages/MarketTaxPage'));
 import { PageSkeleton } from './components/PageSkeleton';
+import { CompareTray, type CompareTrayState } from './components/CompareTray';
 import { SHIPS } from './data/ships';
 import { WEAPONS } from './data/weapons';
 import { useLang } from './i18n/LanguageContext';
@@ -42,6 +43,7 @@ function parseHashState() {
         mode: 'ships' as const,
         a: '',
         b: '',
+        c: '',
         cat: undefined as WeaponCategory | undefined,
         view: 'stats' as const,
         compactPayload: compact.payload as BuildSharePayload | null,
@@ -56,6 +58,7 @@ function parseHashState() {
       mode: 'ships' as const,
       a: '',
       b: '',
+      c: '',
       cat: undefined as WeaponCategory | undefined,
       view: 'stats' as const,
       compactPayload: null as BuildSharePayload | null,
@@ -73,6 +76,7 @@ function parseHashState() {
   const mode: 'ships' | 'weapons' = params.get('mode') === 'weapons' ? 'weapons' : 'ships';
   const a = params.get('a') || '';
   const b = params.get('b') || '';
+  const c = params.get('c') || '';
   const cat = (params.get('cat') as WeaponCategory | null) || undefined;
   const view: 'stats' | 'loadout' = params.get('view') === 'loadout' ? 'loadout' : 'stats';
   return {
@@ -82,6 +86,7 @@ function parseHashState() {
     mode,
     a,
     b,
+    c,
     cat,
     view,
     compactPayload: null as BuildSharePayload | null,
@@ -136,6 +141,11 @@ export function App() {
       ? initial.b
       : SHIPS[1]?.id || SHIPS[0].id
   );
+  const [compareShipCId, setCompareShipCId] = useState<string | undefined>(
+    initial.mode === 'ships' && initial.c && SHIPS.some((s) => s.id === initial.c)
+      ? initial.c
+      : undefined
+  );
   const [compareWeaponAId, setCompareWeaponAId] = useState<string>(
     initial.mode === 'weapons' && initial.a && WEAPONS.some((w) => w.id === initial.a)
       ? initial.a
@@ -146,6 +156,15 @@ export function App() {
       ? initial.b
       : WEAPONS[1]?.id || WEAPONS[0].id
   );
+  const [compareWeaponCId, setCompareWeaponCId] = useState<string | undefined>(
+    initial.mode === 'weapons' && initial.c && WEAPONS.some((w) => w.id === initial.c)
+      ? initial.c
+      : undefined
+  );
+  const [compareTray, setCompareTray] = useState<CompareTrayState>({
+    type: 'ships',
+    ids: [],
+  });
   const [compareWeaponCat, setCompareWeaponCat] = useState<WeaponCategory | undefined>(
     initial.cat
   );
@@ -228,6 +247,7 @@ export function App() {
               mode: 'ships',
               a: compareShipAId,
               b: compareShipBId,
+              c: compareShipCId || undefined,
               view: compareView === 'loadout' ? 'loadout' : undefined,
               stat: statMode,
             })
@@ -236,6 +256,7 @@ export function App() {
               cat: compareWeaponCat,
               a: compareWeaponAId,
               b: compareWeaponBId,
+              c: compareWeaponCId || undefined,
               stat: statMode,
             });
     } else {
@@ -254,8 +275,10 @@ export function App() {
     compareMode,
     compareShipAId,
     compareShipBId,
+    compareShipCId,
     compareWeaponAId,
     compareWeaponBId,
+    compareWeaponCId,
     compareWeaponCat,
     compareView,
     hashSyncTick,
@@ -349,6 +372,87 @@ export function App() {
   const handleCompareWeapon = (weaponId: string) => {
     navigateToTab('compare', { compareMode: 'weapons', compareWeaponId: weaponId });
   };
+
+  const handleToggleTrayItem = useCallback(
+    (type: 'ships' | 'weapons', id: string): 'added' | 'removed' | 'full' | 'mismatch' => {
+      if (compareTray.ids.length > 0 && compareTray.type !== type) {
+        return 'mismatch';
+      }
+      if (compareTray.ids.includes(id)) {
+        setCompareTray((prev) => ({
+          ...prev,
+          ids: prev.ids.filter((x) => x !== id),
+        }));
+        return 'removed';
+      }
+      if (compareTray.ids.length >= 3) {
+        return 'full';
+      }
+      setCompareTray((prev) => ({
+        type,
+        ids: prev.ids.length === 0 ? [id] : [...prev.ids, id],
+      }));
+      return 'added';
+    },
+    [compareTray]
+  );
+
+  const handleResetAndAddTrayItem = useCallback((type: 'ships' | 'weapons', id: string) => {
+    setCompareTray({ type, ids: [id] });
+  }, []);
+
+  const handleRemoveTrayItem = useCallback((id: string) => {
+    setCompareTray((prev) => ({
+      ...prev,
+      ids: prev.ids.filter((x) => x !== id),
+    }));
+  }, []);
+
+  const handleClearTray = useCallback(() => {
+    setCompareTray((prev) => ({ ...prev, ids: [] }));
+  }, []);
+
+  const handleCompareFromTray = useCallback(() => {
+    if (compareTray.ids.length < 2) return;
+    const [a, b, c] = compareTray.ids;
+    if (compareTray.type === 'ships') {
+      setCompareMode('ships');
+      setCompareShipAId(a);
+      setCompareShipBId(b);
+      setCompareShipCId(c || undefined);
+      setActiveTab('compare');
+      const url = buildHashUrl('compare', {
+        mode: 'ships',
+        a,
+        b,
+        c: c || undefined,
+        view: compareView === 'loadout' ? 'loadout' : undefined,
+        stat: statMode,
+      });
+      window.history.pushState({ tab: 'compare' }, '', url);
+      lastHashRef.current = url;
+    } else {
+      const firstWeapon = WEAPONS.find((w) => w.id === a);
+      const cat = firstWeapon?.category;
+      setCompareMode('weapons');
+      if (cat) setCompareWeaponCat(cat);
+      setCompareWeaponAId(a);
+      setCompareWeaponBId(b);
+      setCompareWeaponCId(c || undefined);
+      setActiveTab('compare');
+      const url = buildHashUrl('compare', {
+        mode: 'weapons',
+        cat,
+        a,
+        b,
+        c: c || undefined,
+        stat: statMode,
+      });
+      window.history.pushState({ tab: 'compare' }, '', url);
+      lastHashRef.current = url;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [compareTray, compareView, statMode]);
 
   const handleLoadSavedBuildFromCatalog = (build: SavedBuild) => {
     setBuilderShipId(build.shipId);
@@ -496,6 +600,9 @@ export function App() {
                   onLoadSavedBuild={handleLoadSavedBuildFromCatalog}
                   onCompareShip={handleCompareShip}
                   onCompareWeapon={handleCompareWeapon}
+                  compareTray={compareTray}
+                  onToggleTrayItem={handleToggleTrayItem}
+                  onResetAndAddTrayItem={handleResetAndAddTrayItem}
                 />
               )}
               {activeTab === 'builder' && (
@@ -528,16 +635,20 @@ export function App() {
                   initialMode={compareMode}
                   initialShipId={compareShipAId}
                   initialShipBId={compareShipBId}
+                  initialShipCId={compareShipCId}
                   initialWeaponId={compareWeaponAId}
                   initialWeaponBId={compareWeaponBId}
+                  initialWeaponCId={compareWeaponCId}
                   initialWeaponCategory={compareWeaponCat}
                   initialView={compareView}
                   onSyncState={(next) => {
                     setCompareMode(next.mode);
                     setCompareShipAId(next.shipAId);
                     setCompareShipBId(next.shipBId);
+                    setCompareShipCId(next.shipCId);
                     setCompareWeaponAId(next.weaponAId);
                     setCompareWeaponBId(next.weaponBId);
+                    setCompareWeaponCId(next.weaponCId);
                     setCompareWeaponCat(next.weaponCategory);
                     setCompareView(next.view);
                   }}
@@ -548,6 +659,15 @@ export function App() {
           </motion.div>
         </AnimatePresence>
       </main>
+
+      {activeTab === 'catalog' && (
+        <CompareTray
+          tray={compareTray}
+          onRemove={handleRemoveTrayItem}
+          onClear={handleClearTray}
+          onCompare={handleCompareFromTray}
+        />
+      )}
 
       <footer className="border-t border-line bg-surface">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex h-12 items-center justify-between text-xs text-ink-3">
